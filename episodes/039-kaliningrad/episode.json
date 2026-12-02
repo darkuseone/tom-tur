@@ -1,0 +1,96 @@
+{
+ "num": "039",
+ "city": "Калининград",
+ "title": "Янтарная комната пропала в Калининграде. Где её след?",
+ "hook": "Янтарная комната пропала здесь — в Калининграде! Я отмотал время, чтобы найти её след.",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "kaliningrad.js",
+  "w_hook.js",
+  "w_castle.js",
+  "w_amber.js",
+  "w_bombs.js",
+  "w_storm.js",
+  "w_rename.js",
+  "w_blast.js",
+  "w_answer.js",
+  "w_today.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "castle",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "amber",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "bombs",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "storm",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "rename",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "blast",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "today",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ],
+ "voice_tempo": {
+  "h2": 1.15
+ }
+}
