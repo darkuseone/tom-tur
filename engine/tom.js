@@ -188,6 +188,7 @@ const OUTFIT = {
   // ---- добавлено tools/add_costume.py
   hoodieME: { top: '#b8201e', topD: '#5a0806', topL: '#f07060', pants: '#2c2a30', detail: 'hoodie', hat: 'cap', print: 'CRNA GORA', capTxt: 'ME' },
   hoodieVE: { top: '#1a9a9a', topD: '#0a4a50', topL: '#7ad8d0', pants: '#2c2a30', detail: 'hoodie', hat: 'cap', print: 'VENEZIA', capTxt: 'V' },
+  hoodieLV: { top: '#e8288a', topD: '#7a0a46', topL: '#ff8ac8', pants: '#1e1e2a', detail: 'hoodie', hat: 'cap', print: 'VEGAS', capTxt: 'LV' },
   // ---- добавлено tools/add_costume.py
   hoodieFI: { top: '#f2f4f6', topD: '#8a96a8', topL: '#ffffff', pants: '#1c3a7a', detail: 'hoodie', hat: 'cap', print: 'SUOMI', capTxt: 'FI' }
 };

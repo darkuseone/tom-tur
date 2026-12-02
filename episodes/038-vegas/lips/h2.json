@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/038-vegas/vf/h2.wav",
+    "duration": 1.29
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.19, "value": "B" },
+    { "start": 0.19, "end": 0.27, "value": "A" },
+    { "start": 0.27, "end": 0.33, "value": "H" },
+    { "start": 0.33, "end": 0.52, "value": "C" },
+    { "start": 0.52, "end": 0.59, "value": "G" },
+    { "start": 0.59, "end": 0.66, "value": "B" },
+    { "start": 0.66, "end": 0.74, "value": "A" },
+    { "start": 0.74, "end": 0.80, "value": "G" },
+    { "start": 0.80, "end": 1.28, "value": "B" },
+    { "start": 1.28, "end": 1.29, "value": "X" }
+  ]
+}

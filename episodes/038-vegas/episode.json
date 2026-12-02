@@ -1,0 +1,96 @@
+{
+ "num": "038",
+ "city": "Лас-Вегас",
+ "title": "Мафия построила Вегас? Проверил",
+ "hook": "Мафия построила Вегас? Я проверил — и нашёл в его истории атомную бомбу.",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "vegas.js",
+  "w_hook.js",
+  "w_meadows.js",
+  "w_fort.js",
+  "w_rail.js",
+  "w_dam.js",
+  "w_flamingo.js",
+  "w_atomic.js",
+  "w_answer.js",
+  "w_today.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "meadows",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "fort",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "rail",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "dam",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "flamingo",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "atomic",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "today",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ],
+ "voice_tempo": {
+  "h2": 1.15
+ }
+}
