@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/039-kaliningrad/vf/s6.wav",
+    "duration": 4.06
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.06, "value": "B" },
+    { "start": 0.06, "end": 0.11, "value": "D" },
+    { "start": 0.11, "end": 0.32, "value": "F" },
+    { "start": 0.32, "end": 0.67, "value": "B" },
+    { "start": 0.67, "end": 0.74, "value": "D" },
+    { "start": 0.74, "end": 0.95, "value": "B" },
+    { "start": 0.95, "end": 1.02, "value": "D" },
+    { "start": 1.02, "end": 1.12, "value": "A" },
+    { "start": 1.12, "end": 1.28, "value": "D" },
+    { "start": 1.28, "end": 1.42, "value": "B" },
+    { "start": 1.42, "end": 1.49, "value": "G" },
+    { "start": 1.49, "end": 1.56, "value": "B" },
+    { "start": 1.56, "end": 1.63, "value": "C" },
+    { "start": 1.63, "end": 1.70, "value": "B" },
+    { "start": 1.70, "end": 1.77, "value": "F" },
+    { "start": 1.77, "end": 1.84, "value": "C" },
+    { "start": 1.84, "end": 2.33, "value": "B" },
+    { "start": 2.33, "end": 2.40, "value": "F" },
+    { "start": 2.40, "end": 2.54, "value": "B" },
+    { "start": 2.54, "end": 2.68, "value": "F" },
+    { "start": 2.68, "end": 2.89, "value": "B" },
+    { "start": 2.89, "end": 2.97, "value": "A" },
+    { "start": 2.97, "end": 3.09, "value": "F" },
+    { "start": 3.09, "end": 3.37, "value": "B" },
+    { "start": 3.37, "end": 3.44, "value": "F" },
+    { "start": 3.44, "end": 3.52, "value": "A" },
+    { "start": 3.52, "end": 3.60, "value": "F" },
+    { "start": 3.60, "end": 3.81, "value": "B" },
+    { "start": 3.81, "end": 3.89, "value": "A" },
+    { "start": 3.89, "end": 3.98, "value": "B" },
+    { "start": 3.98, "end": 4.05, "value": "F" },
+    { "start": 4.05, "end": 4.06, "value": "X" }
+  ]
+}
