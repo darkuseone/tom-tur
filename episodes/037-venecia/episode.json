@@ -1,0 +1,96 @@
+{
+ "num": "037",
+ "city": "Венеция",
+ "title": "Венеция на сибирской лиственнице? Проверил",
+ "hook": "Сибирская лиственница держит Венецию? Я нырнул под город — и проверил.",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "venice.js",
+  "w_hook.js",
+  "w_dive.js",
+  "w_refuge.js",
+  "w_polo.js",
+  "w_arsenal.js",
+  "w_plague.js",
+  "w_flood.js",
+  "w_forest.js",
+  "w_today.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "dive",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "refuge",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "polo",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "arsenal",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "plague",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "flood",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "forest",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "today",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ],
+ "voice_tempo": {
+  "h2": 1.15
+ }
+}

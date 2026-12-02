@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/037-venecia/vf/s2.wav",
+    "duration": 4.43
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.08, "value": "G" },
+    { "start": 0.08, "end": 0.16, "value": "A" },
+    { "start": 0.16, "end": 0.34, "value": "F" },
+    { "start": 0.34, "end": 0.41, "value": "G" },
+    { "start": 0.41, "end": 0.48, "value": "F" },
+    { "start": 0.48, "end": 0.76, "value": "C" },
+    { "start": 0.76, "end": 0.90, "value": "B" },
+    { "start": 0.90, "end": 0.98, "value": "A" },
+    { "start": 0.98, "end": 1.68, "value": "B" },
+    { "start": 1.68, "end": 1.75, "value": "C" },
+    { "start": 1.75, "end": 1.89, "value": "B" },
+    { "start": 1.89, "end": 1.96, "value": "G" },
+    { "start": 1.96, "end": 2.03, "value": "B" },
+    { "start": 2.03, "end": 2.11, "value": "A" },
+    { "start": 2.11, "end": 2.28, "value": "C" },
+    { "start": 2.28, "end": 2.42, "value": "B" },
+    { "start": 2.42, "end": 2.70, "value": "C" },
+    { "start": 2.70, "end": 2.77, "value": "F" },
+    { "start": 2.77, "end": 2.88, "value": "A" },
+    { "start": 2.88, "end": 2.94, "value": "B" },
+    { "start": 2.94, "end": 3.07, "value": "C" },
+    { "start": 3.07, "end": 3.28, "value": "B" },
+    { "start": 3.28, "end": 3.36, "value": "A" },
+    { "start": 3.36, "end": 3.53, "value": "D" },
+    { "start": 3.53, "end": 3.67, "value": "F" },
+    { "start": 3.67, "end": 3.74, "value": "B" },
+    { "start": 3.74, "end": 3.88, "value": "C" },
+    { "start": 3.88, "end": 3.99, "value": "A" },
+    { "start": 3.99, "end": 4.03, "value": "B" },
+    { "start": 4.03, "end": 4.42, "value": "F" },
+    { "start": 4.42, "end": 4.43, "value": "X" }
+  ]
+}
