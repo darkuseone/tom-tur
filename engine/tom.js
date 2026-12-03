@@ -191,6 +191,9 @@ const OUTFIT = {
   hoodieLV: { top: '#e8288a', topD: '#7a0a46', topL: '#ff8ac8', pants: '#1e1e2a', detail: 'hoodie', hat: 'cap', print: 'VEGAS', capTxt: 'LV' },
   hoodieKG: { top: '#e8961a', topD: '#7a4206', topL: '#ffc870', pants: '#2a2a30', detail: 'hoodie', hat: 'cap', print: 'KÖNIGSBERG 39', capTxt: '39' },
   hoodieDB: { top: '#d8a420', topD: '#6a4a06', topL: '#ffe08a', pants: '#2a2a30', detail: 'hoodie', hat: 'cap', print: 'DUBAI', capTxt: 'D' },
+  hoodieTK: { top: '#2a3a8a', topD: '#121a44', topL: '#6a7ad0', pants: '#2a2a30', detail: 'hoodie', hat: 'cap', print: 'TOKYO', capTxt: 'T' },
+  kimonoTK: { top: '#2a3a6a', topD: '#141c3a', topL: '#5a6aa8', pants: '#2a2a2e', detail: 'seonbi', hat: 'straw', boots: 'shoe', long: 1 },
+  edoTK: { top: '#8a4a2a', topD: '#4a2210', topL: '#c8805a', pants: '#3a2a22', detail: 'seonbi', boots: 'shoe', long: 1 },
   // ---- добавлено tools/add_costume.py
   hoodieFI: { top: '#f2f4f6', topD: '#8a96a8', topL: '#ffffff', pants: '#1c3a7a', detail: 'hoodie', hat: 'cap', print: 'SUOMI', capTxt: 'FI' }
 };
