@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/041-tokyo/vf/h2.wav",
+    "duration": 1.46
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.21, "value": "B" },
+    { "start": 0.21, "end": 0.31, "value": "A" },
+    { "start": 0.31, "end": 0.35, "value": "E" },
+    { "start": 0.35, "end": 0.53, "value": "C" },
+    { "start": 0.53, "end": 0.60, "value": "G" },
+    { "start": 0.60, "end": 0.81, "value": "B" },
+    { "start": 0.81, "end": 0.88, "value": "G" },
+    { "start": 0.88, "end": 0.95, "value": "F" },
+    { "start": 0.95, "end": 1.09, "value": "B" },
+    { "start": 1.09, "end": 1.16, "value": "C" },
+    { "start": 1.16, "end": 1.30, "value": "A" },
+    { "start": 1.30, "end": 1.45, "value": "C" },
+    { "start": 1.45, "end": 1.46, "value": "X" }
+  ]
+}

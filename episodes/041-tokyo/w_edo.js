@@ -1,0 +1,50 @@
+/* 041 — сцена `edo` (s1): «Был он рыбацкой деревней Эдо, но сёгуны сделали его столицей — к тысяча семьсот двадцать первому тут жил миллион.»
+   Начало — рыбацкая деревня у залива (лодки, сети, хижины), на «сёгуны» деревня «вырастает» в Эдо XVIII века: замок с белой башней,
+   мост Нихонбаси, улицы матия, самураи, торговцы, носильщики паланкина, Фудзи вдали. Главный свет — утреннее солнце слева, туман над рекой.
+   На «деревней» — лодки и сети; на «сёгуны» по кадру проходит шествие самураев и город вырастает; на «миллион» — счётчик 1 000 000. */
+(() => {
+  const L = TKC.ink, GR = 1560, SUN = [140, 500];
+  EV.ed_vil = wtk('s1', 'деревню'); EV.ed_sho = wtk('s1', 'сёгуны'); EV.ed_mil = wtk('s1', 'миллион.');
+  KEYW.push('Эдо,', 'миллион.');
+  const grow = t => sm(clamp((t - EV.ed_sho) / 1.2));
+  function sky(t) { vgrad(-900, 1300, ['#6a8ac8', '#c8d8e8', '#f8e8d0'], 1); glow(SUN[0], SUN[1], 200, 'rgba(255,240,200,1)', 0.35); ell(SUN[0], SUN[1], 54, 54, { wash: '#fff6e0', washA: 1, line: false }); fuji(880, 1100, 0.9, t);
+    for (let i = 0; i < 5; i++) { const x = 300 + i * 140 + Math.sin(t * 0.7 + i) * 40, y = 420 + (i % 2) * 40; pencil([[x - 16, y - Math.sin(t * 8 + i) * 7], [x, y], [x + 16, y - Math.sin(t * 8 + i) * 7]], { w: 3, col: '#3a3a4a', pass2: false }); } }
+  function town(t) {                                                 // деревня → город: хижины уступают матия, замок растёт
+    const g = grow(t); edoKeep(560, 1120, 0.55 * g + 0.001, t, g < 0.05 ? { gone: true } : {});
+    for (let i = 0; i < 10; i++) { const x = -500 + i * 200; if (g < 0.5) { push(x, 1240, 0.8); poly([[-70, 0], [0, -90], [70, 0]], { wash: '#a8884a', washA: 1, w: 2, col: L }); rect(-50, -40, 100, 40, { wash: '#8a6a3a', washA: 1, w: 1.4, col: L }); pop(); }
+      else machiya(x - 80, 1240, 170, 150 + (i % 3) * 30, t, { noren: [TKC.indigo, TKC.cin, '#2a6a4a'][i % 3], lantern: i % 2 }); }
+    rect(-900, 1240, 2900, 80, { wash: TKC.sea, washA: 1, w: 1.6, col: L }); if (g > 0.5) { push(560, 1250, 1); line([[-260, 10], [0, -60], [260, 10]], { w: 18, col: TKC.wood, pass2: false }); for (let q = 0; q < 9; q++) pencil([[-240 + q * 60, 0], [-240 + q * 60, -40 + Math.abs(q - 4) * 10]], { w: 4, col: TKC.woodD, pass2: false }); pop(); }
+    for (let b = 0; b < 3; b++) { const x = ((t * 30 + b * 700) % 2200) - 600; push(x, 1270, 0.6); blob([[-160, -10], [160, -10], [140, 16], [-140, 16]], { wash: TKC.wood, washA: 1, w: 2, col: L }); human(-80, -10, 0.5, t, { body: '#3a4a6a', hat: 'straw', hatCol: '#d8b878', legs: '#2a2a2a', armR: 'hold', prop: 'oar', seed: 41100 + b, face: 'calm' }); pop(); }
+    depthFog('#e8e8f0', 0.07); }
+  function street(t) {                                               // улица Эдо: самураи, торговцы, паланкин, носильщик с коромыслом
+    rect(-900, GR - 40, 2900, 900, { wash: '#b8a888', washA: 1, w: 2, col: L }); const r = rng(41110); for (let i = 0; i < 50; i++) { ctx.fillStyle = 'rgba(90,70,40,0.35)'; ctx.fillRect(r() * 2600 - 700, GR + r() * 500, 12, 4); }
+    const g = grow(t);
+    if (g < 0.5) { push(800, GR + 120, 1); for (let q = 0; q < 6; q++) pencil([[q * 30, 0], [q * 34 + 20, -120]], { w: 1.2, col: '#6a5a3a', pass2: false }); for (let q = 0; q < 4; q++) pencil([[0, -q * 28], [200, -q * 28 - 10]], { w: 1.2, col: '#6a5a3a', pass2: false }); pop(); for (let q = 0; q < 2; q++) human(600 + q * 160, GR + 60, 0.82, t, { body: '#4a5a6a', hat: 'straw', hatCol: '#d8b878', legs: '#3a3a3a', armR: 'hold', seed: 41120 + q, face: 'calm' }); }
+    else { const sx = lerp(1500, -600, sm(clamp((t - EV.ed_sho) / 3))); for (let q = 0; q < 5; q++) human(sx + q * 130, GR + 40, 0.82, t, { body: q === 2 ? TKC.cin : '#2a2a3a', hat: 'topknot', hatCol: '#1a1a1a', legs: '#3a3a4a', armR: 'hold', prop: 'sword', seed: 41130 + q, walk: t * 6, face: 'calm', flip: -1 });
+      push(sx + 700, GR + 40, 0.85); rect(-90, -200, 180, 120, { wash: '#2a1a14', washA: 1, w: 2, col: L }); poly([[-110, -200], [0, -250], [110, -200]], { wash: TKC.cin, washA: 1, w: 2, col: L }); pencil([[-260, -150], [260, -150]], { w: 8, col: TKC.woodD, pass2: false }); for (const d of [-220, 220]) human(d, 0, 1, t, { body: '#e8e0d0', hat: 'straw', hatCol: '#d8b878', legs: '#4a3a2a', armR: 'up', seed: 41140 + (d > 0 ? 1 : 0), walk: t * 6, face: 'calm', flip: -1 }); pop();
+      human(1100, GR + 120, 0.82, t, { body: '#6a5a3a', hat: 'straw', hatCol: '#d8b878', legs: '#4a3a2a', armR: 'up', seed: 41145, face: 'smile', flip: -1 }); push(1100, GR + 120 - 280 * 0.82, 0.82); pencil([[-140, 0], [140, 0]], { w: 6, col: TKC.woodD, pass2: false }); for (const d of [-130, 130]) { pencil([[d, 0], [d, 60]], { w: 1.4, col: '#6a5a3a', pass2: false }); blob([[d - 40, 60], [d - 36, 110], [d + 36, 110], [d + 40, 60]], { wash: '#a8884a', washA: 1, w: 1.4, col: L }); } pop(); }
+    castShadow(330, GR + 120, 100, 500, 0.5, 0.3); lightPool(540, GR + 60, 900, 140, 'rgba(255,240,200,1)', 0.2);
+  }
+  function hud(t) { if (t < EV.ed_mil - 0.15) return; const k = popK(t, EV.ed_mil - 0.15, 0.3), n = Math.round(1000000 * sm(clamp((t - EV.ed_mil) / 0.7))); push(720, 1060, 0.85 * k, -0.03); rect(-240, -70, 480, 140, { wash: 'rgba(16,10,8,0.9)', washA: 0.92, w: 3, col: TKC.gold });
+    txt(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), 0, -12, 60, { col: TKC.gold, font: 'Osw' }); txt('ЖИТЕЛЕЙ ЭДО · 1721', 0, 44, 26, { col: TKC.paper, font: 'Osw' }); pop(); }
+  function front(t) { push(-250, 2100, 1.2); sakuraTree(0, 0, 2.6, t, 1); pop(); push(1340, 1000, 1); pencil([[0, 1300], [0, -900]], { w: 24, col: TKC.woodD, pass2: false }); for (let q = 0; q < 6; q++) pencil([[0, -800 + q * 160], [-120, -760 + q * 160]], { w: 8, col: TKC.woodD, pass2: false }); pop(); motes(20, [-100, 500, 1200, 1700], TKC.sakura, t, 41150, { sp: 18, vx: 8, sz: 5, a: 0.8, wob: 14 }); }
+  function extras(t) {                                               // рыбный ряд у Нихонбаси: корзины с рыбой, разносчик с коромыслом, паланкин-каго, лошадь, собака
+    for (let q = 0; q < 4; q++) { push(-300 + q * 170, 1470, 0.9); rect(-60, -50, 120, 50, { wash: TKC.wood, washA: 1, w: 1.6, col: L }); for (let f = 0; f < 4; f++) ell(-36 + f * 24, -58, 16, 7, { wash: ['#a8b8c8', '#c8a888', '#8a9aa8'][f % 3], washA: 1, w: 1, col: L }); poly([[-70, -50], [0, -120], [70, -50]], { wash: '#c8b078', washA: 1, w: 1.4, col: L }); pop(); }
+    const pk = (t * 0.06) % 1; push(lerp(1300, 700, pk), 1500, 0.8); human(-70, 0, 1, t, { body: '#e8e0d0', hat: 'straw', hatCol: '#d8b878', legs: '#4a3a2a', armR: 'up', seed: 41180, walk: t * 7, face: 'calm', flip: -1 }); human(130, 0, 1, t, { body: '#e8e0d0', hat: 'straw', hatCol: '#d8b878', legs: '#4a3a2a', armR: 'up', seed: 41181, walk: t * 7, face: 'calm', flip: -1 });
+      pencil([[-110, -190], [170, -190]], { w: 8, col: TKC.woodD, pass2: false }); rect(-10, -200, 90, 110, { wash: '#6a4a2a', washA: 1, w: 2, col: L }); poly([[-24, -200], [35, -236], [94, -200]], { wash: '#3a2a1a', washA: 1, w: 1.6, col: L }); pop();
+    push(1050, 1520, 0.85); blob([[-90, 0], [-80, -80], [60, -90], [90, -40], [80, 0]], { wash: '#8a5a3a', washA: 1, w: 2, col: L }); ell(110, -110, 34, 26, { wash: '#8a5a3a', washA: 1, w: 2, col: L }); for (const d of [-70, -40, 40, 70]) pencil([[d, 0], [d, 70]], { w: 7, col: '#5a3a22', pass2: false }); pencil([[-90, -60], [-120, -10]], { w: 5, col: '#3a2a1a', pass2: false }); pop();
+    push(-120, 1640, 0.7); blob([[-40, 0], [-30, -30], [30, -34], [44, -14], [34, 2]], { wash: '#c8a878', washA: 1, w: 1.4, col: L }); ell(44, -40, 16, 14, { wash: '#c8a878', washA: 1, w: 1.2, col: L }); pop();
+    human(900, 1600, 0.75, t, { body: '#3a5a8a', hat: 'straw', hatCol: '#d8b878', legs: '#2a2a2a', armR: 'hold', seed: 41182, face: 'smile', flip: -1 }); push(900, 1440, 0.75); pencil([[-120, 0], [120, 0]], { w: 6, col: TKC.woodD, pass2: false }); for (const d of [-110, 110]) { pencil([[d, 0], [d, 60]], { w: 2, col: '#3a2a1a', pass2: false }); ell(d, 80, 34, 24, { wash: '#c8a868', washA: 1, w: 1.6, col: L }); } pop(); }
+  function fg(t) {                                                   // передний план: бочки, ящики с рыбой, циновка, сеть
+    push(820, 1930, 1.2); for (let q = 0; q < 2; q++) { rect(-60 + q * 130, -110, 110, 110, { wash: TKC.wood, washA: 1, w: 2, col: L }); for (let r = 0; r < 3; r++) pencil([[-60 + q * 130, -90 + r * 34], [50 + q * 130, -90 + r * 34]], { w: 3, col: TKC.woodD, pass2: false }); } pop();
+    push(80, 1960, 1.2); rect(-160, -40, 320, 40, { wash: '#c8b078', washA: 1, w: 1.6, col: L }); for (let f = 0; f < 6; f++) ell(-120 + f * 48, -50, 22, 9, { wash: '#a8b8c8', washA: 1, w: 1, col: L }); pop();
+    push(1180, 1900, 1.2); for (let q = 0; q < 8; q++) pencil([[-120 + q * 30, 0], [-80 + q * 30, -160]], { w: 1.4, col: '#6a5a4a', pass2: false }); for (let q = 0; q < 6; q++) pencil([[-130, -q * 28], [130, -q * 28 - 20]], { w: 1.4, col: '#6a5a4a', pass2: false }); pop(); }
+  WORLD.edo = (t, u, cat) => { lay(40, () => sky(t)); lay(7, () => town(t)); lay(2.2, () => extras(t)); lay(1, () => { street(t); cat(); }); lay(0.75, () => fg(t));  lay(0.62, () => front(t)); lay(2.6, () => haze('#f4f0e8', 0.04)); };
+  DIR.edo = {
+    outfit: 'edoTK', light: { side: -1, rim: '#fff0c8' }, grade: ['#2a2a3a', 0.05], hud,
+    act: () => [[S0.edo, 'talk'], [EV.ed_vil, 'neutral'], [EV.ed_sho, 'awe'], [EV.ed_mil, 'shock']],
+    pose: (t, u, b) => Object.assign(b, { x: 300, y: GR + 120, s: 1.0, hand: [180, -300], look: t > EV.ed_sho ? [0.7, -0.5] : [0.8, 0.1], point: t > EV.ed_sho && t < EV.ed_mil }),
+    cam: () => [[S0.edo, 560, 1160, 0.04], [EV.ed_sho, 600, 1080, -0.06, 'x'], [EV.ed_mil, 580, 1120, 0.0], [S1.edo, 580, 1120, 0.02]]
+  };
+  TRANS_IN.edo = { a: 0.1, b: 0.35, fx(k, t, A, B) { const e = sm(k); drawBuf(B); scr(() => { const r = rng(41160); for (let i = 0; i < 80; i++) { push(r() * W, lerp(-200, H + 200, (r() + e) % 1), 1.5 * (1 - e) + 0.2, r() * 6); ell(0, 0, 18, 10, { wash: TKC.sakura, washA: 1, line: false }); pop(); } ctx.save(); ctx.globalAlpha = (1 - e) * 0.85; ctx.fillStyle = TKC.paper; ctx.fillRect(0, 0, W, H); ctx.restore(); }); } };
+})();

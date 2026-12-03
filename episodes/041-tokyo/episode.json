@@ -1,0 +1,86 @@
+{
+ "num": "041",
+ "city": "Токио",
+ "title": "Токио сгорал трижды. Как вставал?",
+ "hook": "Трижды Токио сгорал дотла! Я отмотал время: как он каждый раз вставал?",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "tokyo.js",
+  "w_hook.js",
+  "w_edo.js",
+  "w_fire.js",
+  "w_capital.js",
+  "w_quake.js",
+  "w_bombs.js",
+  "w_answer.js",
+  "w_today.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "edo",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "fire",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "capital",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "quake",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "bombs",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "today",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}
