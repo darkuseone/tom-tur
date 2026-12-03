@@ -190,6 +190,7 @@ const OUTFIT = {
   hoodieVE: { top: '#1a9a9a', topD: '#0a4a50', topL: '#7ad8d0', pants: '#2c2a30', detail: 'hoodie', hat: 'cap', print: 'VENEZIA', capTxt: 'V' },
   hoodieLV: { top: '#e8288a', topD: '#7a0a46', topL: '#ff8ac8', pants: '#1e1e2a', detail: 'hoodie', hat: 'cap', print: 'VEGAS', capTxt: 'LV' },
   hoodieKG: { top: '#e8961a', topD: '#7a4206', topL: '#ffc870', pants: '#2a2a30', detail: 'hoodie', hat: 'cap', print: 'KÖNIGSBERG 39', capTxt: '39' },
+  hoodieDB: { top: '#d8a420', topD: '#6a4a06', topL: '#ffe08a', pants: '#2a2a30', detail: 'hoodie', hat: 'cap', print: 'DUBAI', capTxt: 'D' },
   // ---- добавлено tools/add_costume.py
   hoodieFI: { top: '#f2f4f6', topD: '#8a96a8', topL: '#ffffff', pants: '#1c3a7a', detail: 'hoodie', hat: 'cap', print: 'SUOMI', capTxt: 'FI' }
 };

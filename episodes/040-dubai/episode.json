@@ -1,0 +1,96 @@
+{
+ "num": "040",
+ "city": "Дубай",
+ "title": "Дубай поднялся на нефти? Проверил",
+ "hook": "Пятьдесят девять тысяч — весь Дубай в шестьдесят восьмом! Я проверил: его правда подняла нефть?",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "dubai.js",
+  "w_hook.js",
+  "w_clan.js",
+  "w_pearl.js",
+  "w_crash.js",
+  "w_creek.js",
+  "w_oil.js",
+  "w_burj.js",
+  "w_answer.js",
+  "w_today.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "clan",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "pearl",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "crash",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "creek",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "oil",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "burj",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "today",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ],
+ "voice_tempo": {
+  "h2": 1.15
+ }
+}

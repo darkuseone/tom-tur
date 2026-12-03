@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/040-dubai/vf/h1.wav",
+    "duration": 4.83
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.47, "value": "C" },
+    { "start": 0.47, "end": 0.89, "value": "B" },
+    { "start": 0.89, "end": 1.03, "value": "C" },
+    { "start": 1.03, "end": 1.31, "value": "B" },
+    { "start": 1.31, "end": 1.38, "value": "F" },
+    { "start": 1.38, "end": 1.59, "value": "B" },
+    { "start": 1.59, "end": 1.73, "value": "D" },
+    { "start": 1.73, "end": 1.80, "value": "B" },
+    { "start": 1.80, "end": 1.88, "value": "A" },
+    { "start": 1.88, "end": 2.04, "value": "C" },
+    { "start": 2.04, "end": 2.11, "value": "B" },
+    { "start": 2.11, "end": 2.18, "value": "G" },
+    { "start": 2.18, "end": 2.39, "value": "B" },
+    { "start": 2.39, "end": 2.46, "value": "C" },
+    { "start": 2.46, "end": 2.54, "value": "A" },
+    { "start": 2.54, "end": 2.69, "value": "C" },
+    { "start": 2.69, "end": 2.76, "value": "B" },
+    { "start": 2.76, "end": 2.84, "value": "A" },
+    { "start": 2.84, "end": 2.95, "value": "E" },
+    { "start": 2.95, "end": 3.30, "value": "A" },
+    { "start": 3.30, "end": 3.42, "value": "B" },
+    { "start": 3.42, "end": 3.49, "value": "C" },
+    { "start": 3.49, "end": 3.56, "value": "G" },
+    { "start": 3.56, "end": 3.63, "value": "B" },
+    { "start": 3.63, "end": 3.71, "value": "A" },
+    { "start": 3.71, "end": 3.88, "value": "B" },
+    { "start": 3.88, "end": 3.95, "value": "E" },
+    { "start": 3.95, "end": 4.02, "value": "F" },
+    { "start": 4.02, "end": 4.20, "value": "B" },
+    { "start": 4.20, "end": 4.33, "value": "C" },
+    { "start": 4.33, "end": 4.61, "value": "B" },
+    { "start": 4.61, "end": 4.68, "value": "C" },
+    { "start": 4.68, "end": 4.82, "value": "B" },
+    { "start": 4.82, "end": 4.83, "value": "X" }
+  ]
+}
