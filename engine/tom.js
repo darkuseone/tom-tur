@@ -195,7 +195,14 @@ const OUTFIT = {
   kimonoTK: { top: '#2a3a6a', topD: '#141c3a', topL: '#5a6aa8', pants: '#2a2a2e', detail: 'seonbi', hat: 'straw', boots: 'shoe', long: 1 },
   edoTK: { top: '#8a4a2a', topD: '#4a2210', topL: '#c8805a', pants: '#3a2a22', detail: 'seonbi', boots: 'shoe', long: 1 },
   // ---- добавлено tools/add_costume.py
-  hoodieFI: { top: '#f2f4f6', topD: '#8a96a8', topL: '#ffffff', pants: '#1c3a7a', detail: 'hoodie', hat: 'cap', print: 'SUOMI', capTxt: 'FI' }
+  hoodieFI: { top: '#f2f4f6', topD: '#8a96a8', topL: '#ffffff', pants: '#1c3a7a', detail: 'hoodie', hat: 'cap', print: 'SUOMI', capTxt: 'FI' },
+  // ---- добавлено tools/add_costume.py
+  hoodieSMR: { top: '#2e5f8a', topD: '#10273c', topL: '#7fb2d8', pants: '#2a2c34', detail: 'hoodie', hat: 'cap', print: 'САМАРА', capTxt: 'С' },
+  // ---- добавлено tools/add_costume.py
+  arpW: { top: '#2a3046', topD: '#121624', topL: '#5a6488', pants: '#262a3a', detail: 'metro', hat: 'brodie', boots: 'leather', canvas: 1 },
+  hoodieLDN: { top: '#b8231e', topD: '#4a0a08', topL: '#f07a68', pants: '#23262e', detail: 'hoodie', hat: 'cap', print: 'LONDON', capTxt: 'L' },
+  // ---- добавлено tools/add_costume.py
+  romanL: { top: '#a8302a', topD: '#4a0e0a', topL: '#d86a5a', pants: '#a8302a', detail: 'rubakha', hat: 'laurel', boots: 'leather', stitch: '#e8b84a', long: 1 }
 };
 
 function tom(o = {}) {
@@ -1258,6 +1265,15 @@ const HAT6 = {
     for (let k = 0; k < 4; k++) pencil([[-100, -56 - k * 22], [-20, -70 - k * 24], [96, -54 - k * 18]], { w: 2.4, col: '#b8b0a0', a: 0.85, pass2: false });
     blob([[96, -60], [128, -20], [118, 30], [100, -10]], { wash: '#e8e2d4', washA: 1, w: 2.4, col: TM.line });
     ell(0, -96, 14, 14, { wash: '#2a8a5a', washA: 1, w: 2, col: TM.line });
+  },
+  // ---- добавлено tools/add_costume.py
+  brodie(t, o, fx, L) {                                               // британская каска «Броди» 1940 (дружинник ПВО): широкие плоские поля, мелкий купол, белая «W»
+    const C = '#2e3236', CD = '#14171a';
+    const br = ell(0, -70, 176, 30, { wash: C, washA: 1, w: 3, col: TM.line, key: 470 }); shadeG(br.path, 0, -44, 0, -96, CD, 0.6);
+    const P = [[-112, -78], [-100, -124], [-60, -150], [0, -158], [60, -150], [100, -124], [112, -78], [0, -72]];
+    const dp = blob(P, { wash: C, washA: 1, w: 3.2, col: TM.line, key: 471 }); metalG(dp.path, L.side * 40, -140, 150, '#9aa2a8', C, CD);
+    txt('W', 0, -106, 46, { col: '#f4f0e4', font: 'Osw' });
+    line([[-96, -76], [-92, -20], [-70, 30]], { w: 3, col: '#1a1a1a', pass2: false }); line([[96, -76], [92, -20], [70, 30]], { w: 3, col: '#1a1a1a', pass2: false });
   }
 };
 /* ---- рукава: кольчуга, прорези, закатанные рукава, манжеты, «венгерские узлы», известь */

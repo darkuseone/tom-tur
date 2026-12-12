@@ -1,0 +1,100 @@
+{
+ "num": "042",
+ "city": "Самара",
+ "title": "Бункер Сталина под Самарой. Зачем?",
+ "hook": "Бункер Сталина! Я спустился под Самару на тридцать семь метров. А Сталин — ни разу.",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "samara.js",
+  "w_hook.js",
+  "w_fort.js",
+  "w_razin.js",
+  "w_beer.js",
+  "w_rename.js",
+  "w_evac.js",
+  "w_symph.js",
+  "w_dig.js",
+  "w_answer.js",
+  "w_today.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "fort",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "razin",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "beer",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "rename",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "evac",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "symph",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "dig",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "s8"
+   ]
+  ],
+  [
+   "today",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}
