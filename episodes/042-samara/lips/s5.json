@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/042-samara/vf/s5.wav",
+    "duration": 3.95
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.09, "value": "A" },
+    { "start": 0.09, "end": 0.13, "value": "C" },
+    { "start": 0.13, "end": 0.38, "value": "B" },
+    { "start": 0.38, "end": 0.45, "value": "E" },
+    { "start": 0.45, "end": 0.52, "value": "B" },
+    { "start": 0.52, "end": 0.60, "value": "A" },
+    { "start": 0.60, "end": 0.82, "value": "B" },
+    { "start": 0.82, "end": 0.89, "value": "G" },
+    { "start": 0.89, "end": 0.96, "value": "F" },
+    { "start": 0.96, "end": 1.09, "value": "A" },
+    { "start": 1.09, "end": 1.17, "value": "B" },
+    { "start": 1.17, "end": 1.25, "value": "A" },
+    { "start": 1.25, "end": 1.33, "value": "B" },
+    { "start": 1.33, "end": 1.43, "value": "A" },
+    { "start": 1.43, "end": 1.49, "value": "B" },
+    { "start": 1.49, "end": 1.57, "value": "A" },
+    { "start": 1.57, "end": 1.62, "value": "F" },
+    { "start": 1.62, "end": 1.66, "value": "B" },
+    { "start": 1.66, "end": 1.87, "value": "E" },
+    { "start": 1.87, "end": 2.15, "value": "B" },
+    { "start": 2.15, "end": 2.30, "value": "X" },
+    { "start": 2.30, "end": 2.42, "value": "B" },
+    { "start": 2.42, "end": 2.49, "value": "G" },
+    { "start": 2.49, "end": 2.63, "value": "F" },
+    { "start": 2.63, "end": 2.71, "value": "A" },
+    { "start": 2.71, "end": 2.94, "value": "F" },
+    { "start": 2.94, "end": 3.01, "value": "G" },
+    { "start": 3.01, "end": 3.22, "value": "B" },
+    { "start": 3.22, "end": 3.38, "value": "A" },
+    { "start": 3.38, "end": 3.42, "value": "B" },
+    { "start": 3.42, "end": 3.50, "value": "A" },
+    { "start": 3.50, "end": 3.94, "value": "B" },
+    { "start": 3.94, "end": 3.95, "value": "X" }
+  ]
+}
