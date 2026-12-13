@@ -10,8 +10,17 @@
  },
  "worlds": [
   "props.js",
+  "ekb.js",
   "w_hook.js",
+  "w_idol.js",
+  "w_dam.js",
+  "w_ipatiev.js",
+  "w_hermitage.js",
+  "w_u2.js",
+  "w_demolish.js",
+  "w_answer.js",
   "w_today.js",
+  "w_button.js",
   "w_cover.js"
  ],
  "scenes": [
