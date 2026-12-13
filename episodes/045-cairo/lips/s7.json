@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/045-cairo/vf/s7.wav",
+    "duration": 5.90
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.16, "value": "F" },
+    { "start": 0.16, "end": 0.24, "value": "A" },
+    { "start": 0.24, "end": 0.65, "value": "B" },
+    { "start": 0.65, "end": 0.72, "value": "C" },
+    { "start": 0.72, "end": 0.79, "value": "B" },
+    { "start": 0.79, "end": 0.87, "value": "A" },
+    { "start": 0.87, "end": 1.25, "value": "B" },
+    { "start": 1.25, "end": 1.33, "value": "A" },
+    { "start": 1.33, "end": 1.60, "value": "B" },
+    { "start": 1.60, "end": 2.13, "value": "A" },
+    { "start": 2.13, "end": 2.18, "value": "F" },
+    { "start": 2.18, "end": 2.29, "value": "H" },
+    { "start": 2.29, "end": 2.36, "value": "D" },
+    { "start": 2.36, "end": 2.50, "value": "B" },
+    { "start": 2.50, "end": 2.58, "value": "A" },
+    { "start": 2.58, "end": 2.76, "value": "F" },
+    { "start": 2.76, "end": 2.90, "value": "B" },
+    { "start": 2.90, "end": 2.97, "value": "C" },
+    { "start": 2.97, "end": 3.18, "value": "B" },
+    { "start": 3.18, "end": 3.26, "value": "A" },
+    { "start": 3.26, "end": 3.67, "value": "B" },
+    { "start": 3.67, "end": 3.79, "value": "X" },
+    { "start": 3.79, "end": 4.28, "value": "B" },
+    { "start": 4.28, "end": 4.35, "value": "E" },
+    { "start": 4.35, "end": 4.43, "value": "A" },
+    { "start": 4.43, "end": 4.48, "value": "C" },
+    { "start": 4.48, "end": 4.81, "value": "B" },
+    { "start": 4.81, "end": 4.95, "value": "C" },
+    { "start": 4.95, "end": 5.02, "value": "B" },
+    { "start": 5.02, "end": 5.10, "value": "A" },
+    { "start": 5.10, "end": 5.15, "value": "E" },
+    { "start": 5.15, "end": 5.26, "value": "B" },
+    { "start": 5.26, "end": 5.33, "value": "G" },
+    { "start": 5.33, "end": 5.89, "value": "B" },
+    { "start": 5.89, "end": 5.90, "value": "X" }
+  ]
+}
