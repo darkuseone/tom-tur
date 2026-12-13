@@ -3,7 +3,8 @@
 Сверяет ручные ударения (U+0301) с моделью RUAccent (словарь + омографы: за́мок/замо́к, сне́сли/снесли́ по контексту)
 и со словарём проекта docs/stress.md (слова, которые ElevenLabs уже читал неверно, и как их писать).
 Печатает: нет ударения / два ударения / ударение не на гласной / расхождение с моделью (решать глазами) / замены из словаря.
---fix: ставит ударение модели только туда, где его нет, и применяет словарь проекта; ручные ударения не трогает.
+--fix: ставит ударение модели туда, где его нет или где ручное расходится с моделью, и применяет словарь проекта.
+Расхождение с моделью = ошибка (владелец 13.12.2026). Исключения (имена, термины, решения владельца) — только строкой в docs/stress.md.
 Установка один раз: pip install ruaccent (без torch, модели ~200 МБ скачаются в кэш при первом запуске)."""
 import json, re, sys
 from pathlib import Path
@@ -53,9 +54,11 @@ for k, raw in L.items():
     new = plain
     for w in WORD.findall(plain):
         base = w.replace(ACC, ''); nv = sum(1 for ch in base if ch in V); p = pos(w); lw = base.lower()
-        if lw in RULES and w != RULES[lw]:
-            print(f'{k}: «{w}» → словарь проекта: «{RULES[lw]}»'); issues += 1
-            if FIX: new = re.sub(rf'(?<![А-Яа-яЁё́]){re.escape(w)}(?![А-Яа-яЁё́])', RULES[lw], new, count=1)
+        if lw in RULES:                                              # словарь проекта главнее модели (решения владельца и проверенные имена)
+            rw = RULES[lw]; rw = (rw[0].upper() + rw[1:]) if w[0].isupper() else rw      # регистр слова сохраняем
+            if w.lower() != rw.lower():
+                print(f'{k}: «{w}» → словарь проекта: «{rw}»'); issues += 1
+                if FIX: new = re.sub(rf'(?<![А-Яа-яЁё́]){re.escape(w)}(?![А-Яа-яЁё́])', rw, new, count=1)
             continue
         if nv < 2 or '-' in base: continue
         if len(p) > 1: print(f'{k}: «{w}» — два ударения'); issues += 1; continue
@@ -68,9 +71,11 @@ for k, raw in L.items():
             if FIX and fixw: new = re.sub(rf'(?<![А-Яа-яЁё́]){re.escape(base)}(?![А-Яа-яЁё́])', fixw, new, count=1)
         elif mp is not None and p[0] != mp:
             vi = -1; mw = ''.join(ch + (ACC if (vi := vi + 1) == mp else '') if ch in V else ch for ch in base)
-            print(f'{k}: «{w}» ≠ модель «{mw}» — проверить (имена собственные модель часто не знает)'); issues += 1
+            print(f'{k}: ОШИБКА «{w}» ≠ модель «{mw}» — взять вариант модели; своё оставить можно, только вписав слово в docs/stress.md с причиной'); issues += 1   # владелец 13.12.2026: «Нобе́левка», «скважи́ну» — пролёты из-за отклонённых расхождений
+            if FIX: new = re.sub(rf'(?<![А-Яа-яЁё́]){re.escape(w)}(?![А-Яа-яЁё́])', mw, new, count=1)
     if FIX:
         for tg in tags: new = new.replace('\u0000', tg, 1)
         out[k] = new
 if FIX: json.dump(out, open(F, 'w'), ensure_ascii=False, indent=1); print('записано:', F.relative_to(ROOT))
-print('ok: ударения в порядке' if not issues else f'итого замечаний: {issues}')
+print('ok: ударения в порядке' if not issues else f'итого замечаний: {issues} — до озвучки исправить все (озвучка с замечаниями запрещена, 13.12.2026)')
+sys.exit(1 if issues else 0)
