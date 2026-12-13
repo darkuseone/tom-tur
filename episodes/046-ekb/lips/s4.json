@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/046-ekb/vf/s4.wav",
+    "duration": 4.52
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.10, "value": "B" },
+    { "start": 0.10, "end": 0.24, "value": "E" },
+    { "start": 0.24, "end": 0.32, "value": "A" },
+    { "start": 0.32, "end": 0.52, "value": "E" },
+    { "start": 0.52, "end": 0.59, "value": "C" },
+    { "start": 0.59, "end": 0.66, "value": "B" },
+    { "start": 0.66, "end": 0.71, "value": "A" },
+    { "start": 0.71, "end": 0.79, "value": "B" },
+    { "start": 0.79, "end": 0.87, "value": "A" },
+    { "start": 0.87, "end": 1.03, "value": "F" },
+    { "start": 1.03, "end": 1.31, "value": "B" },
+    { "start": 1.31, "end": 1.42, "value": "A" },
+    { "start": 1.42, "end": 1.76, "value": "B" },
+    { "start": 1.76, "end": 2.06, "value": "A" },
+    { "start": 2.06, "end": 2.28, "value": "B" },
+    { "start": 2.28, "end": 2.42, "value": "E" },
+    { "start": 2.42, "end": 2.70, "value": "B" },
+    { "start": 2.70, "end": 2.77, "value": "D" },
+    { "start": 2.77, "end": 2.85, "value": "A" },
+    { "start": 2.85, "end": 2.99, "value": "F" },
+    { "start": 2.99, "end": 3.13, "value": "C" },
+    { "start": 3.13, "end": 3.34, "value": "B" },
+    { "start": 3.34, "end": 3.41, "value": "C" },
+    { "start": 3.41, "end": 3.83, "value": "B" },
+    { "start": 3.83, "end": 4.04, "value": "C" },
+    { "start": 4.04, "end": 4.12, "value": "A" },
+    { "start": 4.12, "end": 4.18, "value": "B" },
+    { "start": 4.18, "end": 4.37, "value": "C" },
+    { "start": 4.37, "end": 4.51, "value": "B" },
+    { "start": 4.51, "end": 4.52, "value": "X" }
+  ]
+}
