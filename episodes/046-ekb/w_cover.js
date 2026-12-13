@@ -1,3 +1,5 @@
-/* Обложка: Том в ключевой локации + крупный текст-хук. */
-const COVER = { scene: 'hook', t: 2.0, cam: { x: 540, y: 900, z: 0.1 }, pose: { expr: 'shock', expr2: 'shock', ek: 1 },
-  title: [['TODO', '#f6ecd6'], ['TODO?!', '#e8a33c']], size: 190, ty: 360, badge: 'ЕКАТЕРИНБУРГ', sub: 'история за 60 секунд' };
+/* Обложка: зимняя Плотинка хука, Том в шоке показывает вверх; текст — «ЕКАТЕРИНА II? / МИМО!». */
+const COVER = { scene: 'hook', t: 2.4, cam: { x: 560, y: 1000, z: 0.04 }, pose: { expr: 'shock', expr2: 'shock', ek: 1, point: true, look: [0.6, -0.5] },
+  title: [['ЕКАТЕРИНА II?', '#f6ecd6'], ['МИМО!', '#ff5a3a']], size: 165, ty: 400, badge: 'ЕКАТЕРИНБУРГ', sub: '300 лет · история за 60 секунд' };
+// Сквозная нить: бейдж «ИМЯ ГОРОДА» в каждой эпохе (СВЕРДЛОВСК с 1924 по 1991)
+Object.keys(EK_NAME).forEach(n => { if (!DIR[n]) return; const h = DIR[n].hud; DIR[n].hud = t => { if (h) h(t); ekBadge(t, n); }; });
