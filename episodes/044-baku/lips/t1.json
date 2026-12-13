@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/044-baku/vf/t1.wav",
+    "duration": 5.59
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.06, "value": "B" },
+    { "start": 0.06, "end": 0.33, "value": "F" },
+    { "start": 0.33, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.82, "value": "C" },
+    { "start": 0.82, "end": 0.96, "value": "B" },
+    { "start": 0.96, "end": 1.04, "value": "A" },
+    { "start": 1.04, "end": 1.12, "value": "F" },
+    { "start": 1.12, "end": 1.68, "value": "E" },
+    { "start": 1.68, "end": 1.82, "value": "B" },
+    { "start": 1.82, "end": 1.90, "value": "A" },
+    { "start": 1.90, "end": 2.01, "value": "C" },
+    { "start": 2.01, "end": 2.22, "value": "F" },
+    { "start": 2.22, "end": 2.30, "value": "A" },
+    { "start": 2.30, "end": 2.59, "value": "B" },
+    { "start": 2.59, "end": 2.75, "value": "X" },
+    { "start": 2.75, "end": 2.82, "value": "B" },
+    { "start": 2.82, "end": 2.89, "value": "H" },
+    { "start": 2.89, "end": 2.96, "value": "B" },
+    { "start": 2.96, "end": 3.04, "value": "A" },
+    { "start": 3.04, "end": 3.33, "value": "B" },
+    { "start": 3.33, "end": 3.47, "value": "F" },
+    { "start": 3.47, "end": 3.54, "value": "C" },
+    { "start": 3.54, "end": 3.89, "value": "B" },
+    { "start": 3.89, "end": 3.97, "value": "A" },
+    { "start": 3.97, "end": 4.10, "value": "E" },
+    { "start": 4.10, "end": 4.59, "value": "B" },
+    { "start": 4.59, "end": 4.67, "value": "A" },
+    { "start": 4.67, "end": 5.37, "value": "B" },
+    { "start": 5.37, "end": 5.51, "value": "C" },
+    { "start": 5.51, "end": 5.58, "value": "B" },
+    { "start": 5.58, "end": 5.59, "value": "X" }
+  ]
+}

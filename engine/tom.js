@@ -206,7 +206,11 @@ const OUTFIT = {
   // ---- добавлено tools/add_costume.py
   hoodieBAKU: { top: '#1f8a8a', topD: '#0a3a3c', topL: '#6fd0c8', pants: '#24262c', detail: 'hoodie', hat: 'cap', print: 'BAKU', capTxt: 'B' },
   // ---- добавлено tools/add_costume.py
-  vatnikBK: { top: '#2e3e52', topD: '#121a26', topL: '#5a6e88', pants: '#2a2e36', detail: 'vatnik', hat: 'flatcap', boots: 'leather' }
+  vatnikBK: { top: '#2e3e52', topD: '#121a26', topL: '#5a6e88', pants: '#2a2e36', detail: 'vatnik', hat: 'flatcap', boots: 'leather' },
+  // ---- добавлено tools/add_costume.py
+  hoodieCAI: { top: '#d49a2e', topD: '#6e4a0c', topL: '#f2cf78', pants: '#2a2620', detail: 'hoodie', hat: 'cap', print: 'CAIRO', capTxt: 'C' },
+  kemet: { top: '#f2ece0', topD: '#a89c84', topL: '#fffaf0', pants: '#f2ece0', detail: 'dervish', hat: 'nemes', boots: 'leather', long: 1 },
+  ayyub: { top: '#8a2a1e', topD: '#3a0c08', topL: '#c8604a', pants: '#e8dcc0', detail: 'knyaz', hat: 'turbanW', boots: 'leather', cuff: '#e8b84a', long: 1 }
 };
 
 function tom(o = {}) {
@@ -1278,6 +1282,15 @@ const HAT6 = {
     const dp = blob(P, { wash: C, washA: 1, w: 3.2, col: TM.line, key: 471 }); metalG(dp.path, L.side * 40, -140, 150, '#9aa2a8', C, CD);
     txt('W', 0, -106, 46, { col: '#f4f0e4', font: 'Osw' });
     line([[-96, -76], [-92, -20], [-70, 30]], { w: 3, col: '#1a1a1a', pass2: false }); line([[96, -76], [92, -20], [70, 30]], { w: 3, col: '#1a1a1a', pass2: false });
+  },
+  // ---- добавлено tools/add_costume.py
+  nemes(t, o, fx, L) {                                                   // 045: полосатый платок-немес (Древний Египет) — лобная лента, складки на макушке, лопасти к плечам
+    for (const sx of [-1, 1]) { const P = [[sx * 92, -56], [sx * 134, -40], [sx * 150, 60], [sx * 138, 128], [sx * 100, 132], [sx * 96, 20]];
+      blob(P, { wash: '#e8b83a', washA: 1, w: 3, col: TM.line });
+      for (let k = 0; k < 7; k++) { const y = -40 + k * 24; pencil([[sx * 96, y], [sx * (142 + (k > 4 ? -6 : 0)), y + 6]], { w: 7, col: '#1f4aa8', a: 0.9, pass2: false }); } }
+    const top = blob([[-104, -44], [-112, -96], [-70, -142], [0, -154], [70, -142], [112, -96], [104, -44], [0, -58]], { wash: '#e8b83a', washA: 1, w: 3, col: TM.line, key: 9620 });
+    for (let k = 0; k < 6; k++) { const y = -132 + k * 16; pencil([[-96 + k * 3, y + 20], [0, y], [96 - k * 3, y + 20]], { w: 6, col: '#1f4aa8', a: 0.85, pass2: false }); }
+    pencil([[-106, -48], [0, -62], [106, -48]], { w: 9, col: '#c8902a', pass2: false }); pencil([[-106, -48], [0, -62], [106, -48]], { w: 2.4, col: TM.line, pass2: false });
   }
 };
 /* ---- рукава: кольчуга, прорези, закатанные рукава, манжеты, «венгерские узлы», известь */

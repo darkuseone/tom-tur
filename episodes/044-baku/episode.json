@@ -1,0 +1,93 @@
+{
+  "num": "044",
+  "city": "Баку",
+  "title": "Баку: откуда деньги Нобелевки",
+  "hook": "Нобелевка — не только на динамите! Я нашёл: почти каждая восьмая крона — из Баку.",
+  "timeline": {
+    "scene_gap": 0.15,
+    "tail": 0.8,
+    "tunnel": 1.4
+  },
+  "worlds": [
+    "props.js",
+    "baku.js",
+    "w_hook.js",
+    "w_fire.js",
+    "w_well.js",
+    "w_nobel.js",
+    "w_boom.js",
+    "w_war.js",
+    "w_rocks.js",
+    "w_answer.js",
+    "w_today.js",
+    "w_button.js",
+    "w_cover.js"
+  ],
+  "scenes": [
+    [
+      "hook",
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    [
+      "tunnel",
+      []
+    ],
+    [
+      "fire",
+      [
+        "s1"
+      ]
+    ],
+    [
+      "well",
+      [
+        "s2"
+      ]
+    ],
+    [
+      "nobel",
+      [
+        "s3"
+      ]
+    ],
+    [
+      "boom",
+      [
+        "s4"
+      ]
+    ],
+    [
+      "war",
+      [
+        "s5"
+      ]
+    ],
+    [
+      "rocks",
+      [
+        "s6"
+      ]
+    ],
+    [
+      "answer",
+      [
+        "s7"
+      ]
+    ],
+    [
+      "today",
+      [
+        "t1"
+      ]
+    ],
+    [
+      "button",
+      [
+        "x1"
+      ]
+    ]
+  ]
+}
