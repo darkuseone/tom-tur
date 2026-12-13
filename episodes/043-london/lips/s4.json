@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/043-london/vf/s4.wav",
+    "duration": 5.49
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.36, "value": "E" },
+    { "start": 0.36, "end": 0.50, "value": "C" },
+    { "start": 0.50, "end": 1.13, "value": "B" },
+    { "start": 1.13, "end": 1.20, "value": "F" },
+    { "start": 1.20, "end": 1.48, "value": "B" },
+    { "start": 1.48, "end": 1.55, "value": "C" },
+    { "start": 1.55, "end": 1.69, "value": "B" },
+    { "start": 1.69, "end": 1.77, "value": "A" },
+    { "start": 1.77, "end": 1.89, "value": "B" },
+    { "start": 1.89, "end": 2.17, "value": "C" },
+    { "start": 2.17, "end": 2.24, "value": "E" },
+    { "start": 2.24, "end": 2.31, "value": "C" },
+    { "start": 2.31, "end": 2.38, "value": "A" },
+    { "start": 2.38, "end": 2.44, "value": "C" },
+    { "start": 2.44, "end": 2.58, "value": "A" },
+    { "start": 2.58, "end": 2.75, "value": "B" },
+    { "start": 2.75, "end": 2.96, "value": "H" },
+    { "start": 2.96, "end": 3.03, "value": "C" },
+    { "start": 3.03, "end": 3.24, "value": "B" },
+    { "start": 3.24, "end": 3.38, "value": "C" },
+    { "start": 3.38, "end": 3.59, "value": "B" },
+    { "start": 3.59, "end": 3.73, "value": "C" },
+    { "start": 3.73, "end": 3.80, "value": "B" },
+    { "start": 3.80, "end": 3.87, "value": "C" },
+    { "start": 3.87, "end": 4.26, "value": "B" },
+    { "start": 4.26, "end": 4.29, "value": "A" },
+    { "start": 4.29, "end": 4.37, "value": "D" },
+    { "start": 4.37, "end": 4.45, "value": "A" },
+    { "start": 4.45, "end": 5.13, "value": "B" },
+    { "start": 5.13, "end": 5.20, "value": "E" },
+    { "start": 5.20, "end": 5.28, "value": "A" },
+    { "start": 5.28, "end": 5.41, "value": "E" },
+    { "start": 5.41, "end": 5.48, "value": "B" },
+    { "start": 5.48, "end": 5.49, "value": "X" }
+  ]
+}
