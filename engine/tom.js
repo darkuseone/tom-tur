@@ -210,7 +210,9 @@ const OUTFIT = {
   // ---- добавлено tools/add_costume.py
   hoodieCAI: { top: '#d49a2e', topD: '#6e4a0c', topL: '#f2cf78', pants: '#2a2620', detail: 'hoodie', hat: 'cap', print: 'CAIRO', capTxt: 'C' },
   kemet: { top: '#f2ece0', topD: '#a89c84', topL: '#fffaf0', pants: '#f2ece0', detail: 'dervish', hat: 'nemes', boots: 'leather', long: 1 },
-  ayyub: { top: '#8a2a1e', topD: '#3a0c08', topL: '#c8604a', pants: '#e8dcc0', detail: 'knyaz', hat: 'turbanW', boots: 'leather', cuff: '#e8b84a', long: 1 }
+  ayyub: { top: '#8a2a1e', topD: '#3a0c08', topL: '#c8604a', pants: '#e8dcc0', detail: 'knyaz', hat: 'turbanW', boots: 'leather', cuff: '#e8b84a', long: 1 },
+  // ---- добавлено tools/add_costume.py
+    mamluk: { top: '#2a3a7a', topD: '#0e1640', topL: '#6a7ac8', pants: '#e8dcc0', detail: 'knyaz', hat: 'turbanW', boots: 'leather', cuff: '#e8b84a', long: 1 }
 };
 
 function tom(o = {}) {

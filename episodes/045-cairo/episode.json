@@ -1,85 +1,93 @@
 {
- "num": "045",
- "city": "Каир",
- "title": "Каир: кто отбил нос Сфинксу",
- "hook": "Нос Сфинксу отстрелил Наполеон? Я отмотал сорок пять веков — и нашёл виновника.",
- "timeline": {
-  "scene_gap": 0.15,
-  "tail": 0.8,
-  "tunnel": 1.4
- },
- "worlds": [
-  "props.js",
-  "cairo.js",
-  "w_hook.js",
-  "w_carve.js",
-  "w_cover.js"
- ],
- "scenes": [
-  [
-   "hook",
-   [
-    "h1",
-    "h2"
-   ]
+  "num": "045",
+  "city": "Каир",
+  "title": "Каир: кто отбил нос Сфинксу",
+  "hook": "Нос Сфинксу отстрелил Наполеон? Я отмотал сорок пять веков — и нашёл виновника.",
+  "timeline": {
+    "scene_gap": 0.15,
+    "tail": 0.8,
+    "tunnel": 1.4
+  },
+  "worlds": [
+    "props.js",
+    "cairo.js",
+    "w_hook.js",
+    "w_carve.js",
+    "w_sand.js",
+    "w_qahira.js",
+    "w_citadel.js",
+    "w_napoleon.js",
+    "w_norden.js",
+    "w_answer.js",
+    "w_today.js",
+    "w_button.js",
+    "w_cover.js"
   ],
-  [
-   "tunnel",
-   []
-  ],
-  [
-   "carve",
-   [
-    "s1"
-   ]
-  ],
-  [
-   "sand",
-   [
-    "s2"
-   ]
-  ],
-  [
-   "qahira",
-   [
-    "s3"
-   ]
-  ],
-  [
-   "citadel",
-   [
-    "s4"
-   ]
-  ],
-  [
-   "napoleon",
-   [
-    "s5"
-   ]
-  ],
-  [
-   "norden",
-   [
-    "s6"
-   ]
-  ],
-  [
-   "answer",
-   [
-    "s7"
-   ]
-  ],
-  [
-   "today",
-   [
-    "t1"
-   ]
-  ],
-  [
-   "button",
-   [
-    "x1"
-   ]
+  "scenes": [
+    [
+      "hook",
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    [
+      "tunnel",
+      []
+    ],
+    [
+      "carve",
+      [
+        "s1"
+      ]
+    ],
+    [
+      "sand",
+      [
+        "s2"
+      ]
+    ],
+    [
+      "qahira",
+      [
+        "s3"
+      ]
+    ],
+    [
+      "citadel",
+      [
+        "s4"
+      ]
+    ],
+    [
+      "napoleon",
+      [
+        "s5"
+      ]
+    ],
+    [
+      "norden",
+      [
+        "s6"
+      ]
+    ],
+    [
+      "answer",
+      [
+        "s7"
+      ]
+    ],
+    [
+      "today",
+      [
+        "t1"
+      ]
+    ],
+    [
+      "button",
+      [
+        "x1"
+      ]
+    ]
   ]
- ]
 }

@@ -38,7 +38,7 @@ function pyramidCA(x, y, w, h, t, o = {}) { const L = CAC.ink, sd = o.side ?? 1,
   pop(); }
 
 // ---------- Сфинкс в профиль (голова слева): o.nose 0..1, o.fresh — свежая роспись, o.sand 0..1 — засыпан, o.flip
-function sphinxSide(x, y, s, t, o = {}) { const L = CAC.ink, c = o.fresh ? '#d4884a' : CAC.stone, cd = o.fresh ? '#8a4220' : CAC.stoneD; push(x, y, s, 0, o.flip || 1);
+function sphinxSide(x, y, s, t, o = {}) { const L = CAC.ink, c = o.col || (o.fresh ? '#d4884a' : CAC.stone), cd = o.colD || (o.fresh ? '#8a4220' : CAC.stoneD); push(x, y, s, 0, o.flip || 1);
   for (const dx of [-380, -330]) { const p = blob([[dx, 0], [dx, -34], [dx + 30, -48], [dx + 210, -50], [dx + 230, 0]], { wash: c, washA: 1, w: 2.4, col: L }); for (let q = 0; q < 3; q++) pencil([[dx + 4, -10 - q * 9], [dx + 18, -12 - q * 9]], { w: 1.6, col: L, a: 0.6, pass2: false }); }
   const body = blob([[-170, 0], [-160, -120], [-80, -150], [110, -146], [250, -126], [340, -80], [372, 0]], { wash: c, washA: 1, w: 2.6, col: L });
   shadeG(body.path, 0, -150, 0, 0, cd, 0.45); for (let q = 0; q < 7; q++) pencil([[-150 + q * 6, -20 - q * 18], [340 - q * 12, -16 - q * 17]], { w: 1.6, col: cd, a: 0.55, pass2: false });
@@ -56,8 +56,8 @@ function sphinxSide(x, y, s, t, o = {}) { const L = CAC.ink, c = o.fresh ? '#d48
   const nk = o.nose ?? 1; if (nk > 0) { push(hx - 52, hy + 4, 1); poly([[0, -26], [-22 * nk, 10], [0, 14]], { wash: o.fresh ? '#c0603a' : c, washA: 1, w: 2.2, col: L }); pop(); }
   else { blob([[hx - 54, hy - 20], [hx - 44, hy - 26], [hx - 40, hy + 14], [hx - 52, hy + 18]], { wash: cd, washA: 1, w: 1.6, col: L }); pencil([[hx - 46, hy - 14], [hx - 44, hy + 10]], { w: 1.4, col: L, a: 0.7, pass2: false }); }
   blob([[hx - 52, hy + 26], [hx - 40, hy + 24], [hx - 32, hy + 30], [hx - 40, hy + 38], [hx - 50, hy + 36]], { wash: o.fresh ? '#8a2a1a' : cd, washA: 1, w: 1.4, col: L }); pencil([[hx + 4, hy - 64], [hx - 20, hy - 76]], { w: 6, col: o.fresh ? CAC.gold : cd, pass2: false });
-  if (o.sand) { const lv = -o.sand * 270; const sd = blob([[-520, 40], [-500, lv + 40], [-300, lv - 10], [-100, lv + 20], [160, lv - 20], [420, lv + 30], [520, 40]], { wash: CAC.sand, washA: 1, w: 2.4, col: L });
-    shadeG(sd.path, 0, lv, 0, 40, CAC.sandD, 0.35); for (let q = 0; q < 6; q++) pencil([[-460 + q * 160, lv + 40 + (q % 2) * 20], [-380 + q * 160, lv + 30 + (q % 2) * 20]], { w: 2, col: CAC.sandD, a: 0.6, pass2: false }); }
+  if (o.sand) { const lv = -o.sand * 270; const sd = blob([[-520, 40], [-500, lv + 40], [-300, lv - 10], [-100, lv + 20], [160, lv - 20], [420, lv + 30], [520, 40]], { wash: o.sandCol || CAC.sand, washA: 1, w: 2.4, col: L });
+    shadeG(sd.path, 0, lv, 0, 40, CAC.sandD, 0.35); ell(-230, lv + 10, 150, 22, { wash: '#8a5a2a', washA: 0.35, line: false }); for (let q = 0; q < 6; q++) pencil([[-460 + q * 160, lv + 40 + (q % 2) * 20], [-380 + q * 160, lv + 30 + (q % 2) * 20]], { w: 2, col: CAC.sandD, a: 0.6, pass2: false }); }
   pop(); }
 
 // ---------- Сфинкс анфас (крупно, голова): o.nose 0..1 (0 — отбит), o.marks 0..1 — следы долот, o.fresh — роспись, o.chip — летящие осколки (время)
@@ -153,3 +153,27 @@ DIR.tunnel = { outfit: 'hoodieCAI', light: { side: 1, rim: '#ffe0a0' }, grade: [
   pose: (t, u, b) => { const p = u / (S1.tunnel - S0.tunnel), a = -6.283 * sm(clamp(p / 0.75)), R = 300;
     return Object.assign(b, { x: 540 + Math.sin(a) * R, y: 980 - Math.cos(a) * R + 20, s: 0.78, rot: a, look: [0, -0.4], hand: [150, -380], handF: [-150, -380], tailUp: true, watchInHand: true, glow: 0.3, spin: p * 4 }); },
   cam: () => [[S0.tunnel, 540, 960, 0], [S0.tunnel + 0.9, 540, 940, 0.08], [S1.tunnel, 540, 920, 0.16]] };
+
+// ---------- конь (из 020, голова вправо), борзая-тесем, колесница, двойная корона
+function horseCA(x, y, s, t, o = {}) { push(x, y, s, 0, o.flip || 1); const L = CAC.ink, c = o.col || '#7a4a24', st = Math.sin(t * (o.walk || 0) * 6);
+  for (const [lx, ph] of [[-70, 0], [-50, 1.5], [60, 0.8], [80, 2.3]]) pencil([[lx, -110], [lx + Math.sin(ph + t * (o.walk || 0) * 6) * 12, -10], [lx + 4 + Math.sin(ph + t * (o.walk || 0) * 6) * 14, 0]], { w: 10, col: lerpC(c, '#000000', 0.3), pass2: false });
+  blob([[-100, -110], [-90, -170], [0, -180], [80, -170], [110, -130], [90, -100], [-60, -96]], { wash: c, washA: 1, w: 2.2, col: L });
+  const hd = o.graze ? [[80, -160], [130, -120], [150, -60], [176, -50], [170, -80], [140, -150], [110, -130]] : [[80, -160], [120, -230], [150, -250], [180, -230], [176, -210], [140, -190], [110, -130]];
+  blob(hd, { wash: c, washA: 1, w: 2.2, col: L }); if (!o.graze) ell(160, -236, 4, 4, { wash: '#0a0604', washA: 1, line: false });
+  pencil(spline([[100, -200], [120, -240], [140, -256]], false, 6), { w: 8, col: '#1a0e06', pass2: false }); pencil(spline([[-100, -150], [-130, -110 + st * 4], [-126, -60]], false, 6), { w: 10, col: '#1a0e06', pass2: false });
+  if (o.plume) { pencil([[120, -240], [110, -300]], { w: 3, col: L, pass2: false }); blob([[104, -300], [100, -340], [118, -350], [120, -300]], { wash: o.plume, washA: 1, w: 1.4, col: L }); }
+  if (o.blanket) blob([[-60, -176], [50, -176], [56, -120], [-66, -120]], { wash: o.blanket, washA: 1, w: 1.6, col: L });
+  pop(); }
+function tesem(x, y, s, t, o = {}) { push(x, y, s, 0, o.flip || 1); const L = CAC.ink, c = o.col || '#c8904a', st = Math.sin(t * 8 + x) * (o.run ? 14 : 0);
+  for (const [lx, ph] of [[-44, 0], [-32, 1], [34, 1], [46, 0]]) pencil([[lx, -46], [lx + (ph ? st : -st), 0]], { w: 5, col: lerpC(c, '#000000', 0.25), pass2: false });
+  blob([[-56, -48], [-40, -70], [20, -66], [50, -56], [40, -40], [-50, -40]], { wash: c, washA: 1, w: 1.8, col: L });
+  blob([[44, -60], [64, -92], [80, -94], [102, -82], [76, -74], [58, -54]], { wash: c, washA: 1, w: 1.6, col: L }); poly([[66, -90], [70, -112], [78, -92]], { wash: c, washA: 1, w: 1.2, col: L });
+  pencil(spline([[-56, -50], [-84, -60], [-96, -86]], false, 6), { w: 4, col: c, pass2: false }); rect(46, -66, 18, 6, { wash: CAC.red, washA: 1, line: false }); pop(); }
+function chariotCA(x, y, s, t, o = {}) { push(x, y, s, 0, o.flip || 1); const L = CAC.ink;
+  ell(0, -70, 70, 70, { col: '#5a3a1a', w: 8 }); for (let q = 0; q < 6; q++) { const a = q * 1.047 + (o.spin || 0); pencil([[0, -70], [Math.cos(a) * 66, -70 + Math.sin(a) * 66]], { w: 5, col: '#5a3a1a', pass2: false }); }
+  blob([[-60, -80], [-70, -170], [40, -170], [60, -80]], { wash: '#c8902a', washA: 1, w: 2, col: L }); for (let q = 0; q < 4; q++) pencil([[-56 + q * 30, -160], [-50 + q * 30, -90]], { w: 3, col: CAC.lapis, a: 0.7, pass2: false });
+  pencil([[50, -90], [260, -110]], { w: 7, col: '#5a3a1a', pass2: false }); pencil([[-60, -150], [-90, -220]], { w: 3, col: L, pass2: false }); blob([[-96, -220], [-80, -250], [-70, -200]], { wash: '#8a6a3a', washA: 1, w: 1.4, col: L }); pop(); }
+function pschent(x, y, s, o = {}) { push(x, y, s, o.rot || 0); const L = CAC.ink;
+  blob([[-40, 0], [-44, -50], [-30, -54], [-28, -90], [-14, -92], [-12, -54], [30, -50], [40, 0]], { wash: '#c83a2a', washA: 1, w: 2, col: L });
+  blob([[-20, -50], [-22, -110], [-8, -150], [8, -150], [18, -110], [16, -50]], { wash: '#f6f0e0', washA: 1, w: 2, col: L }); ell(0, -152, 10, 8, { wash: '#f6f0e0', washA: 1, w: 1.6, col: L });
+  pencil([[-28, -88], [-40, -110], [-30, -124]], { w: 3, col: CAC.gold, pass2: false }); blob([[-6, -20], [6, -20], [4, -4], [-4, -4]], { wash: CAC.gold, washA: 1, w: 1.2, col: L }); pop(); }

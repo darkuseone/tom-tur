@@ -10,6 +10,7 @@
 | s3 | 969 г.: Фатимиды (полководец Джаухар) закладывают аль-Кахиру — «Победоносную» — к северу от Фустата, на восточном берегу Нила (Гиза — на западном) | Wikipedia «Cairo» · Smarthistory «The beginnings of Cairo, the city victorious» · cairo.gov.eg |
 | s4 | Саладин начинает Цитадель в 1176 г.; по аль-Макризи, на камень разобрали малые пирамиды Гизы | Wikipedia «Cairo Citadel» · AramcoWorld «Fortress of the Mountain» (1993) · MIT 4.615 «Ayyubid period» |
 | s5 | 1798: Наполеон перед битвой у пирамид — «Солдаты, сорок веков смотрят на вас с высоты этих пирамид» (бой у Имбабы, 21.07.1798) | Wikipedia «Battle of the Pyramids» · PBS «Napoleon: Egypt» · World History Encyclopedia «Battle of the Pyramids» |
+| s5 (кадр) | Плашка «ГЕНЕРАЛ БОНАПАРТ · 28 ЛЕТ»: родился 15.08.1769, битва у пирамид 21.07.1798 — ему 28 лет | Britannica «Napoleon I» · Wikipedia «Napoleon» / «Battle of the Pyramids» |
 | s6 | Фредерик Людвиг Норден в Египте 1737–38, рисует Сфинкса уже без носа (опубл. 1755 «Voyage d'Egypte et de Nubie») — за ≈ 60 лет до Наполеона | Wikipedia «Voyage d'Egypte et de Nubie» · Smithsonian Journeys · History Hit |
 | s7 | Аль-Макризи (XV в.): в 1378 г. суфийский шейх Мухаммад Саим ад-Дахр изуродовал лицо Сфинкса, разгневанный тем, что крестьяне приносят ему жертвы ради урожая/разлива Нила | Wikipedia «Great Sphinx of Giza» · History Hit · artnet «The Hunt for the Great Sphinx's Nose» |
 | s7 (кадр) | Следы долот/стержней: нос отбит намеренно, инструментами | Wikipedia «Great Sphinx of Giza» · History Hit |
