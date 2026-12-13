@@ -202,7 +202,11 @@ const OUTFIT = {
   arpW: { top: '#2a3046', topD: '#121624', topL: '#5a6488', pants: '#262a3a', detail: 'metro', hat: 'brodie', boots: 'leather', canvas: 1 },
   hoodieLDN: { top: '#b8231e', topD: '#4a0a08', topL: '#f07a68', pants: '#23262e', detail: 'hoodie', hat: 'cap', print: 'LONDON', capTxt: 'L' },
   // ---- добавлено tools/add_costume.py
-  romanL: { top: '#a8302a', topD: '#4a0e0a', topL: '#d86a5a', pants: '#a8302a', detail: 'rubakha', hat: 'laurel', boots: 'leather', stitch: '#e8b84a', long: 1 }
+  romanL: { top: '#a8302a', topD: '#4a0e0a', topL: '#d86a5a', pants: '#a8302a', detail: 'rubakha', hat: 'laurel', boots: 'leather', stitch: '#e8b84a', long: 1 },
+  // ---- добавлено tools/add_costume.py
+  hoodieBAKU: { top: '#1f8a8a', topD: '#0a3a3c', topL: '#6fd0c8', pants: '#24262c', detail: 'hoodie', hat: 'cap', print: 'BAKU', capTxt: 'B' },
+  // ---- добавлено tools/add_costume.py
+  vatnikBK: { top: '#2e3e52', topD: '#121a26', topL: '#5a6e88', pants: '#2a2e36', detail: 'vatnik', hat: 'flatcap', boots: 'leather' }
 };
 
 function tom(o = {}) {
