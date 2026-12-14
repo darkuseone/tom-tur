@@ -47,7 +47,7 @@ description: Один выпуск ТОМ-ТУР от темы до готово
 ## 7. Рендер и сдача — скил `deliver`
 `tools/render.sh <эп>` фоном (30 fps, ≈ 7 мин на 56 с) → `tools/finalcheck.sh <эп>` (50–70 с, −14 LUFS, TP ≤ −1, chat < 29,5 МиБ) + Read `fin/sheet.jpg` и `fin/loop.jpg`. Правка только звука — `tools/render.sh <эп> remix` (без перерендера картинки).
 Тексты `publish.md`, документы (`docs/cities.md`, `docs/style.md` — переходы, `docs/costumes.md`, `docs/episode-formula.md` — что впервые, `assets/sfx/CATALOG.md`, `STATUS.md` — готово + слабые места), `python3 tools/libindex.py`.
-Чат: SendUserFile `build/<эп>/chat.mp4` + `cover.png`, 2–3 строки (что нового, кредиты, честные слабые места), тексты выкладки колонкой. Git: коммит, push, PR в main (+ `subscribe_pr_activity`). Режим недели — ещё `send_message` координатору: «ГОТОВО <NNN> | PR #… | длина … | LUFS … | слабые места: …».
+Чат: SendUserFile `build/<эп>/chat.mp4` + `cover.png`, 2–3 строки (что нового, кредиты, честные слабые места), тексты выкладки колонкой (в пачке из 2+ роликов — ничего по ходу: в конце одним сообщением все ролики + один файл текстов, CLAUDE.md §7). Карта MAPFLY в стиле 047 — по умолчанию на 1–3 ключевых моментах (CLAUDE.md ★). Git: коммит, push, PR в main (+ `subscribe_pr_activity`). Режим недели — ещё `send_message` координатору: «ГОТОВО <NNN> | PR #… | длина … | LUFS … | слабые места: …».
 
 ## Экономия лимита подписки (владелец, 03.11.2026) — качество не трогать
 Режем только «холостые» токены, не рисование и не звук:
