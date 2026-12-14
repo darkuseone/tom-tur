@@ -1,0 +1,93 @@
+{
+ "num": "047",
+ "city": "Ереван",
+ "title": "Ереван старше Рима?!",
+ "hook": "Ереван старше Рима! Я проверил — у него есть чек, высеченный в камне.",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "geo.js",
+  "yerevan.js",
+  "w_hook.js",
+  "w_erebuni.js",
+  "w_tug.js",
+  "w_quake.js",
+  "w_ararat.js",
+  "w_tamanyan.js",
+  "w_fountains.js",
+  "w_answer.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "erebuni",
+   [
+    "s1",
+    "s2"
+   ]
+  ],
+  [
+   "tug",
+   [
+    "s3",
+    "s4"
+   ]
+  ],
+  [
+   "quake",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "ararat",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "tamanyan",
+   [
+    "s8"
+   ]
+  ],
+  [
+   "fountains",
+   [
+    "s9"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "s10",
+    "s11"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ],
+ "voice_tempo": {
+  "h2": 1.22
+ }
+}

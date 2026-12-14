@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/047-yerevan/vf/s5.wav",
+    "duration": 3.32
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.09, "value": "A" },
+    { "start": 0.09, "end": 0.17, "value": "C" },
+    { "start": 0.17, "end": 0.24, "value": "B" },
+    { "start": 0.24, "end": 0.31, "value": "E" },
+    { "start": 0.31, "end": 0.38, "value": "F" },
+    { "start": 0.38, "end": 0.57, "value": "A" },
+    { "start": 0.57, "end": 0.70, "value": "B" },
+    { "start": 0.70, "end": 0.84, "value": "F" },
+    { "start": 0.84, "end": 0.91, "value": "B" },
+    { "start": 0.91, "end": 0.98, "value": "C" },
+    { "start": 0.98, "end": 1.26, "value": "B" },
+    { "start": 1.26, "end": 1.40, "value": "H" },
+    { "start": 1.40, "end": 1.61, "value": "B" },
+    { "start": 1.61, "end": 1.75, "value": "D" },
+    { "start": 1.75, "end": 1.82, "value": "B" },
+    { "start": 1.82, "end": 1.90, "value": "A" },
+    { "start": 1.90, "end": 1.95, "value": "C" },
+    { "start": 1.95, "end": 2.00, "value": "B" },
+    { "start": 2.00, "end": 2.21, "value": "C" },
+    { "start": 2.21, "end": 2.35, "value": "X" },
+    { "start": 2.35, "end": 2.41, "value": "B" },
+    { "start": 2.41, "end": 2.47, "value": "C" },
+    { "start": 2.47, "end": 2.82, "value": "B" },
+    { "start": 2.82, "end": 2.89, "value": "C" },
+    { "start": 2.89, "end": 3.31, "value": "B" },
+    { "start": 3.31, "end": 3.32, "value": "X" }
+  ]
+}
