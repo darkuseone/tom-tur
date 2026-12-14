@@ -47,3 +47,10 @@
 
 ## Свет (core.js, с 024)
 `lightPool(x,y,rx,ry,col,a)` — пятно света на земле/стене · `shaft(x,y,w,len,ang,col,a)` — столб света (ang 0 = вниз) · `castShadow(x,y,w,len,ang,a)` — длинная тень от ног в сторону от света · `moodDark(x,y,r0,r1,col,a)` — затемнение вдали от источника · `depthFog(col,a)` — воздух между планами · `const BLOOM = 0.3` в scenes.js — свечение ярких мест. Рецепт: один главный источник → пятно + лучи + тени от него + темнота вокруг + `DIR.light.rim` в цвет источника.
+
+## Карта-полёт MAPFLY (`engine/mapfly.js`, 047) и общие детали Еревана
+- `MAPFLY.fly(t, [[t, lon, lat, z, tilt, rot], …])` → камера; `MAPFLY.base(t, V, {fills:{ISO:[col,k,from]}, labels, mountains, zNear, tint})`; гео — `episodes/<эп>/geo.js` из `tools/geo.py`.
+- `stand(V, lon, lat, k, s, fn, {sw})` — поп-ап из бумаги (масштаб не растёт с зумом: умножать на `(V.z/zRef)^p`); `pin`, `route(V, [ll…], k, {bend})`, `badge(x, y, {icon, num, sub, k, s})`, `split(k, fa, fb, {seed})` — рваный сплит, `calendar(x, y, год, k, prev, flip, {sub})`, `meter`, `weather(t, 'clouds'|'dust', a, seed)`, `paper(a)`. Демо — `tools/mapdemo.cjs`.
+- Ереван (`episodes/047-yerevan/yerevan.js`): `ararat(x, y, s, t, {...})`, `tuffWall`, `cuneiform(x, y, w, rows, k)`, `stoneCheck(t, t0, x, y, [[строка, цвет, размер]], {head, s})`, `urartuFort`, `armChurch`, `apricotTree`, `carpet`, `fruitBasket`, `karas`, `yerMap(t, cam, {cx, cy, fills})`, `yerDesk(t)`.
+- Флаг обложки `COVER_ON` читать функцией во время кадра (`() => typeof COVER_ON !== 'undefined' && COVER_ON`), не при загрузке мира.
+

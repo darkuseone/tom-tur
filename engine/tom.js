@@ -214,6 +214,9 @@ const OUTFIT = {
   mamluk: { top: '#2a3a7a', topD: '#0e1640', topL: '#6a7ac8', pants: '#e8dcc0', detail: 'knyaz', hat: 'turbanW', boots: 'leather', cuff: '#e8b84a', long: 1 },
   hoodieEKB: { top: '#1d7a5a', topD: '#0a3626', topL: '#5cc69a', pants: '#26282e', detail: 'hoodie', hat: 'cap', print: 'ЕКБ', capTxt: 'Е' },
   kurtka77: { top: '#7a5434', topD: '#3a2410', topL: '#a87c58', pants: '#3a3a44', detail: 'aviator', hat: 'flatcap', boots: 'leather', cuff: '#4a301a', furC: '#5a4030' },
+  // ---- добавлено tools/add_costume.py
+  urartu: { top: '#8e3a24', topD: '#3e120a', topL: '#c8785a', pants: '#8e3a24', detail: 'rubakha', hat: 'shishak', boots: 'leather', stitch: '#d8a84a', long: 1 },
+  hoodieYER: { top: '#e2782e', topD: '#6e2a08', topL: '#ffb070', pants: '#26282e', detail: 'hoodie', hat: 'cap', print: 'ЕРЕВАН', capTxt: 'Е' }
 };
 
 function tom(o = {}) {
