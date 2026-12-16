@@ -1,0 +1,98 @@
+{
+  "num": "048",
+  "city": "Новые Анены",
+  "title": "Новые Анены: шахматы на гербе?!",
+  "hook": "Шахматная доска на гербе Новых Анен? Я проверил — шахматы тут ни при чём.",
+  "timeline": {
+    "scene_gap": 0.15,
+    "tail": 0.8,
+    "tunnel": 1.4
+  },
+  "worlds": [
+    "props.js",
+    "geo.js",
+    "anenii.js",
+    "w_hook.js",
+    "w_poltava.js",
+    "w_varnita.js",
+    "w_kalabalik.js",
+    "w_colony.js",
+    "w_exodus.js",
+    "w_serpeni.js",
+    "w_kino.js",
+    "w_answer.js",
+    "w_button.js",
+    "w_cover.js"
+  ],
+  "scenes": [
+    [
+      "hook",
+      [
+        "h1",
+        "h2"
+      ]
+    ],
+    [
+      "tunnel",
+      []
+    ],
+    [
+      "poltava",
+      [
+        "s1"
+      ]
+    ],
+    [
+      "varnita",
+      [
+        "s2"
+      ]
+    ],
+    [
+      "kalabalik",
+      [
+        "s3"
+      ]
+    ],
+    [
+      "colony",
+      [
+        "s4"
+      ]
+    ],
+    [
+      "exodus",
+      [
+        "s5"
+      ]
+    ],
+    [
+      "serpeni",
+      [
+        "s6"
+      ]
+    ],
+    [
+      "kino",
+      [
+        "s7"
+      ]
+    ],
+    [
+      "answer",
+      [
+        "s8",
+        "s9"
+      ]
+    ],
+    [
+      "button",
+      [
+        "x1"
+      ]
+    ]
+  ],
+  "voice_tempo": {
+    "h2": 1.26
+  }
+}
