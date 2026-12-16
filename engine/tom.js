@@ -216,7 +216,11 @@ const OUTFIT = {
   kurtka77: { top: '#7a5434', topD: '#3a2410', topL: '#a87c58', pants: '#3a3a44', detail: 'aviator', hat: 'flatcap', boots: 'leather', cuff: '#4a301a', furC: '#5a4030' },
   // ---- добавлено tools/add_costume.py
   urartu: { top: '#8e3a24', topD: '#3e120a', topL: '#c8785a', pants: '#8e3a24', detail: 'rubakha', hat: 'shishak', boots: 'leather', stitch: '#d8a84a', long: 1 },
-  hoodieYER: { top: '#e2782e', topD: '#6e2a08', topL: '#ffb070', pants: '#26282e', detail: 'hoodie', hat: 'cap', print: 'ЕРЕВАН', capTxt: 'Е' }
+  hoodieYER: { top: '#e2782e', topD: '#6e2a08', topL: '#ffb070', pants: '#26282e', detail: 'hoodie', hat: 'cap', print: 'ЕРЕВАН', capTxt: 'Е' },
+  // ---- добавлено tools/add_costume.py
+  hoodieANN: { top: '#24242a', topD: '#0c0c10', topL: '#5a5a66', pants: '#c89a2a', detail: 'hoodie', hat: 'cap', print: 'АНЕНЫ', capTxt: 'А' },
+  karolin: { top: '#2a4a8e', topD: '#10224a', topL: '#5a7ac0', pants: '#e0b838', detail: 'preobr', hat: 'tricorn', boots: 'leather', cuff: '#e0b838', vest: '#e0b838', lace: null, long: 1 },
+  kolonist: { top: '#5a6a3a', topD: '#2a341a', topL: '#8a9a62', pants: '#4a3a2a', detail: 'waistcoat', shirt: '#f4efe2', tie: 'bow', hat: 'flatcap' }
 };
 
 function tom(o = {}) {
@@ -427,7 +431,8 @@ function costume5(OF, bob, t, bp, L, o) {                            // дета
     for (let k = 0; k < 4; k++) ell(-12, -190 + k * 26 + b, 4, 4, { wash: TM.brass, washA: 1, w: 1 }); }
   if (D === 'breton') { ctx.save(); ctx.clip(bp.path); for (let y = -236; y < -80; y += 18) { ctx.fillStyle = '#1e2a4a'; ctx.globalAlpha = 0.92; ctx.fillRect(-110, y + b, 220, 8); } ctx.restore(); }
   if (D === 'hoodie') { blob([[-74, -246 + b], [-30, -280 + b], [30, -280 + b], [74, -246 + b], [60, -224 + b], [0, -236 + b], [-60, -224 + b]], { wash: OF.topD, washA: 0.97, w: 2.6, col: TM.line }); for (const s of [-1, 1]) pencil([[s * 14, -236 + b], [s * 16, -190 + b]], { w: 2.4, col: '#e8e4dc', pass2: false });
-    rect(-46, -136 + b, 92, 40, { wash: OF.topD, washA: 0.7, w: 2 }); if (OF.print) { txt(OF.print, 0, -188 + b, 27, { col: '#e8e4dc', font: 'Osw' }); pencil([[-40, -170 + b], [40, -170 + b]], { w: 2.4, col: '#c8302a', a: 0.9, pass2: false }); } else txt('NYC', 0, -186 + b, 30, { col: '#e8e4dc', font: 'Osw' }); }
+    rect(-46, -136 + b, 92, 40, { wash: OF.topD, washA: 0.7, w: 2 }); if (OF.print) { const mt = ctx.getTransform(); ctx.save(); if (mt.a * mt.d - mt.b * mt.c < 0) ctx.scale(-1, 1); txt(OF.print, 0, -188 + b, 27, { col: '#e8e4dc', font: 'Osw' }); ctx.restore();   // надпись не зеркалится при повороте Тома
+      pencil([[-40, -170 + b], [40, -170 + b]], { w: 2.4, col: '#c8302a', a: 0.9, pass2: false }); } else txt('NYC', 0, -186 + b, 30, { col: '#e8e4dc', font: 'Osw' }); }
   // воротники
   if (OF.collar === 'ruff') { for (let k = 0; k < 14; k++) { const a = Math.PI + k / 13 * Math.PI; ell(Math.cos(a) * 64, -238 + b + Math.sin(a) * -10, 14, 10, { wash: '#f4f0e6', washA: 1, w: 1.4 }); } }
   if (OF.collar === 'band') { poly([[-80, -246 + b], [80, -246 + b], [64, -206 + b], [0, -214 + b], [-64, -206 + b]], { wash: '#f4f0e6', washA: 1, w: 2.4, col: TM.line, shade: { gap: 6, a: 0.12 } }); }
