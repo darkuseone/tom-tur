@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/L01-imperia/vf/z4.wav",
+    "duration": 3.43
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.70, "value": "C" },
+    { "start": 0.70, "end": 0.91, "value": "B" },
+    { "start": 0.91, "end": 0.99, "value": "A" },
+    { "start": 0.99, "end": 1.05, "value": "F" },
+    { "start": 1.05, "end": 1.95, "value": "B" },
+    { "start": 1.95, "end": 2.03, "value": "A" },
+    { "start": 2.03, "end": 2.56, "value": "B" },
+    { "start": 2.56, "end": 2.77, "value": "C" },
+    { "start": 2.77, "end": 2.84, "value": "B" },
+    { "start": 2.84, "end": 2.91, "value": "C" },
+    { "start": 2.91, "end": 2.98, "value": "H" },
+    { "start": 2.98, "end": 3.12, "value": "B" },
+    { "start": 3.12, "end": 3.19, "value": "C" },
+    { "start": 3.19, "end": 3.42, "value": "A" },
+    { "start": 3.42, "end": 3.43, "value": "X" }
+  ]
+}

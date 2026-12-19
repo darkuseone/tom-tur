@@ -51,14 +51,14 @@
 - **Хлеб в 1917 году** — «хлеб в стране есть, довезти не могут» (по двум источникам). Транспортную причину часть историков оспаривает, поэтому «развал транспорта» не говорим.
 - **Крым 1783 и разделы Польши** — сухо, глаголами документов: «манифест — присоединено», «трижды делит». Без оценок.
 
-## Дожать перед озвучкой (по одному источнику или нужна точная формулировка)
-- Декабристы: «отказываются присягать» (Wikipedia: Decembrist revolt — нужен второй источник).
-- «Через неделю Наполеон в Москве», «Москва горит» — уточнить по history.com или WorldHistory.
-- «После тяжёлых поражений» 1915 года (Великое отступление) — второй источник.
-- «Рабочие с иконами и петицией» — проверить, есть ли иконы в двух источниках.
-- «Слух о карточках» — второй источник, кроме Quaestio Rossica (Wikipedia: February Revolution).
-- Кавказская война «почти полвека» (1817–1864) — второй источник.
-- «⅙ суши», «≈ 22,8 млн км²» и «третья империя по площади» — сейчас один источник (Wikipedia: Russian Empire), нужен второй.
+## Дожато перед озвучкой (19.12.2026) — вторые источники
+- Декабристы отказались присягать Николаю I на Сенатской, подавлено в тот же день — [History Today](https://www.historytoday.com/archive/feature/decembrists-russias-first-revolution), [EBSCO Research Starters](https://ebsco.com/research-starters/history/decembrist-revolt), [Wikipedia](https://en.wikipedia.org/wiki/Decembrist_revolt).
+- Наполеон в Москве 14 сентября 1812 — через неделю после Бородина; пожар 14–18 сентября — [HISTORY.com](https://www.history.com/this-day-in-history/september-14/napoleon-enters-moscow), [Wikipedia: Fire of Moscow (1812)](https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)).
+- 1915: Николай принял верховное командование после Великого отступления, Ставка в Могилёве — [1914-1918-online: General Headquarters (Russian Empire)](https://encyclopedia.1914-1918-online.net/article/general-headquarters-russian-empire/), [HistoryNet](https://www.historynet.com/last-czar-leader/).
+- 9 января 1905: шли с иконами, крестами, портретами царя и петицией; официально около 130 погибших, другие оценки выше — [History Today](https://www.historytoday.com/archive/months-past/bloody-sunday-st-petersburg), [WorldHistory.org](https://www.worldhistory.org/Bloody_Sunday_in_1905/), [Encyclopedia.com](https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/bloody-sunday-0).
+- Слух о карточках на хлеб → паника и очереди (Петроград, февраль 1917) — [Quaestio Rossica, Нефедов](https://journals.urfu.ru/index.php/QR/article/view/2540), [Smithsonian](https://www.smithsonianmag.com/history/russias-february-revolution-was-led-women-march-180962218/).
+- Кавказская война 1817–1864 («почти полвека»), выселение черкесов, оценки расходятся в разы — [Wikipedia: Caucasian War](https://en.wikipedia.org/wiki/Caucasian_War), [Wikipedia: Russo-Circassian War](https://en.wikipedia.org/wiki/Russo-Circassian_War). Цифры в ролике не называем точно: «от десятков тысяч до сотен тысяч» + штамп ОЦЕНКИ.
+- ≈ 22,8 млн км², около ⅙ суши, третья по площади после Британской и Монгольской — [Wikipedia: Russian Empire](https://en.wikipedia.org/wiki/Russian_Empire), [HowStuffWorks: largest empires](https://history.howstuffworks.com/world-history/largest-empires-in-history.htm).
 
 ## Запас (проверено, не вошло)
 - Полтава 27 июня (8 июля) 1709 года, Карл XII.

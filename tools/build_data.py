@@ -1,6 +1,6 @@
 """Таймлайн выпуска из реплик: episodes/<эп>/episode.json + durs.json + lips/ -> data.js (DUR, VO, VD, SCN, CAPS, VIS) и times.json.
   python3 tools/build_data.py <эпизод>
-Сцена без реплик (портал/туннель) длится timeline.tunnel секунд. Субтитры: по 1–3 слова, ударения U+0301 вырезаются."""
+Сцена без реплик (портал/туннель) длится timeline.tunnel секунд (или timeline.pause[имя] — заставка длинного ролика). Субтитры: по 1–3 слова, ударения U+0301 вырезаются."""
 import json, re, sys
 from pathlib import Path
 
@@ -17,7 +17,7 @@ def main(ep):
         t0 = 0 if prev_end is None else prev_end + T['scene_gap']
         SCN.append([name, round(t0, 3)])
         if not keys:
-            prev_end = t0 + T['tunnel']; continue
+            prev_end = t0 + T.get('pause', {}).get(name, T['tunnel']); continue
         if prev_end is not None: t = t0 + T['scene_gap']
         for i, k in enumerate(keys):
             if i: t += T['line_gap']
