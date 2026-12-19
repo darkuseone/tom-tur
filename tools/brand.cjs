@@ -8,7 +8,7 @@ const JOBS = { avatar: [1200, 1200, 800], banner: [2560, 1440, 2560] };
   const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--allow-file-access-from-files'] });
   for (const job of want) {
     const [w, h, outW] = JOBS[job], dir = path.resolve(`build/brand/${job}`); fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(`${dir}/engine.js`, fs.readFileSync('engine/engine.js', 'utf8').replace('const W = 1080, H = 1920', `const W = ${w}, H = ${h}`));
+    fs.writeFileSync(`${dir}/engine.js`, fs.readFileSync('engine/engine.js', 'utf8').replace('const W = window.FW || 1080, H = window.FH || 1920', `const W = ${w}, H = ${h}`));
     for (const f of ['engine/core.js', 'engine/tom.js', 'assets/brand/brand.js']) fs.copyFileSync(f, `${dir}/${path.basename(f)}`);
     for (const f of fs.readdirSync('assets/fonts')) fs.copyFileSync(`assets/fonts/${f}`, `${dir}/${f}`);
     fs.writeFileSync(`${dir}/index.html`, `<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:'Hand';src:url('Caveat.ttf');font-weight:100 900}@font-face{font-family:'Osw';src:url('Oswald600.ttf');font-weight:100 900}body{margin:0}.ff{font:20px Hand}.f2{font:600 20px Osw}</style></head><body><span class="ff">Т</span><span class="f2">Т</span>

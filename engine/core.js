@@ -11,10 +11,10 @@ const talking = t => CAPS.some(c => t >= c.t0 && t < c.t1);
 const GY = 1450;
 
 // ------------------------------------------------------------------ camera with depth (мультиплан)
-let CAM = { x: 540, y: 960, z: 0, r: 0 };
+let CAM = { x: W / 2, y: H / 2, z: 0, r: 0 };
 function lay(z, fn) {                                              // слой на глубине z (1 = плоскость героя)
   const d = z - CAM.z; if (d <= 0.04) return; const k = z / d;
-  push(540 + (540 - CAM.x) / d, 960 + (960 - CAM.y) / d, k); ctx.translate(-540, -960); fn(); pop();
+  push(W / 2 + (W / 2 - CAM.x) / d, H / 2 + (H / 2 - CAM.y) / d, k); ctx.translate(-W / 2, -H / 2); fn(); pop();
 }
 function screenFill(col, a, op) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; if (op) ctx.globalCompositeOperation = op; ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 function haze(col, a) { screenFill(col, a); }                      // воздушная перспектива между слоями
