@@ -18,7 +18,11 @@
    "unwind": 1.4
   }
  },
- "worlds": [],
+ "worlds": [
+  "long.js",
+  "props.js",
+  "geo.js"
+ ],
  "scenes": [
   [
    "hook",
