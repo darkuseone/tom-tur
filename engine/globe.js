@@ -53,13 +53,14 @@ const GLOBE = (() => {
       push(px, py - 6, 1.1 * pin); blob([[0, 0], [-34, -60], [-30, -98], [0, -116], [30, -98], [34, -60]], { wash: '#c8281e', washA: 1, w: 3, col: '#160f0a' }); ell(0, -80, 14, 14, { wash: '#fff6e0', washA: 1, line: false }); pop();
       if (o.labelOn !== false && o.label) { push(px + 56, py - 120, pin); ctx.save(); ctx.font = '600 52px Osw'; const w = ctx.measureText(o.label).width + 36; ctx.fillStyle = 'rgba(16,10,8,0.85)'; ctx.fillRect(-6, -40, w, 70); ctx.restore(); txt(o.label, w / 2 - 6, -6, 52, { col: '#ffe08a', font: 'Osw' }); pop(); } }
   }
+  const GCY = H > W ? 980 : H / 2;                                   // центр наезда глобуса (шортс — 980, длинные — середина)
   function intro(t, o) {                                             // космос → разворот → экспо-наезд → облака (до o.t1)
     const t1 = o.t1 || 1.25, z0 = o.zoomAt || 0.38, Rend = o.Rend || 20000;
     scr(() => { ctx.fillStyle = '#04060e'; ctx.fillRect(0, 0, W, H); const r = rng(4960); for (let i = 0; i < 160; i++) { const x = r() * W, y = r() * H, b = r(); ctx.fillStyle = `rgba(255,250,235,${0.3 + b * 0.6})`; ctx.fillRect(x, y, 1.5 + b * 2.5, 1.5 + b * 2.5); }
       const rk = sm(clamp(t / 0.55)), lon0 = lerp(o.fromLon ?? o.lon - 60, o.lon, rk), lat0 = lerp(o.fromLat ?? 0, o.lat, rk);
       const zk = clamp((t - z0) / (t1 - 0.08 - z0)), ze = zk < 1 ? (Math.pow(2, 8 * zk) - 1) / 255 : 1, R = 380 * Math.pow(Rend / 380, ze) * (0.92 + 0.08 * sm(clamp(t / 0.25)));
-      draw(540, 980, R, lon0, lat0, t, Object.assign({}, o, { pin: R > Rend * 0.75 ? 0 : sm(clamp((t - 0.2) / 0.2)), labelOn: R < 2500 }));
-      if (zk > 0.3 && zk < 1) { const a = Math.sin((zk - 0.3) / 0.7 * Math.PI) * 0.8, rr = rng(hsh(FRAME, 4961)); for (let i = 0; i < 40; i++) { const ang = rr() * 6.283, d0 = 200 + rr() * 300; pencil([[540 + Math.cos(ang) * d0, 980 + Math.sin(ang) * d0], [540 + Math.cos(ang) * (d0 + 500), 980 + Math.sin(ang) * (d0 + 500)]], { w: 3, col: '#e8f4ff', a: a * 0.6, pass2: false, gap: false }); } }
+      draw(W / 2, GCY, R, lon0, lat0, t, Object.assign({}, o, { pin: R > Rend * 0.75 ? 0 : sm(clamp((t - 0.2) / 0.2)), labelOn: R < 2500 }));
+      if (zk > 0.3 && zk < 1) { const a = Math.sin((zk - 0.3) / 0.7 * Math.PI) * 0.8, rr = rng(hsh(FRAME, 4961)); for (let i = 0; i < 40; i++) { const ang = rr() * 6.283, d0 = 200 + rr() * 300; pencil([[W / 2 + Math.cos(ang) * d0, GCY + Math.sin(ang) * d0], [W / 2 + Math.cos(ang) * (d0 + 500), GCY + Math.sin(ang) * (d0 + 500)]], { w: 3, col: '#e8f4ff', a: a * 0.6, pass2: false, gap: false }); } }
       if (t > t1 - 0.14) { const k = (t - t1 + 0.14) / 0.14, rr = rng(4962); for (let i = 0; i < 22; i++) ell(rr() * W, rr() * H, (160 + rr() * 220) * (0.4 + k), (110 + rr() * 140) * (0.4 + k), { wash: '#ffffff', washA: 0.95 * k, line: false }); } });
   }
   function burst(t, t1, d = 0.3) {                                   // облака расходятся поверх первой сцены

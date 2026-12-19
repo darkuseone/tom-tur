@@ -1,11 +1,11 @@
 <!doctype html><html><head><meta charset="utf-8">
 <script src="gsap.min.js"></script>
 <style>@font-face{font-family:'Hand';src:url('Caveat.ttf');font-weight:100 900}@font-face{font-family:'Osw';src:url('Oswald600.ttf');font-weight:100 900}@font-face{font-family:'KHand';src:url('NanumPen.ttf');font-weight:100 900}@font-face{font-family:'KSign';src:url('BlackHan.ttf');font-weight:100 900}@font-face{font-family:'CHand';src:url('MaShan.ttf');font-weight:100 900}
-html,body{margin:0;background:#000}#root{position:relative;width:1080px;height:1920px;overflow:hidden}canvas{position:absolute;left:0;top:0}
+html,body{margin:0;background:#000}#root{position:relative;width:__W__px;height:__H__px;overflow:hidden}canvas{position:absolute;left:0;top:0}
 .ff{position:absolute;left:-999px;font:20px Hand}.f2{position:absolute;left:-999px;font:600 20px Osw}.f3{position:absolute;left:-999px;font:20px KHand}.f4{position:absolute;left:-999px;font:20px KSign}</style></head><body>
 <div class="ff">Том</div><div class="f2">ТОМ</div><div class="f3">서울</div><div class="f4">서울</div>
-<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-start="0" data-duration="__DUR__"><canvas id="c" width="1080" height="1920"></canvas></div>
-<script src="data.js"></script><script src="engine.js"></script><script src="core.js"></script><script src="globe.js"></script><script src="mapfly.js"></script><script src="scenes.js"></script><script src="tom.js"></script>
+<div id="root" data-composition-id="root" data-width="__W__" data-height="__H__" data-start="0" data-duration="__CDUR__"><canvas id="c" width="__W__" height="__H__"></canvas></div>
+<script>window.FW = __W__; window.FH = __H__; const T0 = __T0__;   // T0 — сдвиг куска при рендере длинного ролика кусками (tools/render_long.sh)</script><script src="data.js"></script><script src="engine.js"></script><script src="core.js"></script><script src="globe.js"></script><script src="mapfly.js"></script><script src="scenes.js"></script><script src="tom.js"></script>
 __WORLDS__<script src="transitions.js"></script><script src="direct.js"></script>
 <script>
 const hud = document.createElement('canvas'); hud.width = W; hud.height = H;
@@ -27,11 +27,11 @@ function draw(tRaw) {
   const ca = clamp((CAMV - 1.0) * 5, 0, 16);                                   // хроматическая аберрация на «провалах» камеры
   if (ca > 0.6) { tc.globalCompositeOperation = 'source-over'; tc.drawImage(cv, 0, 0); tc.globalCompositeOperation = 'multiply'; tc.fillStyle = '#ff0000'; tc.fillRect(0, 0, W, H);
     out.save(); out.globalCompositeOperation = 'multiply'; out.fillStyle = '#00ffff'; out.fillRect(0, 0, W, H); out.globalCompositeOperation = 'lighter';
-    const s = 1 + ca / 540; out.translate(540, 960); out.scale(s, s); out.translate(-540, -960); out.drawImage(tmp, 0, 0); out.restore(); }
+    const s = 1 + ca / 540; out.translate(W / 2, H / 2); out.scale(s, s); out.translate(-W / 2, -H / 2); out.drawImage(tmp, 0, 0); out.restore(); }
   renderTo(hud, () => hudFrame(t)); out.drawImage(hud, 0, 0);
 }
 const P = { t: 0 }; const tl = gsap.timeline({ paused: true });
-tl.to(P, { t: DUR, duration: DUR, ease: 'none', onUpdate: () => draw(P.t) }, 0);
+const CDUR = __CDUR__; tl.to(P, { t: CDUR, duration: CDUR, ease: 'none', onUpdate: () => draw(T0 + P.t) }, 0);
 window.__timelines = { root: tl };
-Promise.all([document.fonts.load('700 100px Hand'), document.fonts.load('600 100px Osw'), document.fonts.load('700 100px KHand', '서울'), document.fonts.load('700 100px KSign', '서울'), document.fonts.load('700 100px CHand', '北京')]).then(() => { lastFr = -1; draw(P.t); }); draw(0);
+Promise.all([document.fonts.load('700 100px Hand'), document.fonts.load('600 100px Osw'), document.fonts.load('700 100px KHand', '서울'), document.fonts.load('700 100px KSign', '서울'), document.fonts.load('700 100px CHand', '北京')]).then(() => { lastFr = -1; draw(T0 + P.t); }); draw(T0);
 </script></body></html>

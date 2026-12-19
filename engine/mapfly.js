@@ -32,7 +32,7 @@ const MAPFLY = (() => {
   const cam = k => ({ lon: k[1], lat: k[2], z: k[3], tilt: k[4] || 0, rot: k[5] || 0 });
 
   function view(c, o = {}) {                                         // проекция: равнопромежуточная с cos(lat0) + поворот + наклон плоскости
-    const cx = o.cx ?? 540, cy = o.cy ?? 960, DC = 1900, co = Math.cos(c.lat * D), sr = Math.sin(c.rot), cr = Math.cos(c.rot), st = Math.sin(c.tilt), ct = Math.cos(c.tilt);
+    const cx = o.cx ?? W / 2, cy = o.cy ?? H / 2, DC = 1900, co = Math.cos(c.lat * D), sr = Math.sin(c.rot), cr = Math.cos(c.rot), st = Math.sin(c.tilt), ct = Math.cos(c.tilt);
     const lim = st > 0.01 ? 0.86 * DC / st : 1e9;
     const P = ([lo, la]) => {
       const X = (lo - c.lon) * c.z * co, Y = -(la - c.lat) * c.z;
