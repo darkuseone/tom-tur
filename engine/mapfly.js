@@ -92,8 +92,9 @@ const MAPFLY = (() => {
       blooms(V, R, al, o);
       ctx.globalAlpha = al;
       if (o.fills) Object.keys(o.fills).forEach(iso => { const f = o.fills[iso]; if (f && f[1] > 0) paintRings(V, rings(V, data, iso), f[0], f[1], f[2], al, f[3] || {}); });
-      ctx.setLineDash([11, 8]); ctx.strokeStyle = PAL.border; ctx.lineWidth = 2.4; ctx.globalAlpha = 0.75 * al;
-      data.cn.forEach(c => c[2].forEach((rr, i) => { const S = boilPts(V, rr, 1.2, i * 13 + 5); if (onScreen(S)) { path(S, true); ctx.stroke(); } }));
+      if (o.under) o.under(V, t, al);                                  // слой под береговой линией (исторические территории L01)
+      if (o.borders !== false) { ctx.setLineDash([11, 8]); ctx.strokeStyle = PAL.border; ctx.lineWidth = 2.4; ctx.globalAlpha = 0.75 * al;
+      data.cn.forEach(c => c[2].forEach((rr, i) => { const S = boilPts(V, rr, 1.2, i * 13 + 5); if (onScreen(S)) { path(S, true); ctx.stroke(); } })); }
       ctx.setLineDash([]); ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2.6; ctx.globalAlpha = 0.85 * al; R.forEach(S => { path(S, true); ctx.stroke(); });
       if (data.lakes) data.lakes.forEach(([n, rr], i) => { const S = boilPts(V, rr, 1.2, 900 + i); if (!onScreen(S)) return; path(S, true); ctx.globalAlpha = al; ctx.fillStyle = PAL.lake; ctx.fill(); ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2.2; ctx.globalAlpha = 0.8 * al; ctx.stroke(); });
       if (data.rivers) { ctx.strokeStyle = PAL.river; ctx.lineCap = 'round'; data.rivers.forEach(([n, l], i) => { const S = boilPts(V, l, 1, 700 + i); if (!onScreen(S)) return; ctx.globalAlpha = 0.85 * al; ctx.lineWidth = clamp(V.z / 90, 1.6, 6); path(S, false); ctx.stroke(); }); }
@@ -129,6 +130,7 @@ const MAPFLY = (() => {
     ctx.restore();
     if (k > 0.97) { ctx.save(); ctx.globalAlpha = 0.9 * al; ctx.strokeStyle = o.edge || col; ctx.lineWidth = 4.5; S.forEach(s => { path(s, true); ctx.stroke(); }); ctx.restore(); }
   }
+  function territory(V, key, col, k, from, o = {}) { const RR = (o.geo || GEO).hist[key]; if (RR && k > 0) paintRings(V, RR, col, k, from, o.al ?? 1, o); }   // L01: историческая территория (GEO.hist, примерные границы)
   function paint(V, iso, col, k, from, o = {}) { const g = o.geo || GEO; lod(V, o).forEach(([data, al]) => { if (al > 0.02) paintRings(V, rings(V, data, iso), col, k, from, al, o); }); }
   function zone(V, poly, col, k = 1, o = {}) { paintRings(V, [poly], col, k, o.from || poly[0], 1, o); if (o.dash !== false && k > 0.97) { const S = poly.map(V.P); ctx.save(); ctx.setLineDash([16, 10]); ctx.strokeStyle = o.edge || PAL.ink; ctx.lineWidth = 4; path(S, true); ctx.stroke(); ctx.restore(); } }
 
@@ -257,5 +259,5 @@ const MAPFLY = (() => {
     txt('С', 0, -92, 30, { font: 'Osw', col: '#2a1810' }); pop();
   }
 
-  return { fly, view, base, paint, zone, label, mountain, stand, pin, route, arcPts, badge, ICON, split, calendar, meter, weather, paper, compass, PAL };
+  return { fly, view, base, paint, territory, zone, label, mountain, stand, pin, route, arcPts, badge, ICON, split, calendar, meter, weather, paper, compass, PAL };
 })();

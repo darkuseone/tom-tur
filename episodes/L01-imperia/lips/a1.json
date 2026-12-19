@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/L01-imperia/vf/a1.wav",
+    "duration": 4.71
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.48, "value": "B" },
+    { "start": 0.48, "end": 0.56, "value": "A" },
+    { "start": 0.56, "end": 0.73, "value": "B" },
+    { "start": 0.73, "end": 0.80, "value": "E" },
+    { "start": 0.80, "end": 1.01, "value": "B" },
+    { "start": 1.01, "end": 1.22, "value": "X" },
+    { "start": 1.22, "end": 1.75, "value": "B" },
+    { "start": 1.75, "end": 2.03, "value": "C" },
+    { "start": 2.03, "end": 2.24, "value": "B" },
+    { "start": 2.24, "end": 2.35, "value": "A" },
+    { "start": 2.35, "end": 2.41, "value": "B" },
+    { "start": 2.41, "end": 2.61, "value": "E" },
+    { "start": 2.61, "end": 2.75, "value": "F" },
+    { "start": 2.75, "end": 2.81, "value": "A" },
+    { "start": 2.81, "end": 2.87, "value": "C" },
+    { "start": 2.87, "end": 2.92, "value": "A" },
+    { "start": 2.92, "end": 3.09, "value": "D" },
+    { "start": 3.09, "end": 3.13, "value": "C" },
+    { "start": 3.13, "end": 3.61, "value": "B" },
+    { "start": 3.61, "end": 3.86, "value": "F" },
+    { "start": 3.86, "end": 4.14, "value": "B" },
+    { "start": 4.14, "end": 4.21, "value": "C" },
+    { "start": 4.21, "end": 4.63, "value": "B" },
+    { "start": 4.63, "end": 4.70, "value": "E" },
+    { "start": 4.70, "end": 4.71, "value": "X" }
+  ]
+}
