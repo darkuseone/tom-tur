@@ -52,9 +52,12 @@ def main(ep, vfdir='vf', outname='audio.m4a'):
     for n, a, e in S['beds']:
         f = SF / f'{n}.mp3'; g = gain(f, M['bed_db']); i = add(f); du = e - a; ms = int(a * 1000)
         fl.append(f'[{i}]aloop=loop=-1:size=2e9,atrim=0:{du:.3f},lowpass=f=9000,volume={g:.2f}dB,afade=t=in:d=0.35,afade=t=out:st={du - 0.45:.3f}:d=0.45,adelay={ms}|{ms}[b{i}]'); bl.append(f'[b{i}]')
-    f = SF / f"{S['music']}.mp3"; g = gain(f, M['music_db']); i = add(f)
     duck = ''.join(f",volume={10 ** (db / 20):.3f}:enable='between(t,{a0:.2f},{a1:.2f})'" for a0, a1, db in S.get('music_duck', []))   # приглушить музыку на отрезках (траурные сцены)
-    fl.append(f'[{i}]aloop=loop=-1:size=2e9,atrim=0:{DUR},volume={g:.2f}dB{duck},afade=t=in:d=0.6,afade=t=out:st={DUR - 1.4}:d=1.4[mus]'); bl.append('[mus]')
+    mus = S['music'] if isinstance(S['music'], list) else [(S['music'], 0, DUR)]   # длинные ролики: несколько треков по главам [(имя, начало, конец)], стык — кроссфейд 1 с
+    for mi, (mn, a, e) in enumerate(mus):
+        f = SF / f'{mn}.mp3'; g = gain(f, M['music_db']); i = add(f); last_ = mi == len(mus) - 1
+        a = max(0.0, a - (0.5 if mi else 0)); e = min(DUR, e + (0.5 if not last_ else 0)); du = e - a; ms = int(a * 1000); fi = 0.6 if mi == 0 else 1.0; fo = 1.4 if last_ else 1.0
+        fl.append(f'[{i}]aloop=loop=-1:size=2e9,atrim=0:{du:.3f},volume={g:.2f}dB,afade=t=in:d={fi},afade=t=out:st={du - fo:.3f}:d={fo},adelay={ms}|{ms}{duck}[mus{mi}]'); bl.append(f'[mus{mi}]')
     fl.append(''.join(vl) + f'amix=inputs={len(vl)}:normalize=0,asplit=2[vo][vsc]')
     fl.append(''.join(bl) + f'amix=inputs={len(bl)}:normalize=0[bed]')
     fl.append('[bed][vsc]sidechaincompress=threshold=0.04:ratio=5:attack=25:release=350[bedd]')
