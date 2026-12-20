@@ -21,7 +21,9 @@
  "worlds": [
   "long.js",
   "props.js",
-  "geo.js"
+  "geo.js",
+  "lib.js",
+  "w_open.js"
  ],
  "scenes": [
   [
