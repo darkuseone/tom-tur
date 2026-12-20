@@ -125,6 +125,8 @@
     lay(0.74, () => fore(t, o));
     lay(0.74, () => scr(() => moodDark(W * 0.3, H * 0.6, 500, 1300, '#06040a', 0.55)));
   }
+  globalThis.L1wagon = wagon;
+
 
   // ---------------- hook
   WORLD.hook = (t, u, cat) => {
