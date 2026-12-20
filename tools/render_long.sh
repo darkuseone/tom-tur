@@ -26,14 +26,10 @@ if [ "${2:-}" != remix ]; then
   ffmpeg -y -v error -f concat -safe 0 -i "$B/chunks/list.txt" -c copy "$B/video.mp4"
   echo "склейка: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$B/video.mp4") с из $DUR"
 fi
-python3 tools/mix.py "$EP"
+[ "${SKIPMIX:-}" = 1 ] && [ -s "$B/audio.m4a" ] || python3 tools/mix.py "$EP"      # SKIPMIX=1 — звук уже смикширован (mix на 400+ звуков ≈ 7 мин)
 VIN=(-i "$B/video.mp4" -i "$B/audio.m4a")
-# final.mp4 — для загрузки на YouTube: H.264 1080p30, 8 Мбит/с (рекомендация YouTube для 1080p SDR), 2 прохода
-X264=(-map 0:v -c:v libx264 -preset slow -b:v 8000k -pix_fmt yuv420p -passlogfile "$B/pf")
-ffmpeg -y -v error "${VIN[@]}" "${X264[@]}" -pass 1 -an -f mp4 /dev/null
-ffmpeg -y -v error "${VIN[@]}" "${X264[@]}" -map 1:a -pass 2 -c:a copy -shortest -movflags +faststart "$E/final.mp4"
-# chat.mp4 — копия для телефона: H.265 1080p ≈ 1,8 Мбит/с (≈ 100 МБ на 7 мин), hvc1 — играет на iPhone
-X265=(-map 0:v -c:v libx265 -preset medium -b:v 1800k -pix_fmt yuv420p -tag:v hvc1)
-ffmpeg -y -v error "${VIN[@]}" "${X265[@]}" -x265-params pass=1:stats="$B/x265.log":log-level=error -an -f mp4 /dev/null
-ffmpeg -y -v error "${VIN[@]}" "${X265[@]}" -map 1:a -x265-params pass=2:stats="$B/x265.log":log-level=error -c:a aac -b:a 160k -shortest -movflags +faststart "$B/chat.mp4"
+# final.mp4 — для загрузки на YouTube: H.264 1080p30, CRF 19 с потолком 8 Мбит/с (один проход: 2 прохода на 7 мин — вдвое дольше)
+ffmpeg -y -v error "${VIN[@]}" -map 0:v -map 1:a -c:v libx264 -preset medium -crf 19 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a copy -shortest -movflags +faststart "$E/final.mp4"
+# chat.mp4 — копия для телефона: H.265 CRF 26, потолок 2,2 Мбит/с (≈ 100 МБ на 7 мин), hvc1 — играет на iPhone
+ffmpeg -y -v error "${VIN[@]}" -map 0:v -map 1:a -c:v libx265 -preset fast -crf 26 -maxrate 2200k -bufsize 4400k -pix_fmt yuv420p -tag:v hvc1 -x265-params log-level=error -c:a aac -b:a 160k -shortest -movflags +faststart "$B/chat.mp4"
 ls -la "$E/final.mp4" "$B/chat.mp4"
