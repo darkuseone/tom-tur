@@ -89,3 +89,18 @@ function mapTable(t, o = {}) {                                      // пере�
 function stageTom(base, o = {}) {                                   // Том у карты: справа внизу, стоит на краю стола-карты
   return Object.assign(base, { x: o.x ?? 1660, y: o.y ?? 1012, s: o.s ?? 0.78, flip: o.flip ?? true, look: o.look || [0.4, -0.2] });
 }
+
+// ---------- переходы L01 (разные по смыслу): свиток карты, нырок в точку, рваная бумага, чернильная клякса, шторка-вагон
+const TR = {
+  unroll: () => ({ a: 0.05, b: 0.5, fx(k, t, A, B) { scr(() => { ctx.drawImage(A, 0, 0); const y = (H + 60) * sm(k); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, y); ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore();
+    ctx.save(); ctx.fillStyle = 'rgba(20,10,4,0.35)'; ctx.fillRect(0, y, W, 30); ctx.restore(); rect(-10, y - 30, W + 20, 56, { wash: '#e8d8b0', washA: 1, w: 3, col: L1.ink }); pencil([[-10, y - 6], [W + 10, y - 6]], { w: 3, col: '#b8a070', pass2: false });
+    [24, W - 24].forEach(x => ell(x, y - 2, 22, 34, { wash: '#7a4a1a', washA: 1, w: 2.4, col: L1.ink })); }); } }),
+  dive: (x, y, col = '255,240,210') => ({ a: 0.32, b: 0.18, fx(k, t, A, B) { scr(() => { if (k < 0.64) { const f = k / 0.64; drawBuf(A, 1 + f * f * 5.5, x, y); whiteOut(Math.pow(f, 3) * 0.85, col); } else { ctx.drawImage(B, 0, 0); whiteOut((1 - k) / 0.36 * 0.85, col); } }); } }),
+  tear: (seed = 3) => ({ a: 0.0, b: 0.55, fx(k, t, A, B) { scr(() => MAPFLY.split(k, () => ctx.drawImage(A, 0, 0), () => ctx.drawImage(B, 0, 0), { x: -260, seed, slant: 0.1 })); } }),
+  ink: (x, y) => ({ a: 0.15, b: 0.45, fx(k, t, A, B) { scr(() => { ctx.drawImage(A, 0, 0); const R = Math.pow(sm(k), 1.3) * 2300, r = rng(7111), P = [];
+    for (let i = 0; i < 48; i++) { const a = i / 48 * 6.283, n = 1 + 0.18 * Math.sin(a * 5 + 1) + 0.1 * (r() - 0.5); P.push([x + Math.cos(a) * R * n, y + Math.sin(a) * R * n]); }
+    ctx.save(); ctx.beginPath(); P.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore();
+    ctx.save(); ctx.strokeStyle = 'rgba(20,10,30,0.8)'; ctx.lineWidth = 26 * (1 - k); ctx.beginPath(); P.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); ctx.stroke(); ctx.restore(); }); } }),
+  whip: (dir = 1) => ({ a: 0.18, b: 0.2, fx(k, t, A, B) { scr(() => { const e = sm(k); if (k < 0.5) smear(A, -dir * e * 900, 0, 6); else smear(B, dir * (1 - e) * 900, 0, 6); }); } }),
+  flash: (col = '255,246,224') => ({ a: 0.06, b: 0.3, fx(k, t, A, B) { scr(() => { ctx.drawImage(k < 0.2 ? A : B, 0, 0); whiteOut(1 - Math.abs(k - 0.2) / 0.8 * (k < 0.2 ? 4 : 1), col); }); } })
+};

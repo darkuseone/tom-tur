@@ -23,7 +23,8 @@
   "props.js",
   "geo.js",
   "lib.js",
-  "w_open.js"
+  "w_open.js",
+  "w_maps.js"
  ],
  "scenes": [
   [
