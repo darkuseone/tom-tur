@@ -33,7 +33,7 @@
   DIR.exile = { outfit: 'soldat38', light: { side: 1, rim: '#e8e4d0' }, grade: ['#2a3a5a', 0.14],
     act: () => [[S0.exile, 'neutral'], [EV.ex_cal + 0.6, 'annoyed'], [EV.ex_back, 'cold'], [EV.ex_fog + 0.5, 'sideeye']],
     pose: (t, u, b) => Object.assign(b, { x: 310, y: 1720, s: 1.0, noHat: true, look: t < EV.ex_map ? [0.7, -0.2] : [0.4, 0.5], tilt: 0.05, nod: 0.06, hand: t > EV.ex_back ? [104, -120 + Math.sin(t * 2) * 5] : [58, -170] }),
-    cam: () => [[S0.exile, 600, 1000, 0.12], [EV.ex_map, 520, 960, 0.03], [EV.ex_back, 520, 1000, 0.14], [S1.exile, 500, 1020, 0.2]] };
+    cam: () => [[S0.exile, 600, 1000, 0.12], [EV.ex_map + 0.2, 530, 965, 0.04], [EV.ex_back - 0.3, 525, 995, 0.12], [S1.exile, 500, 1020, 0.19]] };
   TRANS_IN.exile = { a: 0.1, b: 0.3, fx(k, t, A, B) {                         // туман наползает полосами и уносит форт
     scr(() => { ctx.drawImage(k < 0.5 ? A : B, 0, 0); const r = rng(4962), a = Math.sin(k * Math.PI); for (let q = 0; q < 16; q++) { const y = r() * 1920, x = lerp(-700, 1500, clamp(k * 0.8 + r() * 0.25)); ell(x, y, 640, 130, { wash: q % 2 ? '#c8ced2' : '#a8b0b8', washA: a, line: false }); } screenFill('#c0c6cc', a * a * 0.8); }); } };
 })();

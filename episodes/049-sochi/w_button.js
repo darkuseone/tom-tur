@@ -22,7 +22,7 @@
   DIR.button = { outfit: 'hoodieSO', light: { side: -1, rim: '#ffd890' }, grade: ['#ff7a4a', 0.07],
     act: () => [[S0.button, 'talk'], [EV.bt_send + 0.3, 'wink'], [EV.bt_summer + 0.1, 'laugh'], [EV.endcard, 'proud'], [EV.bt_wink + 0.4, 'smug']],
     pose: (t, u, b) => { const w = clamp((t - S0.button - 0.1) / 0.9), s = EV.bt_summer; return Object.assign(b, { x: lerp(140, 350, sm(w)), y: 1735, s: 1.02, walk: w < 1 ? t * 9 : 0, look: t > s && t < EV.endcard ? [0.5, -0.4] : [0.05, 0], hand: t < s ? [98, -310] : t < EV.endcard ? [84 + Math.sin(t * 9) * 16, -336] : [102, -300], point: t < s || t > EV.endcard, tailUp: t > EV.endcard }); },
-    cam: () => [[S0.button, 600, 1060, 0.2], [EV.bt_send + 0.5, 540, 1000, 0.03], [EV.bt_summer + 0.2, 560, 980, 0.0], [EV.endcard, 540, 980, 0.03], [S1.button, 540, 985, 0.05]] };
+    cam: () => [[S0.button, 590, 1050, 0.17], [EV.bt_summer + 0.2, 545, 985, 0.02], [S1.button, 540, 985, 0.05]] };
   TRANS_IN.button = { a: 0.12, b: 0.26, fx(k, t, A, B) {                      // снежок летит в объектив, шлёпается и тает стекающими каплями
     scr(() => { ctx.drawImage(k < 0.4 ? A : B, 0, 0); if (k < 0.4) { const e = k / 0.4; ell(lerp(300, 540, e), lerp(1300, 960, e), 30 + e * e * 1300, 30 + e * e * 1300, { wash: '#f8fcff', washA: 1, w: 6, col: '#8ab0dc' }); } else { const e = sm((k - 0.4) / 0.6), r = rng(5114); for (let q = 0; q < 16; q++) { const x = r() * 1080, y = r() * 1700 + e * (300 + r() * 1500), R = (260 + r() * 160) * (1 - e); if (R > 5) blob([[x - R, y], [x - R * 0.7, y - R * 0.7], [x, y - R], [x + R * 0.8, y - R * 0.6], [x + R, y], [x + R * 0.4, y + R * (0.8 + e)], [x - R * 0.4, y + R * 0.9]], { wash: q % 2 ? '#ffffff' : '#e4f2fc', washA: 1, w: 3, col: '#a8c8e8' }); } } }); } };
 })();

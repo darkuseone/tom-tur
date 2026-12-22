@@ -3,7 +3,7 @@
    «строят форт» — Том вбивает кол киянкой. «пули» — пуля сбивает щепку у его кивера. «малярия» — из болота встаёт туча и крупный комар пикирует к камере.
    «косит» — солдаты валятся на носилки, табло 0:0 → 1:0. */
 (() => {
-  const L = SO.ink; EV.ft_hit1 = LS('s1') + 0.25; EV.ft_hit2 = LS('s1') + 0.95; EV.ft_bullet = wtk('s1', 'пули') + 0.1; EV.ft_moz = wtk('s1', 'малярия') - 0.1; EV.ft_down = wtk('s1', 'косит'); EV.ft_score = wtk('s1', 'гарнизоны.'); SHAKES.push([EV.ft_hit1, 0.16, 8], [EV.ft_hit2, 0.16, 8], [EV.ft_bullet, 0.2, 7]);
+  const L = SO.ink; EV.ft_hit1 = LS('s1') + 0.25; EV.ft_hit2 = LS('s1') + 0.95; EV.ft_bullet = wtk('s1', 'пули') + 0.1; EV.ft_moz = wtk('s1', 'малярия') - 0.1; EV.ft_down = wtk('s1', 'косит'); EV.ft_score = wtk('s1', 'гарнизоны.');
   const sol = (x, y, s, t, seed, o = {}) => H4(x, y, s, t, seed, Object.assign({ body: '#2e4c3a', legs: '#ece4d0', boots: '#1a1210', hat: 'cap', hatCol: '#22382c', belt: '#f0e8d8', trim: '#b8302a' }, o));
   function sky(t) { skyS(t, ['#3a5a7a', '#d89a5a', '#ffd88a'], { sun: [150, 760, 86], sunC: '#fff0b0', cc: '#f0b888', cl: '#a86a5a', cy: 280, birds: 4 }); }
   function hills(t) { mountS(900, 380, '#7a7a9a', 1, 8, { line: '#4a4468' }); mountS(990, 230, '#55714e', 0, 9, { trees: 34, tc: '#3e6440', tc2: '#6a8a44', line: '#22402c' }); }
@@ -38,7 +38,7 @@
     act: () => [[S0.fort, 'proud'], [EV.ft_bullet, 'shock'], [EV.ft_bullet + 0.55, 'sideeye'], [EV.ft_moz + 0.3, 'scared'], [EV.ft_score, 'annoyed']],
     pose: (t, u, b) => { const sw = e => { const k = (t - e + 0.26) / 0.26; return k > 0 && k < 1.6 ? (k < 1 ? 1 - k : 0) : 1; }, up = Math.min(sw(EV.ft_hit1), sw(EV.ft_hit2)), work = t < EV.ft_bullet, duck = clamp((t - EV.ft_bullet) / 0.12) * clamp((EV.ft_bullet + 0.6 - t) / 0.2); return Object.assign(b, { x: 330, y: 1720, s: 1.0, squash: b.squash + duck * 0.22, look: work ? [0.5, 0.4] : t > EV.ft_moz ? [0.8, -0.7] : [0.8, 0], hand: work ? [96, lerp(-296, -340, up)] : t > EV.ft_moz ? [80, -330 + Math.sin(t * 24) * 16] : [90, -200], tilt: duck * -0.1 }); },
     afterCat: (t, u, P) => { if (t >= EV.ft_bullet) return; const x = P.x + P.hand[0] * P.s, y = P.y + P.hand[1] * P.s; push(x, y, 1, 0.12 + (P.hand[1] + 296) * 0.028); pencil([[-16, 0], [110, -6]], { w: 13, col: '#6a4420', pass2: false }); rect(86, -52, 58, 96, { wash: '#b07a40', washA: 1, w: 3, col: L }); pop(); },
-    cam: () => [[S0.fort, 560, 1040, 0.2], [EV.ft_hit2, 540, 990, 0.08], [EV.ft_moz, 540, 960, 0.02, 'x'], [EV.ft_down + 0.2, 570, 960, 0.06], [S1.fort, 600, 940, 0.12]] };
+    cam: () => [[S0.fort, 560, 1040, 0.16], [EV.ft_moz, 545, 965, 0.03], [S1.fort, 590, 945, 0.1]] };
   TRANS_IN.fort = { a: 0.08, b: 0.34, fx(k, t, A, B) {                        // вода отмотки стекает по стеклу каплями — за ней 1838-й
     scr(() => { ctx.drawImage(B, 0, 0); const r = rng(4933); for (let c = 0; c < 9; c++) { const x = c * 120, d = r() * 0.35, y = lerp(-80, 2100, sm(clamp((k - d) / 0.62))); ctx.save(); ctx.beginPath(); ctx.moveTo(x - 2, 1920); ctx.lineTo(x - 2, y); ctx.quadraticCurveTo(x + 60, y - 150, x + 122, y); ctx.lineTo(x + 122, 1920); ctx.clip(); ctx.drawImage(A, 0, 0); ctx.restore(); pencil([[x, y], [x + 30, y - 58], [x + 60, y - 76], [x + 90, y - 58], [x + 120, y]], { w: 9, col: SO.foam, pass2: false }); } }); } };
 })();
