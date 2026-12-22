@@ -2,7 +2,7 @@
    Дождливые сумерки: санаторий с колоннами, над входом вместо «САНАТОРИЙ» разворачивают полотно с красным крестом; полуторки-санитарки, носилки, раненые в бинтах, медсёстры.
    «курорт» — шезлонги стоят пустыми, «госпиталь» — полотно падает, фары заливают двор; «трёхсот тысяч» — счётчик >300 000 и «111 госпиталей». Том в пилотке несёт носилки. */
 (() => {
-  const L = SO.ink; EV.hs_kur = wtk('s6', 'курорт'); EV.hs_flag = wtk('s6', 'госпиталь:') - 0.1; EV.hs_num = wtk('s6', 'трёхсот') - 0.05; EV.hs_end = wtk('s6', 'раненых.'); SHAKES.push([EV.hs_flag + 0.3, 0.2, 6]);
+  const L = SO.ink; EV.hs_kur = wtk('s6', 'курорт'); EV.hs_flag = wtk('s6', 'госпиталь:') - 0.1; EV.hs_num = wtk('s6', 'трёхсот') - 0.05; EV.hs_end = wtk('s6', 'раненых.');
   const cross = (x, y, s) => { ell(x, y, s * 1.5, s * 1.5, { wash: '#ffffff', washA: 1, w: 2.6, col: L }); rect(x - s * 0.32, y - s, s * 0.64, s * 2, { wash: '#c8241e', washA: 1, line: false }); rect(x - s, y - s * 0.32, s * 2, s * 0.64, { wash: '#c8241e', washA: 1, line: false }); };
   function sky(t) { skyS(t, ['#1e2a44', '#46587a', '#a89a94'], { clouds: 9, cc: '#5a6680', cl: '#2a3450', cy: 240 }); }
   function hills(t) { mountS(900, 360, '#3e4c6a', 1, 31, { line: '#1e2a44' }); mountS(1000, 200, '#2e4a48', 0, 33, { trees: 28, tc: '#243e3a', tc2: '#345248', line: '#12241e' }); }
@@ -29,7 +29,7 @@
     act: () => [[S0.hospital, 'neutral'], [EV.hs_kur, 'annoyed'], [EV.hs_flag + 0.2, 'shock'], [EV.hs_num + 0.3, 'cold'], [EV.hs_end + 0.4, 'neutral']],
     pose: (t, u, b) => { const w = clamp((t - S0.hospital) / 1.5); return Object.assign(b, { x: lerp(150, 330, sm(w)), y: 1720, s: 1.0, walk: w < 1 ? t * 8 : 0, look: t < EV.hs_num ? [0.7, -0.5] : [0.4, 0.4], tilt: 0.04, hand: t > EV.hs_num ? [46, -330] : [96, -190], nod: t > EV.hs_num ? 0.08 : 0 }); },
     afterCat: (t, u, P) => { if (t > EV.hs_num) return; const x = P.x + P.hand[0] * P.s, y = P.y + P.hand[1] * P.s; push(x, y, 1, Math.sin(t * 6) * 0.08); pencil([[-26, 6], [-16, -12], [16, -12], [26, 6]], { w: 7, col: '#5a3a20', pass2: false }); rect(-60, 6, 120, 84, { wash: '#6a7248', washA: 1, w: 3.2, col: L }); cross(0, 48, 24); pop(); },
-    cam: () => [[S0.hospital, 560, 1040, 0.18], [EV.hs_kur, 540, 1000, 0.08], [EV.hs_flag + 0.1, 580, 960, 0.24, 'x'], [EV.hs_num, 540, 980, 0.04, 'x'], [S1.hospital, 540, 990, 0.1]] };
+    cam: () => [[S0.hospital, 550, 1035, 0.15], [EV.hs_flag, 555, 975, 0.05], [S1.hospital, 560, 975, 0.13]] };
   TRANS_IN.hospital = { a: 0.12, b: 0.26, fx(k, t, A, B) {                    // маскировочная сеть с лоскутами падает на кадр и стягивается вправо
     scr(() => { ctx.drawImage(k < 0.5 ? A : B, 0, 0); const dy = k < 0.5 ? lerp(-2000, 0, sm(k * 2)) : 0, dx = k < 0.5 ? 0 : 1250 * sm((k - 0.5) * 2), r = rng(5042); for (let y = 0; y < 12; y++) for (let x = 0; x < 8; x++) { const px = x * 150 - 30 + dx, py = y * 170 - 20 + dy, w = 120 + r() * 50; blob([[px - w * 0.6, py], [px - w * 0.3, py - w * 0.6], [px + w * 0.4, py - w * 0.55], [px + w * 0.75, py + 8], [px + w * 0.3, py + w * 0.65], [px - w * 0.4, py + w * 0.6]], { wash: ['#3a4a2e', '#5a6440', '#2a3626', '#6a6a48'][Math.floor(r() * 4)], washA: 1, w: 2.4, col: '#141a10' }); } }); } };
 })();

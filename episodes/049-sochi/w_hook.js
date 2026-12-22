@@ -4,7 +4,7 @@
    Свет — солнце справа сверху, тени влево. Том у пьедестала: стучит по бронзе (звон), потом грозит и достаёт часы. window.QUAY — планы для кнопки. */
 (() => {
   const G1 = 0.9, L = SO.ink;
-  EV.hk_mon = 0.95; EV.hk_save = wtk('h1', 'спасение'); EV.hk_know = wtk('h1', 'знаю:'); EV.hk_acc = wtk('h1', 'сообщник.'); EV.hk_plane = EV.hk_acc - 0.25; EV.hk_watch = LS('h2') + 0.2; SHAKES.push([EV.hk_acc, 0.3, 9]);
+  EV.hk_mon = 0.95; EV.hk_save = wtk('h1', 'спасение'); EV.hk_know = wtk('h1', 'знаю:'); EV.hk_acc = wtk('h1', 'сообщник.'); EV.hk_plane = EV.hk_acc - 0.25; EV.hk_watch = LS('h2') + 0.2;
 
   function back(t) { skyS(t, ['#2f7ec8', '#7cc4e8', '#ffe8c8'], { sun: [900, 420, 74], birds: 5, cy: 330 }); }
   function hillsB(t) { mountS(870, 330, '#8fa4c8', 1, 3, { line: '#5a6a90' }); mountS(960, 200, '#6a9a80', 0, 5, { trees: 26, line: '#2a5a48' }); }
@@ -34,7 +34,7 @@
   DIR.hook = { outfit: 'hoodieSO', light: { side: 1, rim: '#ffe6a8' }, grade: ['#ff9a4a', 0.06],
     act: () => [[0, 'shock'], [EV.hk_save, 'proud'], [EV.hk_know - 0.6, 'sideeye'], [EV.hk_know, 'smug'], [EV.hk_acc, 'suspicious'], [LS('h2'), 'wink']],
     pose: (t, u, b) => { const knock = t > EV.hk_mon && t < EV.hk_save, watch = t > EV.hk_watch, w = clamp((t - EV.hk_know + 0.7) / 0.6); return Object.assign(b, { x: lerp(330, 370, sm(w)), y: 1700, s: 1.02, walk: w > 0 && w < 1 ? t * 9 : 0, look: t < EV.hk_know - 0.6 ? [0.7, -0.7] : t > EV.hk_acc && !watch ? [-0.6, -0.4] : [0.2, 0], hand: watch ? [110, -320] : knock ? [96 + Math.abs(Math.sin(t * 14)) * 16, -260] : t < EV.hk_know - 0.5 ? [100, -310] : [70, -330 + Math.sin(t * 10) * 8], point: t > EV.hk_save && t < EV.hk_know - 0.6, watchInHand: watch, glow: watch ? clamp((t - EV.hk_watch) / 0.6) : 0 }); },
-    cam: () => [[0, 640, 1040, 0.75], [G1 + 0.25, 640, 1030, 0.7], [EV.hk_save + 0.35, 540, 960, 0.02, 'x'], [EV.hk_acc - 0.1, 540, 960, 0.05], [EV.hk_acc + 0.3, 390, 1080, 0.28, 'x'], [EV.hk_watch, 400, 1070, 0.26], [S1.hook, 430, 1060, 0.5]] };
+    cam: () => [[0, 640, 1040, 0.75], [G1 + 0.25, 640, 1030, 0.7], [EV.hk_save + 0.5, 540, 960, 0.03], [EV.hk_acc - 0.25, 540, 960, 0.05], [EV.hk_acc + 0.45, 390, 1080, 0.28], [EV.hk_watch, 400, 1075, 0.31], [S1.hook, 430, 1060, 0.5]] };
   TRANS_IN.tunnel = { a: 0.1, b: 0.3, fx(k, t, A, B) {                        // море перехлёстывает через набережную и закручивается в воронку
     scr(() => { ctx.drawImage(A, 0, 0); const y = lerp(2100, -260, sm(k)), P = [[-60, 2000]]; for (let x = -60; x <= 1140; x += 60) P.push([x, y + Math.sin(x * 0.012 + t * 12) * 60 - Math.abs(x - 540) * 0.16]); P.push([1140, 2000]); inPath(pathOf(P), () => ctx.drawImage(B, 0, 0)); pencil(P.slice(1, -1), { w: 46, col: SO.foam, pass2: false }); pencil(P.slice(1, -1).map(([x, q]) => [x, q + 40]), { w: 18, col: SO.seaL, pass2: false }); const r = rng(FRAME); for (let q = 0; q < 26; q++) ell(r() * 1080, y - 30 - r() * 200, 6 + r() * 14, 6 + r() * 14, { wash: SO.foam, washA: 0.9, line: false }); }); } };
 })();

@@ -22,8 +22,7 @@ function camKeys(keys, t) {
 }
 function camFor(name, t) {
   const c = camKeys(CAMK[name] || [[0, 540, 960, 0]], t);
-  const punch = CAPS.some(cc => t >= cc.t0 && t < cc.t0 + 0.22 && cc.words.some(w => KEYW.includes(w))) ? 0.035 : 0;
-  c.z += punch; return c;
+return c;                                                          // автотолчка зума на ключевых словах нет (владелец, 22.12.2026): читался как баг — картинка прыгала вперёд-назад
 }
 function placeholderWorld(name) { return (t, u, cat) => { lay(40, () => vgrad(-800, 2600, ['#2a2a3a', '#5a4a3a'])); lay(1, () => { txt(name, 540, 700, 120, { col: '#f6e7c8', font: 'Osw' }); cat(); }); }; }
 let CAMV = 0;
