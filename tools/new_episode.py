@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if len(sys.argv) < 3: sys.exit(__doc__)
 ep, city = sys.argv[1], sys.argv[2]; d = ROOT / 'episodes' / ep
 if d.exists(): sys.exit(f'{d} уже есть')
-src = max((p for p in (ROOT / 'episodes').iterdir() if (p / 'props.js').exists()), key=lambda p: p.name)
+src = max((p for p in (ROOT / 'episodes').iterdir() if p.name[0].isdigit() and (p / 'props.js').exists()), key=lambda p: p.name)
 d.mkdir(parents=True); (d / 'voice').mkdir()
 for f in ['direct.js', 'props.js', 'transitions.js']: shutil.copy(src / f, d / f)
 s = (src / 'scenes.js').read_text()

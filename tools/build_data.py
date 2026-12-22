@@ -43,8 +43,10 @@ def main(ep):
         if lp.exists() and not k.startswith('guest'):                # реплика собеседника (guest*) не двигает рот Тома
             for m in json.load(open(lp))['mouthCues']: VIS.append([round(t0 + m['start'], 3), m['value']])
     VIS.sort()
+    wm = json.load(open(ROOT / 'tools/config.json')).get('watermark') or {}      # ватермарка курса: только выпуски с номером ≥ from (выпущенные не трогаем)
+    wm_js = f'const WMARK={json.dumps(wm, ensure_ascii=False)};\n' if wm and d.name[:3].isdigit() and int(d.name[:3]) >= wm.get('from', 999) else ''
     (d / 'data.js').write_text(f'const DUR={DUR};\nconst VO={json.dumps(VO)};\nconst VD={json.dumps({k: round(v, 3) for k, v in D.items()})};\n'
-                               f'const SCN={json.dumps(SCN)};\nconst CAPS={json.dumps(CAPS, ensure_ascii=False)};\nconst VIS={json.dumps(VIS)};\n')
+                               f'const SCN={json.dumps(SCN)};\nconst CAPS={json.dumps(CAPS, ensure_ascii=False)};\nconst VIS={json.dumps(VIS)};\n' + wm_js)
     json.dump({'start': VO, 'dur': D, 'DUR': DUR, 'SCN': SCN}, open(d / 'times.json', 'w'))
     print(ep, 'DUR', DUR); [print(f'  {n:8s} {a:6.2f}–{min(b, DUR):6.2f}') for n, a, b in SCN]
 
