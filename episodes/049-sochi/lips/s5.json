@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/049-sochi/vf/s5.wav",
+    "duration": 5.23
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.07, "value": "B" },
+    { "start": 0.07, "end": 0.16, "value": "A" },
+    { "start": 0.16, "end": 0.26, "value": "B" },
+    { "start": 0.26, "end": 0.47, "value": "F" },
+    { "start": 0.47, "end": 0.54, "value": "B" },
+    { "start": 0.54, "end": 0.61, "value": "E" },
+    { "start": 0.61, "end": 0.89, "value": "B" },
+    { "start": 0.89, "end": 1.03, "value": "G" },
+    { "start": 1.03, "end": 1.17, "value": "D" },
+    { "start": 1.17, "end": 1.38, "value": "B" },
+    { "start": 1.38, "end": 1.46, "value": "A" },
+    { "start": 1.46, "end": 1.87, "value": "C" },
+    { "start": 1.87, "end": 2.22, "value": "B" },
+    { "start": 2.22, "end": 2.29, "value": "C" },
+    { "start": 2.29, "end": 2.37, "value": "A" },
+    { "start": 2.37, "end": 3.00, "value": "B" },
+    { "start": 3.00, "end": 3.07, "value": "F" },
+    { "start": 3.07, "end": 3.21, "value": "B" },
+    { "start": 3.21, "end": 3.35, "value": "C" },
+    { "start": 3.35, "end": 3.96, "value": "B" },
+    { "start": 3.96, "end": 4.17, "value": "C" },
+    { "start": 4.17, "end": 4.66, "value": "B" },
+    { "start": 4.66, "end": 4.80, "value": "E" },
+    { "start": 4.80, "end": 4.87, "value": "F" },
+    { "start": 4.87, "end": 4.94, "value": "H" },
+    { "start": 4.94, "end": 5.15, "value": "E" },
+    { "start": 5.15, "end": 5.22, "value": "B" },
+    { "start": 5.22, "end": 5.23, "value": "X" }
+  ]
+}

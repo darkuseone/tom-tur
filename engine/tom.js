@@ -220,7 +220,12 @@ const OUTFIT = {
   // ---- добавлено tools/add_costume.py
   hoodieANN: { top: '#24242a', topD: '#0c0c10', topL: '#5a5a66', pants: '#c89a2a', detail: 'hoodie', hat: 'cap', print: 'АНЕНЫ', capTxt: 'А' },
   karolin: { top: '#2a4a8e', topD: '#10224a', topL: '#5a7ac0', pants: '#e0b838', detail: 'preobr', hat: 'tricorn', boots: 'leather', cuff: '#e0b838', vest: '#e0b838', lace: null, long: 1 },
-  kolonist: { top: '#5a6a3a', topD: '#2a341a', topL: '#8a9a62', pants: '#4a3a2a', detail: 'waistcoat', shirt: '#f4efe2', tie: 'bow', hat: 'flatcap' }
+  kolonist: { top: '#5a6a3a', topD: '#2a341a', topL: '#8a9a62', pants: '#4a3a2a', detail: 'waistcoat', shirt: '#f4efe2', tie: 'bow', hat: 'flatcap' },
+  // ---- добавлено tools/add_costume.py
+  hoodieSO: { top: '#12909c', topD: '#064a58', topL: '#62d0ce', pants: '#ef7a50', detail: 'hoodie', hat: 'cap', print: 'СОЧИ', capTxt: 'С' },
+  soldat38: { top: '#2c4a38', topD: '#12241a', topL: '#5e8068', pants: '#e8e0cc', detail: 'preobr', hat: 'kiver', boots: 'leather', cuff: '#b8302a', vest: '#e8e0cc', lace: null, long: 1 },
+  kurort09: { top: '#f2e8d2', topD: '#a8987a', topL: '#fffaf0', pants: '#e2d4b8', detail: 'waistcoat', shirt: '#ffffff', tie: 'bow', hat: 'straw', boots: 'oxford' },
+  doktor20: { top: '#eef0ec', topD: '#9aa4a8', topL: '#ffffff', pants: '#8a8478', detail: 'atom', hat: 'whitecap', boots: 'oxford', shirt: '#cfd8dc', long: 1, badge: 'ВРАЧ' }
 };
 
 function tom(o = {}) {

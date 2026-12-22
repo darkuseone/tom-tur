@@ -146,3 +146,24 @@ function chapterCard(t) {
   pencil([[-w / 2, -96], [w / 2, -96], [w / 2, 80], [-w / 2, 80], [-w / 2, -96]], { w: 4, col: K.amber, a: fade, pass2: false });
   txt(c[0], 0, -34, s1, { col: K.amber, font: 'Osw', a: fade }); txt(c[1], 0, 44, s2, { col: '#fff2d6', font: 'Osw', a: fade }); pop();
 }
+
+/* ------------------------------------------------------------------ ВАТЕРМАРКА КУРСА (шортсы с 049; текст и флаг — tools/config.json → watermark, в data.js как WMARK)
+   wmShort — плашка в левом нижнем углу безопасной зоны (ниже субтитров) с 3-й секунды до конца; wmCard — деревянная табличка за 3,6 с до конца,
+   сбоку (WM_POS = { x, y } в scenes.js), чтобы не спорить с вопросом и «ПОДПИШИСЬ». Вызов — в direct.js → hudFrame. Звук — EV.wm_card («поп»). */
+const wmCardT = () => DUR - WMARK.card_before_end;
+function wmShort(t) {
+  if (typeof WMARK === 'undefined' || t < WMARK.start) return; const a = clamp((t - WMARK.start) / 0.5), size = 29;
+  ctx.save(); ctx.font = `600 ${size}px Osw`; const w = ctx.measureText(WMARK.text).width + 62; ctx.restore();
+  push(SAFE.left, 1572, 1); ctx.save(); ctx.globalAlpha = 0.62 * a; ctx.fillStyle = '#140c08'; ctx.beginPath(); ctx.roundRect(0, -24, w, 48, 12); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = K.amber; ctx.beginPath(); ctx.moveTo(18, -11); ctx.lineTo(37, 0); ctx.lineTo(18, 11); ctx.fill(); ctx.restore();
+  txt(WMARK.text, 48, 1, size, { font: 'Osw', col: '#f6ecd6', align: 'left', a: 0.92 * a }); pop();
+}
+function wmCard(t) {
+  if (typeof WMARK === 'undefined') return; const t0 = wmCardT(); if (t < t0) return; const P = typeof WM_POS !== 'undefined' ? WM_POS : { x: 300, y: 820 }, k = popK(t, t0, 0.35), L = '#2a1408';
+  push(P.x, P.y, k, -0.03 + Math.sin((t - t0) * 5) * 0.03 * Math.exp(-(t - t0) * 1.2));
+  for (const sx of [-150, 150]) pencil([[sx, -112], [sx * 0.86, -190]], { w: 7, col: '#c8a878', pass2: false });
+  for (let q = 0; q < 4; q++) { rect(-222, -116 + q * 58, 444, 58, { wash: ['#a8703a', '#9a6432', '#ae7640', '#965f2e'][q], washA: 1, w: 3, col: L }); for (let j = 0; j < 3; j++) pencil([[-200 + j * 130, -92 + q * 58 + j * 6], [-120 + j * 130, -96 + q * 58 + j * 6]], { w: 2, col: '#6a3e18', a: 0.6, pass2: false }); }
+  for (const sx of [-200, 200]) for (const sy of [-96, 96]) ell(sx, sy, 7, 7, { wash: '#d8c8a0', washA: 1, w: 2, col: L });
+  WMARK.card.forEach((s, i) => { ctx.save(); ctx.font = '600 50px Osw'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(30,12,4,0.9)'; ctx.strokeText(s, 0, -85 + i * 58); ctx.fillStyle = i < 2 ? '#fff2d6' : '#ffc860'; ctx.fillText(s, 0, -85 + i * 58); ctx.restore(); });
+  pop();
+}
