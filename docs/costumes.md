@@ -128,3 +128,5 @@
 Головные уборы людей (`human()` в props.js 004): topknot gat samo ikseon jeonrip straw police sailor bun jangot.
 
 Реквизит `PROPS`: coin binoc trowel brush spyglass goblet scroll chisel key medal lantern mallet blueprint quill stick folder spear.
+| hoodieCHE | худи «ЧЕЛЯБА» + кепка «Ч», сталь с оранжевыми штанами (перекраска hoodie) | 050 | сегодня (Челябинск, Урал) |
+| shkola | синяя кофта (cardigan) без шапки | 050 | ученик, студент, современная школа |

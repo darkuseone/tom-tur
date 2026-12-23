@@ -1,0 +1,87 @@
+{
+ "num": "050",
+ "city": "Челябинск",
+ "title": "Челябинск: откуда эта суровость?",
+ "hook": "Над Челябинском взорвался метеорит, а водители поехали дальше!",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "common.js",
+  "chel.js",
+  "w_hook.js",
+  "w_school.js",
+  "w_sky.js",
+  "w_tank.js",
+  "w_tractor.js",
+  "w_fort.js",
+  "w_answer.js",
+  "w_museum.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "school",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "sky",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "tank",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "tractor",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "fort",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "museum",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}

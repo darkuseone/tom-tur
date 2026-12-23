@@ -225,7 +225,19 @@ const OUTFIT = {
   hoodieSO: { top: '#12909c', topD: '#064a58', topL: '#62d0ce', pants: '#ef7a50', detail: 'hoodie', hat: 'cap', print: 'СОЧИ', capTxt: 'С' },
   soldat38: { top: '#2c4a38', topD: '#12241a', topL: '#5e8068', pants: '#e8e0cc', detail: 'preobr', hat: 'kiver', boots: 'leather', cuff: '#b8302a', vest: '#e8e0cc', lace: null, long: 1 },
   kurort09: { top: '#f2e8d2', topD: '#a8987a', topL: '#fffaf0', pants: '#e2d4b8', detail: 'waistcoat', shirt: '#ffffff', tie: 'bow', hat: 'straw', boots: 'oxford' },
-  doktor20: { top: '#eef0ec', topD: '#9aa4a8', topL: '#ffffff', pants: '#8a8478', detail: 'atom', hat: 'whitecap', boots: 'oxford', shirt: '#cfd8dc', long: 1, badge: 'ВРАЧ' }
+  doktor20: { top: '#eef0ec', topD: '#9aa4a8', topL: '#ffffff', pants: '#8a8478', detail: 'atom', hat: 'whitecap', boots: 'oxford', shirt: '#cfd8dc', long: 1, badge: 'ВРАЧ' },
+  // ---- добавлено tools/add_costume.py
+  hoodieCHE: { top: '#3c4656', topD: '#1a2230', topL: '#7a8aa0', pants: '#e0742a', detail: 'hoodie', hat: 'cap', print: 'ЧЕЛЯБА', capTxt: 'Ч' },
+  shkola: { top: '#3a5a8a', topD: '#1c3052', topL: '#7a9ad0', pants: '#2a2a36', detail: 'cardigan', hat: 'none', boots: 'leather' },
+  // ---- добавлено tools/add_costume.py
+  hoodieHK: { top: '#24263a', topD: '#0e1020', topL: '#6a6ea0', pants: '#d8407a', detail: 'hoodie', hat: 'cap', print: 'ГОНКОНГ', capTxt: 'Г' },
+  qing: { top: '#24407a', topD: '#101f44', topL: '#5a7cc0', pants: '#2a2a2e', detail: 'gwanbok', hat: 'liang', boots: 'leather', long: 1 },
+  // ---- добавлено tools/add_costume.py
+  aloha: { top: '#1f8a8a', topD: '#0c4a50', topL: '#6ad0c8', pants: '#e8dcc0', detail: 'aloha', hat: 'none', boots: 'shoe' },
+  // ---- добавлено tools/add_costume.py
+  hoodieYAK: { top: '#3a7ab8', topD: '#143a66', topL: '#8ac8f0', pants: '#e08a3a', detail: 'hoodie', hat: 'ushanka', print: 'ЯКУТСК', boots: 'valenki' },
+  kupYAK: { top: '#2a5a4a', topD: '#10302a', topL: '#5a9a84', pants: '#3a2a1e', detail: 'knyaz', hat: 'papakha', boots: 'leather', cuff: '#c89a4a', long: 1 },
+  inzh37: { top: '#6a5a4a', topD: '#342a22', topL: '#a08c74', pants: '#33363e', detail: 'cardigan', hat: 'flatcap', boots: 'leather' }
 };
 
 function tom(o = {}) {
@@ -444,7 +456,7 @@ function costume5(OF, bob, t, bp, L, o) {                            // дета
   if (OF.collar === 'sailor') { poly([[-80, -246 + b], [80, -246 + b], [60, -196 + b], [0, -170 + b], [-60, -196 + b]], { wash: '#1e2a4a', washA: 1, w: 2.4, col: TM.line }); for (const s of [-1, 1]) pencil([[s * 70, -238 + b], [s * 52, -200 + b], [0, -180 + b]], { w: 2, col: '#f4f0e6', pass2: false }); poly([[-8, -184 + b], [8, -184 + b], [16, -150 + b], [-16, -150 + b]], { wash: '#c8302a', washA: 1, w: 1.6 }); }
   if (OF.tie === 'bow') { poly([[0, -238 + b], [-26, -250 + b], [-26, -226 + b]], { wash: '#1a1a1a', washA: 1, w: 1.6 }); poly([[0, -238 + b], [26, -250 + b], [26, -226 + b]], { wash: '#1a1a1a', washA: 1, w: 1.6 }); ell(0, -238 + b, 6, 6, { wash: '#1a1a1a', washA: 1, w: 1 }); }
   if (OF.strap) pencil([[50, -236 + b], [-40, -110 + b]], { w: 6, col: '#3a2a1a' });
-  if (!['ruff', 'band', 'sailor'].includes(OF.collar) && !['jersey50', 'cardigan', 'dervish', 'sviter', 'atom', 'vatnik', 'preobr', 'hoodie', 'quilt', 'furcoat', 'diver', 'tulup', 'knyaz', 'mail', 'master', 'painter', 'hussar', 'metro', 'aviator', 'architect', 'bogatyr', 'french', 'rubakha', 'varyag', 'soviet', 'caveman', 'scuba', 'gwanbok', 'gunsa', 'seonbi', 'nongbu', 'tux'].includes(D)) { const bib = fluff(ellPts(0, -236 + b, 52, 20, 0, 0, 20), 5, 9); shape(bib.concat([bib[0]]), { wash: TM.bib, washA: 0.97, w: 2, col: TM.line, a: 0.5 }); }
+  if (!['ruff', 'band', 'sailor'].includes(OF.collar) && !['aloha', 'jersey50', 'cardigan', 'dervish', 'sviter', 'atom', 'vatnik', 'preobr', 'hoodie', 'quilt', 'furcoat', 'diver', 'tulup', 'knyaz', 'mail', 'master', 'painter', 'hussar', 'metro', 'aviator', 'architect', 'bogatyr', 'french', 'rubakha', 'varyag', 'soviet', 'caveman', 'scuba', 'gwanbok', 'gunsa', 'seonbi', 'nongbu', 'tux'].includes(D)) { const bib = fluff(ellPts(0, -236 + b, 52, 20, 0, 0, 20), 5, 9); shape(bib.concat([bib[0]]), { wash: TM.bib, washA: 0.97, w: 2, col: TM.line, a: 0.5 }); }
 }
 function hat5(h, t, o, fx = 0, L = { side: 1, rim: '#ffe3a8' }, OF = {}) {   // головные уборы (на макушке, y≈−90 при голове r≈100)
   if (OF.splash || OF.soot) face6(OF, t, fx);
@@ -943,6 +955,14 @@ const COST6 = {
     pencil([[-6, -248 + b], [0, -214 + b], [6, -248 + b]], { w: 6, col: '#1e3a8a', pass2: false });
     rect(-90, -126 + b, 180, 10, { wash: '#1e3a8a', washA: 1, w: 1.6, col: TM.line });
     txt('10', 28, -180 + b, 34, { col: '#1e3a8a', font: 'Osw' });
+  },
+  // ---- добавлено tools/add_costume.py
+  aloha(OF, b, t, bp, L) {                                             // 051: летняя рубашка навыпуск, Гонконг 1970-х: листья и цветы, отложной воротник, пуговицы
+    ctx.save(); ctx.clip(bp.path);
+    for (let k = 0; k < 12; k++) { const x = -78 + (k % 4) * 52 + (k > 3 && k < 8 ? 24 : 0), y = -236 + Math.floor(k / 4) * 44 + b, a = k * 1.3; for (let q = 0; q < 5; q++) { const f = a + q * 1.257; ell(x + Math.cos(f) * 9, y + Math.sin(f) * 9, 7, 6, { wash: k % 2 ? '#ff8a5a' : '#ffd86a', washA: 1, line: false }); } ell(x, y, 4, 4, { wash: '#c8302a', washA: 1, line: false }); pencil([[x + 14, y + 12], [x + 30, y + 22]], { w: 7, col: '#8af0a0', a: 0.8, pass2: false }); }
+    ctx.restore();
+    pencil([[0, -226 + b], [0, -112 + b]], { w: 2.6, col: OF.topD, pass2: false }); for (let k = 0; k < 4; k++) ell(6, -208 + k * 26 + b, 4.5, 4.5, { wash: '#fff8e4', washA: 1, w: 1.4, col: TM.line });
+    for (const sd of [-1, 1]) poly([[sd * 2, -226 + b], [sd * 16, -256 + b], [sd * 48, -240 + b], [sd * 30, -212 + b]], { wash: OF.topL, washA: 1, w: 2.6, col: TM.line });
   }
 };
 /* ---- голова: брызги извести / сажа на шерсти */
@@ -1307,6 +1327,14 @@ const HAT6 = {
     const top = blob([[-104, -44], [-112, -96], [-70, -142], [0, -154], [70, -142], [112, -96], [104, -44], [0, -58]], { wash: '#e8b83a', washA: 1, w: 3, col: TM.line, key: 9620 });
     for (let k = 0; k < 6; k++) { const y = -132 + k * 16; pencil([[-96 + k * 3, y + 20], [0, y], [96 - k * 3, y + 20]], { w: 6, col: '#1f4aa8', a: 0.85, pass2: false }); }
     pencil([[-106, -48], [0, -62], [106, -48]], { w: 9, col: '#c8902a', pass2: false }); pencil([[-106, -48], [0, -62], [106, -48]], { w: 2.4, col: TM.line, pass2: false });
+  },
+  // ---- добавлено tools/add_costume.py
+  liang(t, o, fx, L) {                                                 // летняя шапка цинского чиновника: плетёный конус, красная кисть, бусина
+    const br = blob([[-128, -52], [-96, -84], [-40, -128], [0, -146], [40, -128], [96, -84], [128, -52], [60, -66], [0, -70], [-60, -66]], { wash: '#ead9a8', washA: 1, w: 3, col: TM.line, key: 7701 });
+    metalG(br.path, L.side * 40, -110, 130, '#fff4cc', '#e0c888', '#a8884a');
+    for (let q = -4; q <= 4; q++) pencil([[q * 6, -140], [q * 26, -66]], { w: 1.6, col: '#a8884a', a: 0.7, pass2: false });
+    for (let q = -6; q <= 6; q++) pencil([[0, -144], [q * 9, -124 + Math.abs(q) * 2], [q * 14 + Math.sin(t * 3 + q) * 2, -92 + Math.abs(q) * 3]], { w: 5, col: q % 2 ? '#d8281e' : '#a8160e', pass2: false });
+    ell(0, -152, 11, 12, { wash: '#7ab8e8', washA: 1, w: 2.4, col: TM.line, key: 7702 });
   }
 };
 /* ---- рукава: кольчуга, прорези, закатанные рукава, манжеты, «венгерские узлы», известь */

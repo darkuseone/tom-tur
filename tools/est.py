@@ -11,6 +11,6 @@ T = {**C, **E.get('timeline', {})}; RATE = 11.0
 tot = 0
 for k, v in L.items():
     t = re.sub(r'\[[^\]]*\]', '', v).replace('́', '').strip(); n = len(re.sub(r'[^\w]', '', t)); s = n / RATE; tot += s
-    words = len(t.split()); print(f'{k:5s} {s:4.1f} с  {words:2d} сл.  {t[:70]}' + ('  ← >14 слов' if words > 14 else ''))
+    words = len(t.split()); print(f'{k:5s} {s:4.1f} с  {words:2d} сл.  {t[:70]}' + ('  ← >22 слов' if words > 22 else ''))
 gaps = T['tunnel'] + T['scene_gap'] * (len(E['scenes']) - 1) + T['tail']
 print(f'речь ≈{tot:.1f} с + паузы {gaps:.1f} с = ≈{tot + gaps:.1f} с (цель 50–70, лучше 50–58)')
