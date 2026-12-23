@@ -64,7 +64,7 @@ const grain = document.createElement('canvas'); grain.width = 512; grain.height 
 })();
 
 // ------------------------------------------------------------------ transform stack (stroke widths stay in screen px)
-function push(x, y, s = 1, r = 0, fx = 1) { ctx.save(); SS.push(S); ctx.translate(x, y); if (r) ctx.rotate(r); ctx.scale(s * fx, s); S *= s; }
+function push(x, y, s = 1, r = 0, fx = 1) { ctx.save(); SS.push(S); ctx.translate(x, y); if (r) ctx.rotate(r); ctx.scale(s * fx, s); S *= Math.abs(s) || 1e-3; }
 function pop() { ctx.restore(); S = SS.pop(); }
 function cam(cx, cy, z, wob = 0) {
   const r = rng(hsh(FRAME, 99)); const wx = wob ? (r() - 0.5) * wob : 0, wy = wob ? (r() - 0.5) * wob : 0;
