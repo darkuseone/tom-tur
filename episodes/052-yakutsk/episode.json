@@ -1,0 +1,87 @@
+{
+ "num": "052",
+ "city": "Якутск",
+ "title": "Якутск: почему город стоит на ножках?",
+ "hook": "Целый город стоит на ножках! Куда Якутск собрался убегать?",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "common.js",
+  "yak.js",
+  "w_hook.js",
+  "w_ostrog.js",
+  "w_well.js",
+  "w_shaft.js",
+  "w_frost.js",
+  "w_station.js",
+  "w_answer.js",
+  "w_mammoth.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "ostrog",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "well",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "shaft",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "frost",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "station",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "mammoth",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}
