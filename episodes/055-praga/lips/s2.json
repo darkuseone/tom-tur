@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/055-praga/vf/s2.wav",
+    "duration": 4.28
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.11, "value": "B" },
+    { "start": 0.11, "end": 0.25, "value": "F" },
+    { "start": 0.25, "end": 0.60, "value": "B" },
+    { "start": 0.60, "end": 0.67, "value": "C" },
+    { "start": 0.67, "end": 0.88, "value": "F" },
+    { "start": 0.88, "end": 0.95, "value": "C" },
+    { "start": 0.95, "end": 1.16, "value": "B" },
+    { "start": 1.16, "end": 1.30, "value": "F" },
+    { "start": 1.30, "end": 1.38, "value": "A" },
+    { "start": 1.38, "end": 1.46, "value": "E" },
+    { "start": 1.46, "end": 1.67, "value": "C" },
+    { "start": 1.67, "end": 1.81, "value": "B" },
+    { "start": 1.81, "end": 1.88, "value": "F" },
+    { "start": 1.88, "end": 2.16, "value": "B" },
+    { "start": 2.16, "end": 2.33, "value": "X" },
+    { "start": 2.33, "end": 2.57, "value": "B" },
+    { "start": 2.57, "end": 2.65, "value": "A" },
+    { "start": 2.65, "end": 2.92, "value": "F" },
+    { "start": 2.92, "end": 3.13, "value": "B" },
+    { "start": 3.13, "end": 3.21, "value": "A" },
+    { "start": 3.21, "end": 3.31, "value": "D" },
+    { "start": 3.31, "end": 3.42, "value": "A" },
+    { "start": 3.42, "end": 3.67, "value": "B" },
+    { "start": 3.67, "end": 3.75, "value": "A" },
+    { "start": 3.75, "end": 3.84, "value": "C" },
+    { "start": 3.84, "end": 3.94, "value": "A" },
+    { "start": 3.94, "end": 4.15, "value": "B" },
+    { "start": 4.15, "end": 4.27, "value": "A" },
+    { "start": 4.27, "end": 4.28, "value": "X" }
+  ]
+}
