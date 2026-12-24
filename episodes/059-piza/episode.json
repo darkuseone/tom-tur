@@ -1,0 +1,94 @@
+{
+ "num": "059",
+ "city": "Пиза",
+ "title": "Пиза: кто держит башню",
+ "hook": "Пизанская башня падает уже восемьсот лет, и никак не упадёт! Я там был и знаю, кто её держит!",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "common.js",
+  "piza.js",
+  "w_hook.js",
+  "w_glina.js",
+  "w_pauza.js",
+  "w_banan.js",
+  "w_yadra.js",
+  "w_pricel.js",
+  "w_zemlya.js",
+  "w_answer.js",
+  "w_tryaska.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "glina",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "pauza",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "banan",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "yadra",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "pricel",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "zemlya",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "tryaska",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}

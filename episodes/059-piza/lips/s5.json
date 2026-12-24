@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/059-piza/vf/s5.wav",
+    "duration": 5.30
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.23, "value": "B" },
+    { "start": 0.23, "end": 0.37, "value": "E" },
+    { "start": 0.37, "end": 0.72, "value": "F" },
+    { "start": 0.72, "end": 0.79, "value": "B" },
+    { "start": 0.79, "end": 0.86, "value": "A" },
+    { "start": 0.86, "end": 0.98, "value": "B" },
+    { "start": 0.98, "end": 1.26, "value": "F" },
+    { "start": 1.26, "end": 1.47, "value": "B" },
+    { "start": 1.47, "end": 1.82, "value": "C" },
+    { "start": 1.82, "end": 2.03, "value": "B" },
+    { "start": 2.03, "end": 2.10, "value": "C" },
+    { "start": 2.10, "end": 2.24, "value": "B" },
+    { "start": 2.24, "end": 2.31, "value": "C" },
+    { "start": 2.31, "end": 2.73, "value": "B" },
+    { "start": 2.73, "end": 2.80, "value": "E" },
+    { "start": 2.80, "end": 2.87, "value": "F" },
+    { "start": 2.87, "end": 2.94, "value": "B" },
+    { "start": 2.94, "end": 3.01, "value": "F" },
+    { "start": 3.01, "end": 3.09, "value": "A" },
+    { "start": 3.09, "end": 3.69, "value": "B" },
+    { "start": 3.69, "end": 3.87, "value": "X" },
+    { "start": 3.87, "end": 3.93, "value": "B" },
+    { "start": 3.93, "end": 3.98, "value": "C" },
+    { "start": 3.98, "end": 4.12, "value": "D" },
+    { "start": 4.12, "end": 4.19, "value": "B" },
+    { "start": 4.19, "end": 4.40, "value": "C" },
+    { "start": 4.40, "end": 4.75, "value": "B" },
+    { "start": 4.75, "end": 4.89, "value": "C" },
+    { "start": 4.89, "end": 5.10, "value": "B" },
+    { "start": 5.10, "end": 5.21, "value": "A" },
+    { "start": 5.21, "end": 5.29, "value": "C" },
+    { "start": 5.29, "end": 5.30, "value": "X" }
+  ]
+}
