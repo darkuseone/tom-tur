@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/057-boston/vf/s5.wav",
+    "duration": 5.25
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.21, "value": "B" },
+    { "start": 0.21, "end": 0.35, "value": "A" },
+    { "start": 0.35, "end": 0.48, "value": "B" },
+    { "start": 0.48, "end": 0.56, "value": "A" },
+    { "start": 0.56, "end": 0.62, "value": "F" },
+    { "start": 0.62, "end": 1.31, "value": "B" },
+    { "start": 1.31, "end": 1.52, "value": "E" },
+    { "start": 1.52, "end": 1.90, "value": "C" },
+    { "start": 1.90, "end": 1.97, "value": "B" },
+    { "start": 1.97, "end": 2.03, "value": "A" },
+    { "start": 2.03, "end": 2.11, "value": "C" },
+    { "start": 2.11, "end": 2.25, "value": "E" },
+    { "start": 2.25, "end": 2.32, "value": "F" },
+    { "start": 2.32, "end": 2.39, "value": "B" },
+    { "start": 2.39, "end": 2.47, "value": "A" },
+    { "start": 2.47, "end": 2.61, "value": "D" },
+    { "start": 2.61, "end": 2.89, "value": "B" },
+    { "start": 2.89, "end": 2.96, "value": "F" },
+    { "start": 2.96, "end": 3.66, "value": "B" },
+    { "start": 3.66, "end": 3.76, "value": "A" },
+    { "start": 3.76, "end": 3.90, "value": "B" },
+    { "start": 3.90, "end": 3.97, "value": "C" },
+    { "start": 3.97, "end": 4.18, "value": "B" },
+    { "start": 4.18, "end": 4.39, "value": "C" },
+    { "start": 4.39, "end": 4.46, "value": "B" },
+    { "start": 4.46, "end": 4.53, "value": "G" },
+    { "start": 4.53, "end": 4.60, "value": "B" },
+    { "start": 4.60, "end": 4.66, "value": "A" },
+    { "start": 4.66, "end": 4.72, "value": "D" },
+    { "start": 4.72, "end": 4.80, "value": "A" },
+    { "start": 4.80, "end": 5.03, "value": "E" },
+    { "start": 5.03, "end": 5.10, "value": "C" },
+    { "start": 5.10, "end": 5.24, "value": "B" },
+    { "start": 5.24, "end": 5.25, "value": "X" }
+  ]
+}
