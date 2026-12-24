@@ -1,0 +1,101 @@
+{
+ "num": "056",
+ "city": "Новосибирск",
+ "title": "Новосибирск: крыша тоньше яичной скорлупы",
+ "hook": "Эта крыша в Новосибирске тоньше яичной скорлупы! А под ней спрятали сокровище. Угадай, какое!",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "common.js",
+  "nsk.js",
+  "w_hook.js",
+  "w_les.js",
+  "w_pozhar.js",
+  "w_bereg.js",
+  "w_kupol.js",
+  "w_yayco.js",
+  "w_poezd.js",
+  "w_dozor.js",
+  "w_answer.js",
+  "w_teatr.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "les",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "pozhar",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "bereg",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "kupol",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "yayco",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "poezd",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "dozor",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "teatr",
+   [
+    "s8"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}

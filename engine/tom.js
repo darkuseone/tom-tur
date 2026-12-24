@@ -259,7 +259,15 @@ const OUTFIT = {
   // ---- добавлено tools/add_costume.py
   hoodieBOS: { top: '#24508a', topD: '#0e2444', topL: '#7aa8e0', pants: '#8a3a2a', detail: 'hoodie', hat: 'cap', print: 'БОСТОН', capTxt: 'Б' },
   kolon73: { top: '#7a4a2a', topD: '#3a200e', topL: '#b8804a', pants: '#3a4a5a', detail: 'preobr', hat: 'tricorn', boots: 'shoe', cuff: '#e8d4a0', vest: '#f0e2bc', lace: '#c89a4a', long: 1 },
-  advokat20: { top: '#2a2e3a', topD: '#10121c', topL: '#5c6478', pants: '#22242e', detail: 'waistcoat', shirt: '#f6f0e2', tie: 'bow', hat: 'bowler', boots: 'oxford' }
+  advokat20: { top: '#2a2e3a', topD: '#10121c', topL: '#5c6478', pants: '#22242e', detail: 'waistcoat', shirt: '#f6f0e2', tie: 'bow', hat: 'bowler', boots: 'oxford' },
+  // ---- добавлено tools/add_costume.py
+  hoodieCPH: { top: '#c8283a', topD: '#5e0e18', topL: '#ff8a8a', pants: '#2a4a7a', detail: 'hoodie', hat: 'cap', print: 'CPH', capTxt: 'К' },
+  lab40: { top: '#eef0ec', topD: '#9aa4a8', topL: '#ffffff', pants: '#4a4438', detail: 'atom', hat: 'none', boots: 'oxford', shirt: '#7aa0c0', long: 1, badge: 'БОР' },
+  rybak43: { top: '#e8b020', topD: '#8a5a0a', topL: '#ffe07a', pants: '#2a3a5a', detail: 'metro', hat: 'flatcap', boots: 'leather', canvas: 1 },
+  // ---- добавлено tools/add_costume.py
+  hoodiePZ: { top: '#2a9a5a', topD: '#0e4a28', topL: '#8ae0a8', pants: '#8a2a3a', detail: 'hoodie', hat: 'cap', print: 'ПИЗА', capTxt: 'П' },
+  kamen78: { top: '#d8a45a', topD: '#7a4e1e', topL: '#ffe0a0', pants: '#5a4638', detail: 'rubakha', hat: 'flatcap', boots: 'leather' },
+  gi44: { top: '#8a8450', topD: '#46421e', topL: '#c8c088', pants: '#7a7444', detail: 'voen', hat: 'brodie', boots: 'leather' }
 };
 
 function tom(o = {}) {
