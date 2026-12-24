@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/051-gonkong/vf/s1.wav",
+    "duration": 5.33
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.47, "value": "C" },
+    { "start": 0.47, "end": 0.61, "value": "E" },
+    { "start": 0.61, "end": 0.75, "value": "F" },
+    { "start": 0.75, "end": 0.86, "value": "A" },
+    { "start": 0.86, "end": 1.00, "value": "B" },
+    { "start": 1.00, "end": 1.19, "value": "A" },
+    { "start": 1.19, "end": 1.53, "value": "B" },
+    { "start": 1.53, "end": 1.60, "value": "C" },
+    { "start": 1.60, "end": 1.81, "value": "B" },
+    { "start": 1.81, "end": 1.95, "value": "A" },
+    { "start": 1.95, "end": 2.43, "value": "B" },
+    { "start": 2.43, "end": 2.55, "value": "C" },
+    { "start": 2.55, "end": 2.76, "value": "F" },
+    { "start": 2.76, "end": 3.04, "value": "E" },
+    { "start": 3.04, "end": 3.18, "value": "C" },
+    { "start": 3.18, "end": 3.25, "value": "B" },
+    { "start": 3.25, "end": 3.39, "value": "C" },
+    { "start": 3.39, "end": 3.53, "value": "B" },
+    { "start": 3.53, "end": 3.74, "value": "F" },
+    { "start": 3.74, "end": 3.81, "value": "E" },
+    { "start": 3.81, "end": 3.95, "value": "B" },
+    { "start": 3.95, "end": 4.03, "value": "A" },
+    { "start": 4.03, "end": 4.26, "value": "B" },
+    { "start": 4.26, "end": 4.34, "value": "A" },
+    { "start": 4.34, "end": 4.41, "value": "D" },
+    { "start": 4.41, "end": 4.48, "value": "B" },
+    { "start": 4.48, "end": 4.69, "value": "E" },
+    { "start": 4.69, "end": 4.76, "value": "B" },
+    { "start": 4.76, "end": 4.83, "value": "C" },
+    { "start": 4.83, "end": 5.11, "value": "B" },
+    { "start": 5.11, "end": 5.18, "value": "E" },
+    { "start": 5.18, "end": 5.25, "value": "C" },
+    { "start": 5.25, "end": 5.32, "value": "B" },
+    { "start": 5.32, "end": 5.33, "value": "X" }
+  ]
+}
