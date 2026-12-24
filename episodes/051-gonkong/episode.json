@@ -1,0 +1,94 @@
+{
+ "num": "051",
+ "city": "Гонконг",
+ "title": "Гонконг: 33 000 человек в одном квартале",
+ "hook": "33 000 человек в одном квартале, и он ничей",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "common.js",
+  "kwun.js",
+  "w_hook.js",
+  "w_fort.js",
+  "w_lease.js",
+  "w_war.js",
+  "w_squat.js",
+  "w_mafia.js",
+  "w_roof.js",
+  "w_answer.js",
+  "w_park.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "fort",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "lease",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "war",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "squat",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "mafia",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "roof",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "park",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}

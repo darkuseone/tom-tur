@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/051-gonkong/vf/x1.wav",
+    "duration": 2.99
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.14, "value": "B" },
+    { "start": 0.14, "end": 0.22, "value": "A" },
+    { "start": 0.22, "end": 0.30, "value": "E" },
+    { "start": 0.30, "end": 0.37, "value": "B" },
+    { "start": 0.37, "end": 0.45, "value": "A" },
+    { "start": 0.45, "end": 0.69, "value": "E" },
+    { "start": 0.69, "end": 0.76, "value": "F" },
+    { "start": 0.76, "end": 0.97, "value": "B" },
+    { "start": 0.97, "end": 1.06, "value": "A" },
+    { "start": 1.06, "end": 1.48, "value": "B" },
+    { "start": 1.48, "end": 1.63, "value": "X" },
+    { "start": 1.63, "end": 1.90, "value": "B" },
+    { "start": 1.90, "end": 2.18, "value": "F" },
+    { "start": 2.18, "end": 2.32, "value": "B" },
+    { "start": 2.32, "end": 2.46, "value": "C" },
+    { "start": 2.46, "end": 2.53, "value": "B" },
+    { "start": 2.53, "end": 2.61, "value": "A" },
+    { "start": 2.61, "end": 2.66, "value": "C" },
+    { "start": 2.66, "end": 2.70, "value": "B" },
+    { "start": 2.70, "end": 2.84, "value": "C" },
+    { "start": 2.84, "end": 2.98, "value": "B" },
+    { "start": 2.98, "end": 2.99, "value": "X" }
+  ]
+}
