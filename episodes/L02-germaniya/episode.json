@@ -25,7 +25,11 @@
   "lib.js",
   "board.js",
   "w_open.js",
-  "w_1923.js"
+  "w_1923.js",
+  "w_1933.js",
+  "w_fire.js",
+  "w_shop.js",
+  "w_rhine.js"
  ],
  "scenes": [
   [
