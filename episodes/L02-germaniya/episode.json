@@ -29,7 +29,10 @@
   "w_1933.js",
   "w_fire.js",
   "w_shop.js",
-  "w_rhine.js"
+  "w_rhine.js",
+  "w_war1.js",
+  "w_war2.js",
+  "w_end.js"
  ],
  "scenes": [
   [
