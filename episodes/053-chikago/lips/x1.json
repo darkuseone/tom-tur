@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/053-chikago/vf/x1.wav",
+    "duration": 4.34
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.13, "value": "B" },
+    { "start": 0.13, "end": 0.23, "value": "A" },
+    { "start": 0.23, "end": 0.35, "value": "B" },
+    { "start": 0.35, "end": 0.42, "value": "G" },
+    { "start": 0.42, "end": 0.56, "value": "C" },
+    { "start": 0.56, "end": 0.64, "value": "A" },
+    { "start": 0.64, "end": 1.12, "value": "E" },
+    { "start": 1.12, "end": 1.33, "value": "F" },
+    { "start": 1.33, "end": 1.42, "value": "A" },
+    { "start": 1.42, "end": 1.48, "value": "F" },
+    { "start": 1.48, "end": 1.53, "value": "C" },
+    { "start": 1.53, "end": 1.67, "value": "B" },
+    { "start": 1.67, "end": 1.81, "value": "C" },
+    { "start": 1.81, "end": 2.30, "value": "B" },
+    { "start": 2.30, "end": 2.44, "value": "C" },
+    { "start": 2.44, "end": 2.79, "value": "B" },
+    { "start": 2.79, "end": 2.97, "value": "X" },
+    { "start": 2.97, "end": 3.19, "value": "B" },
+    { "start": 3.19, "end": 3.54, "value": "F" },
+    { "start": 3.54, "end": 3.75, "value": "B" },
+    { "start": 3.75, "end": 3.82, "value": "C" },
+    { "start": 3.82, "end": 3.89, "value": "B" },
+    { "start": 3.89, "end": 3.97, "value": "A" },
+    { "start": 3.97, "end": 4.05, "value": "B" },
+    { "start": 4.05, "end": 4.26, "value": "C" },
+    { "start": 4.26, "end": 4.33, "value": "B" },
+    { "start": 4.33, "end": 4.34, "value": "X" }
+  ]
+}
