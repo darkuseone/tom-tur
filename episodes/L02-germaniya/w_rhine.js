@@ -58,4 +58,9 @@
   };
   DIR.plot = { outfit: 'detective', light: { side: 1, rim: '#ffd890' }, grade: ['#1a1418', 0.12], act: () => [[S0.plot, 'scared'], [EV.pl_group, 'suspicious'], [EV.pl_plan, 'awe'], [EV.pl_arrest, 'proud'], [EV.pl_call, 'shock'], [EV.pl_burn, 'annoyed'], [EV.pl_him - 0.3, 'sideeye']] };
   TRANS_IN.plot = TR.black(0.2, 0.25);
+  /* передний план общих кадров */
+  withFG('grow', (j, t) => { if (j === 0) lay(0.7, () => { spr('fg_gr', 1440, 820, 700, 340, () => FG.grass('#1f4a2a'), { v: 1 }); }); });
+  withFG('munich', (j, t) => { if (j === 0) lay(0.7, () => { spr('fg_ch', 1520, 760, 500, 560, () => FG.chair(1760, 1010, 1.25, '#4a1e18'), { v: 1 }); }); });
+  withFG('airport', (j, t) => { if (j === 0) lay(0.7, () => { FG.men(t, [[1660, 1290, 1.75, '#3a4048', 'fedora', 11], [1890, 1330, 1.95, '#4a3a30', 'cap', 12]]); }); });
+  withFG('plot', (j, t) => { if (j === 0) lay(0.7, () => { spr('fg_ch2', 1520, 760, 500, 560, () => FG.chair(1770, 1010, 1.3, '#1e2a22'), { v: 1 }); }); });
 })();

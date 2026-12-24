@@ -64,4 +64,8 @@
   };
   DIR.west = { outfit: 'detective', light: { side: -1, rim: '#ffc8a0' }, grade: ['#2a1210', 0.12], act: () => [[S0.west, 'cold'], [EV.we_fra, 'shock'], [EV.we_gb, 'proud'], [EV.we_east, 'suspicious'], [EV.we_east + 1, 'scared']] };
   TRANS_IN.west = TR.tear(31);
+  /* передний план общих кадров */
+  withFG('pact', (j, t) => { if (j === 0) lay(0.7, () => { FG.men(t, [[1700, 1300, 1.8, '#2e3440', 'fedora', 21]]); }); });
+  withFG('pub2', (j, t) => { if (j === 0) lay(0.7, () => { spr('fg_mg', 1440, 800, 700, 420, () => FG.mugs(), { v: 1 }); }); });
+  withFG('blast', (j, t) => { if (j === 0) lay(0.7, () => { spr('fg_bm2', 1480, 760, 640, 420, () => FG.beams('#1a120e'), { v: 1 }); }); });
 })();

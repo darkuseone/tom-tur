@@ -87,4 +87,7 @@
   };
   DIR.oath = { outfit: 'detective', light: { side: -1, rim: '#ffd8a0' }, grade: ['#2a1a20', 0.12], act: () => [[S0.oath, 'cold'], [EV.oa_army, 'suspicious'], [EV.oa_him, 'shock'], [EV.oa_knot, 'talk'], [EV.oa_knot + 1.4, 'suspicious']] };
   TRANS_IN.oath = TR.black(0.3, 0.35);
+  /* передний план общих кадров */
+  withFG('decree', (j, t) => { if (j === 0) lay(0.7, () => { spr('fg_ink', 1560, 440, 420, 720, () => FG.ink(), { v: 1 }); }); });
+  withFG('opera', (j, t) => { if (j === 0) lay(0.7, () => { spr('fg_dr', 1680, -300, 440, 1620, () => FG.drape(1730), { v: 1, res: 0.7 }); }); });
 })();

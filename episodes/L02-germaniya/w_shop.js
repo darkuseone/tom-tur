@@ -78,4 +78,7 @@
   };
   DIR.night = { outfit: 'berliner', light: { side: 1, rim: '#ffb070' }, grade: ['#101028', 0.16], act: () => [[S0.night, 'shock'], [EV.ng_syn, 'cold'], [EV.ng_fire, 'cold'], [LS('d8') - 0.1, 'cold'], [EV.ng_cur, 'suspicious'], [EV.ng_you, 'neutral']] };
   TRANS_IN.night = TR.black(0.3, 0.4);
+  /* передний план общих кадров */
+  withFG('back', (j, t) => { if (j === 0) lay(0.7, () => { spr('fg_bm', 1480, 760, 640, 420, () => FG.beams('#2a1a10'), { v: 1 }); }); });
+  withFG('night', (j, t) => { if (j === 0) lay(0.7, () => { spr('fg_lp', 1680, 60, 200, 1240, () => FG.lamp(1780), { v: 1 }); }); });
 })();
