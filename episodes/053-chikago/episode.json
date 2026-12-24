@@ -1,0 +1,87 @@
+{
+ "num": "053",
+ "city": "Чикаго",
+ "title": "Чикаго: отель подняли домкратами вместе с гостями",
+ "hook": "Отель подняли домкратами вместе с постояльцами! И кто кого?",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "common.js",
+  "chi.js",
+  "w_hook.js",
+  "w_swamp.js",
+  "w_cholera.js",
+  "w_jacks.js",
+  "w_hotel.js",
+  "w_fire.js",
+  "w_river.js",
+  "w_answer.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "swamp",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "cholera",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "jacks",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "hotel",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "fire",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "river",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}
