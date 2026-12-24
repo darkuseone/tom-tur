@@ -19,7 +19,13 @@
   }
  },
  "worlds": [
-  "long.js"
+  "tom2.js",
+  "long.js",
+  "geo.js",
+  "lib.js",
+  "board.js",
+  "w_open.js",
+  "w_1923.js"
  ],
  "scenes": [
   [

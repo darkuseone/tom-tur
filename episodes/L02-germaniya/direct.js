@@ -11,7 +11,7 @@ function actAt(name, t) {
 }
 function catPose(name, t, u) {
   const d = D_(name), A = actAt(name, t);
-  const base = { t, x: 1340, y: 930, s: 0.95, expr: A.expr, expr2: A.expr2, ek: A.ek, squash: A.pop, look: [0.2, 0], light: d.light || { side: 1, rim: '#ffe3a8' }, outfit: d.outfit || 'puffer', A };
+  const base = { t, x: 1340, y: 930, s: 0.95, expr: A.expr, expr2: A.expr2, ek: A.ek, squash: A.pop, look: [0.2, 0], light: d.light || { side: 1, rim: '#ffe3a8' }, outfit: d.outfit || 'detective', A };
   return d.pose ? d.pose(t, u, base) || base : base;
 }
 function catFor(name, t, u) { return () => { const P = catPose(name, t, u); tom(P); if (D_(name).afterCat) D_(name).afterCat(t, u, P); }; }
@@ -22,8 +22,7 @@ function camKeys(keys, t) {
 }
 function camFor(name, t) {
   const c = camKeys(CAMK[name] || [[0, W / 2, H / 2, 0]], t);
-  const punch = CAPS.some(cc => t >= cc.t0 && t < cc.t0 + 0.22 && cc.words.some(w => KEYW.includes(w))) ? 0.035 : 0;
-  c.z += punch; return c;
+  return c;                                                        // автотолчка зума на словах нет (CLAUDE.md §4)
 }
 function placeholderWorld(name) { return (t, u, cat) => { lay(40, () => vgrad(-800, 2600, ['#2a2a3a', '#5a4a3a'])); lay(1, () => { txt(name, W / 2, H / 2, 120, { col: '#f6e7c8', font: 'Osw' }); cat(); }); }; }
 let CAMV = 0;
@@ -31,7 +30,7 @@ function drawScene(i, t) {
   const name = SC[i][0], u = t - SC[i][1];
   CAM = camFor(name, t); const prev = camFor(name, t - 1 / 24); CAMV = Math.max(CAMV, Math.abs(CAM.z - prev.z) * 24 + Math.hypot(CAM.x - prev.x, CAM.y - prev.y) * 24 / 2500);
   const sh = shakeAmt(t), r = rng(hsh(FRAME, 99));
-  push((r() - 0.5) * sh, (r() - 0.5) * sh, 1);
+  screenFill('#1c130e', 1); push((r() - 0.5) * sh, (r() - 0.5) * sh, 1);
   (WORLD[name] || placeholderWorld(name))(t, u, catFor(name, t, u));
   pop();
 }
@@ -56,7 +55,7 @@ function frame(t) {
 function hudFrame(t) {
   const name = SC[sceneAt(t)][0];
   if (D_(name).hud) D_(name).hud(t);
-  hudL(t);
+  hudL(t); pinsL(t);
 }
 function grade(name, o2) {                                         // цветокор на итоговом кадре: насыщенность (SAT из scenes.js, с 004 — 1.1) + тон + виньетка
   if (typeof SAT !== 'undefined' && SAT !== 1) { o2.save(); o2.globalCompositeOperation = 'copy'; o2.filter = `saturate(${SAT})`; o2.drawImage(o2.canvas, 0, 0); o2.restore(); }
