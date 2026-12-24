@@ -1,0 +1,87 @@
+{
+ "num": "054",
+ "city": "Мехико",
+ "title": "Мехико: город тонет, а воды вокруг нет",
+ "hook": "Мехико тонет, а воды вокруг нет! Куда же он тонет?",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "common.js",
+  "mex.js",
+  "w_hook.js",
+  "w_lake.js",
+  "w_siege.js",
+  "w_flood.js",
+  "w_sponge.js",
+  "w_angel.js",
+  "w_cable.js",
+  "w_answer.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "lake",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "siege",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "flood",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "sponge",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "angel",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "cable",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}
