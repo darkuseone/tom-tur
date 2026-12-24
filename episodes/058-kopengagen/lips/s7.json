@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/058-kopengagen/vf/s7.wav",
+    "duration": 4.00
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.12, "value": "B" },
+    { "start": 0.12, "end": 0.33, "value": "F" },
+    { "start": 0.33, "end": 0.40, "value": "E" },
+    { "start": 0.40, "end": 0.89, "value": "B" },
+    { "start": 0.89, "end": 0.96, "value": "E" },
+    { "start": 0.96, "end": 1.03, "value": "F" },
+    { "start": 1.03, "end": 1.10, "value": "C" },
+    { "start": 1.10, "end": 1.18, "value": "A" },
+    { "start": 1.18, "end": 1.28, "value": "C" },
+    { "start": 1.28, "end": 1.70, "value": "B" },
+    { "start": 1.70, "end": 1.78, "value": "A" },
+    { "start": 1.78, "end": 1.95, "value": "C" },
+    { "start": 1.95, "end": 2.02, "value": "B" },
+    { "start": 2.02, "end": 2.16, "value": "C" },
+    { "start": 2.16, "end": 2.44, "value": "B" },
+    { "start": 2.44, "end": 2.52, "value": "A" },
+    { "start": 2.52, "end": 2.59, "value": "B" },
+    { "start": 2.59, "end": 3.01, "value": "C" },
+    { "start": 3.01, "end": 3.64, "value": "B" },
+    { "start": 3.64, "end": 3.71, "value": "C" },
+    { "start": 3.71, "end": 3.79, "value": "A" },
+    { "start": 3.79, "end": 3.86, "value": "C" },
+    { "start": 3.86, "end": 3.99, "value": "E" },
+    { "start": 3.99, "end": 4.00, "value": "X" }
+  ]
+}
