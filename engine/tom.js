@@ -267,7 +267,7 @@ const OUTFIT = {
   // ---- добавлено tools/add_costume.py
   hoodiePZ: { top: '#2a9a5a', topD: '#0e4a28', topL: '#8ae0a8', pants: '#8a2a3a', detail: 'hoodie', hat: 'cap', print: 'ПИЗА', capTxt: 'П' },
   kamen78: { top: '#d8a45a', topD: '#7a4e1e', topL: '#ffe0a0', pants: '#5a4638', detail: 'rubakha', hat: 'flatcap', boots: 'leather' },
-  gi44: { top: '#8a8450', topD: '#46421e', topL: '#c8c088', pants: '#7a7444', detail: 'voen', hat: 'brodie', boots: 'leather' }
+  gi44: { top: '#8a8450', topD: '#46421e', topL: '#c8c088', pants: '#7a7444', detail: 'voen', hat: 'gihelm', boots: 'leather' }
 };
 
 function tom(o = {}) {
@@ -1378,6 +1378,13 @@ const HAT6 = {
     const dp = blob(P, { wash: C, washA: 1, w: 3.2, col: TM.line, key: 471 }); metalG(dp.path, L.side * 40, -140, 150, '#9aa2a8', C, CD);
     txt('W', 0, -106, 46, { col: '#f4f0e4', font: 'Osw' });
     line([[-96, -76], [-92, -20], [-70, 30]], { w: 3, col: '#1a1a1a', pass2: false }); line([[96, -76], [92, -20], [70, 30]], { w: 3, col: '#1a1a1a', pass2: false });
+  },
+  // ---- 059 Пиза
+  gihelm(t, o, fx, L) {                                               // американская каска M1 (1944): глубокий оливковый купол, сетка, ремешок, козырёк-отбортовка
+    const C = '#6a6a3e', CD = '#34341c', P = [[-124, -62], [-120, -112], [-84, -156], [0, -172], [84, -156], [120, -112], [124, -62], [0, -48]];
+    const dp = blob(P, { wash: C, washA: 1, w: 3.2, col: TM.line, key: 491 }); metalG(dp.path, L.side * 40, -150, 160, '#b0ae74', C, CD);
+    for (let k = -2; k <= 2; k++) pencil([[k * 46, -64], [k * 36, -120], [k * 16, -166]], { w: 3, col: CD, a: 0.6, pass2: false }); for (let k = 0; k < 3; k++) pencil([[-112 + k * 10, -84 - k * 28], [0, -76 - k * 30], [112 - k * 10, -84 - k * 28]], { w: 3, col: CD, a: 0.6, pass2: false });
+    line([[-112, -62], [-104, -6], [-74, 36]], { w: 4, col: '#3a2c1a', pass2: false }); line([[112, -62], [104, -6], [74, 36]], { w: 4, col: '#3a2c1a', pass2: false });
   },
   // ---- добавлено tools/add_costume.py
   nemes(t, o, fx, L) {                                                   // 045: полосатый платок-немес (Древний Египет) — лобная лента, складки на макушке, лопасти к плечам

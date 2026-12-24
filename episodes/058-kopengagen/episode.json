@@ -1,0 +1,94 @@
+{
+ "num": "058",
+ "city": "Копенгаген",
+ "title": "Копенгаген: золото в банке",
+ "hook": "В Копенгагене золотые медали спрятали у врага под носом! Они стояли на полке, и никто их не заметил!",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "common.js",
+  "cph.js",
+  "w_hook.js",
+  "w_bashnya.js",
+  "w_flot.js",
+  "w_rusalka.js",
+  "w_medal.js",
+  "w_sad.js",
+  "w_answer.js",
+  "w_lodki.js",
+  "w_zoloto.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "bashnya",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "flot",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "rusalka",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "medal",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "sad",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "lodki",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "zoloto",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}

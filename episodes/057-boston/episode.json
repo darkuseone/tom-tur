@@ -1,0 +1,94 @@
+{
+ "num": "057",
+ "city": "Бостон",
+ "title": "Бостон: волна из сиропа",
+ "hook": "В Бостоне целую улицу смыло волной! Но не водой, а сиропом! Кто же это устроил?",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "common.js",
+  "bos.js",
+  "w_hook.js",
+  "w_chai.js",
+  "w_bak.js",
+  "w_banki.js",
+  "w_volna.js",
+  "w_spas.js",
+  "w_sud.js",
+  "w_answer.js",
+  "w_zapah.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "chai",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "bak",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "banki",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "volna",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "spas",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "sud",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "zapah",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}
