@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/056-novosibirsk/vf/h1.wav",
+    "duration": 5.74
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.05, "value": "B" },
+    { "start": 0.05, "end": 0.10, "value": "C" },
+    { "start": 0.10, "end": 0.21, "value": "A" },
+    { "start": 0.21, "end": 0.54, "value": "E" },
+    { "start": 0.54, "end": 0.68, "value": "B" },
+    { "start": 0.68, "end": 0.76, "value": "A" },
+    { "start": 0.76, "end": 0.82, "value": "B" },
+    { "start": 0.82, "end": 0.87, "value": "F" },
+    { "start": 0.87, "end": 1.29, "value": "B" },
+    { "start": 1.29, "end": 1.50, "value": "E" },
+    { "start": 1.50, "end": 2.13, "value": "B" },
+    { "start": 2.13, "end": 2.27, "value": "F" },
+    { "start": 2.27, "end": 2.69, "value": "E" },
+    { "start": 2.69, "end": 3.03, "value": "B" },
+    { "start": 3.03, "end": 3.07, "value": "C" },
+    { "start": 3.07, "end": 3.15, "value": "A" },
+    { "start": 3.15, "end": 3.23, "value": "C" },
+    { "start": 3.23, "end": 3.37, "value": "B" },
+    { "start": 3.37, "end": 3.47, "value": "A" },
+    { "start": 3.47, "end": 3.69, "value": "B" },
+    { "start": 3.69, "end": 3.77, "value": "A" },
+    { "start": 3.77, "end": 3.93, "value": "C" },
+    { "start": 3.93, "end": 4.21, "value": "B" },
+    { "start": 4.21, "end": 4.42, "value": "F" },
+    { "start": 4.42, "end": 4.49, "value": "E" },
+    { "start": 4.49, "end": 5.31, "value": "B" },
+    { "start": 5.31, "end": 5.38, "value": "C" },
+    { "start": 5.38, "end": 5.45, "value": "B" },
+    { "start": 5.45, "end": 5.66, "value": "F" },
+    { "start": 5.66, "end": 5.73, "value": "E" },
+    { "start": 5.73, "end": 5.74, "value": "X" }
+  ]
+}
