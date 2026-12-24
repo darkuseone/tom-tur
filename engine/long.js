@@ -6,9 +6,9 @@
    WM = { text, first, every, show }                           — ватермарка курса (19.12: «маленькая, полупрозрачная, в углу, появляется и исчезает»)
    Гэги поверх Тома (риг не трогаем, только накладки): gagStars — звёзды и птички вокруг головы, gagZap — разряд: молнии, шерсть дыбом, копоть, дым.
    headAt(P) — центр головы Тома на экране мира по позе P (x, y, s): (x, y − 372·s), радиус ≈ 126·s. */
-const TL_YEARS = [1700, 1917];
-const STAMP_COL = { 'ФАКТ': '#1f7a3a', 'СЛУХ': '#b8321e', 'ЛЕГЕНДА': '#6a3aa0', 'ОЦЕНКИ': '#b87a12' };
-const STAMP_SUB = { 'ФАКТ': 'подтверждено источниками', 'СЛУХ': 'не подтверждено', 'ЛЕГЕНДА': 'красиво, но не доказано', 'ОЦЕНКИ': 'историки спорят о числах' };
+const TL_YEARS = [1700, 1917];   // другой диапазон — TL_RANGE и TL_TICKS в scenes.js выпуска (L02: 1918–1945)
+const STAMP_COL = { 'БАЙКА': '#6a3aa0', 'ФАКТ': '#1f7a3a', 'СЛУХ': '#b8321e', 'ЛЕГЕНДА': '#6a3aa0', 'ОЦЕНКИ': '#b87a12' };
+const STAMP_SUB = { 'БАЙКА': 'рассказывали, но не проверить', 'ФАКТ': 'подтверждено источниками', 'СЛУХ': 'не подтверждено', 'ЛЕГЕНДА': 'красиво, но не доказано', 'ОЦЕНКИ': 'историки спорят о числах' };
 
 function capsL(t) {                                                // субтитры 16:9: низ кадра, ключевые слова янтарём
   const c = CAPS.find(c => t >= c.t0 && t < c.t1 + 0.08); if (!c) return;
@@ -41,11 +41,11 @@ function yearL(t) {                                                // табли
 function timelineL(t) {                                            // шкала 1700 → 1917 сверху по центру: где мы в истории империи
   const i = sceneAt(t), s = SC[i], yr = YEARS[s[0]]; if (yr === undefined) return;
   const prev = SC.slice(0, i).reverse().find(q => YEARS[q[0]] !== undefined), y0 = prev ? YEARS[prev[0]] : yr, yy = lerp(y0, yr, sm((t - s[1]) / 0.8));
-  const x0 = 640, x1 = 1280, y = 44, X = v => lerp(x0, x1, clamp((v - TL_YEARS[0]) / (TL_YEARS[1] - TL_YEARS[0])));
+  const x0 = 640, x1 = 1280, y = 44, TR_ = typeof TL_RANGE !== 'undefined' ? TL_RANGE : TL_YEARS, X = v => lerp(x0, x1, clamp((v - TR_[0]) / (TR_[1] - TR_[0])));
   ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = 'rgba(18,12,10,0.55)'; ctx.fillRect(x0 - 26, y - 16, x1 - x0 + 52, 46); ctx.restore();
   pencil([[x0, y], [x1, y]], { w: 2, col: '#f6e7c8', a: 0.6, pass2: false, gap: false });
   pencil([[x0, y], [X(yy), y]], { w: 4, col: K.amber, a: 0.9, pass2: false, gap: false });
-  [1700, 1750, 1800, 1850, 1900, 1917].forEach(v => { const x = X(v); pencil([[x, y - 6], [x, y + 6]], { w: 2, col: '#f6e7c8', a: 0.6, pass2: false }); txt(String(v), x, y + 20, 16, { col: '#f6e7c8', font: 'Osw', a: 0.6 }); });
+  (typeof TL_TICKS !== 'undefined' ? TL_TICKS : [1700, 1750, 1800, 1850, 1900, 1917]).forEach(v => { const x = X(v); pencil([[x, y - 6], [x, y + 6]], { w: 2, col: '#f6e7c8', a: 0.6, pass2: false }); txt(String(v), x, y + 20, 16, { col: '#f6e7c8', font: 'Osw', a: 0.6 }); });
   const mx = X(yy); ell(mx, y, 8, 8, { wash: K.amber, washA: 1, w: 2, col: '#2a1a0c' });
 }
 

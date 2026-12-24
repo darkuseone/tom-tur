@@ -51,7 +51,7 @@ def main(ep, vfdir='vf', outname='audio.m4a'):
         fl.append(f'[{i}]highpass=f=35,lowpass=f=8500,equalizer=f=4500:t=q:w=1.2:g=-4,volume={g:.2f}dB,alimiter=limit=0.45:level=0,afade=t=in:d=0.01,adelay={ms}|{ms}[s{i}]'); sl.append(f'[s{i}]')
     for n, a, e in S['beds']:
         f = SF / f'{n}.mp3'; g = gain(f, M['bed_db']); i = add(f); du = e - a; ms = int(a * 1000)
-        fl.append(f'[{i}]aloop=loop=-1:size=2e9,atrim=0:{du:.3f},lowpass=f=9000,volume={g:.2f}dB,afade=t=in:d=0.35,afade=t=out:st={du - 0.45:.3f}:d=0.45,adelay={ms}|{ms}[b{i}]'); bl.append(f'[b{i}]')
+        fl.append(f'[{i}]aloop=loop=-1:size=2e9,atrim=0:{du:.3f},lowpass=f=9000,volume={g:.2f}dB,alimiter=limit=0.45:level=0,afade=t=in:d=0.35,afade=t=out:st={du - 0.45:.3f}:d=0.45,adelay={ms}|{ms}[b{i}]'); bl.append(f'[b{i}]')
     duck = ''.join(f",volume={10 ** (db / 20):.3f}:enable='between(t,{a0:.2f},{a1:.2f})'" for a0, a1, db in S.get('music_duck', []))   # приглушить музыку на отрезках (траурные сцены)
     mus = S['music'] if isinstance(S['music'], list) else [(S['music'], 0, DUR)]   # длинные ролики: несколько треков по главам [(имя, начало, конец)], стык — кроссфейд 1 с
     for mi, (mn, a, e) in enumerate(mus):
@@ -70,6 +70,13 @@ def main(ep, vfdir='vf', outname='audio.m4a'):
         I, TP = loudness(out)
         if not tgt or abs(I - tgt) < 0.5: break
         extra += tgt - I
+    if tgt and TP > -1:                                             # страховка: пик выше −1 dBTP (щелчок, выброс AAC) — лимитер с 4-кратной передискретизацией
+        raw = out.with_name('pre_' + out.name); out.replace(raw)
+        for lim in (0.72, 0.64, 0.56):
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(raw), '-af', f'aresample=192000,alimiter=limit={lim}:attack=3:release=60:level=0,aresample=48000', '-c:a', 'aac', '-b:a', '256k', str(out)], check=True)
+            I, TP = loudness(out)
+            if TP <= -1: break
+        raw.unlink()
     r = subprocess.run(['ffmpeg', '-i', str(out), '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
     print(out.relative_to(ROOT), *[l.split('] ')[-1] for l in r.splitlines() if 'mean_volume' in l or 'max_volume' in l], f'| {I:.1f} LUFS, true peak {TP:.1f} dBTP')
 

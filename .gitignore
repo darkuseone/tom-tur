@@ -6,4 +6,4 @@ __pycache__/
 *.mbtree
 .DS_Store
 package-lock.json
-episodes/L01-imperia/final.mp4
+episodes/L0*/final.mp4
