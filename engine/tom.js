@@ -247,7 +247,19 @@ const OUTFIT = {
   aztek: { top: '#f4ead0', topD: '#a08a5a', topL: '#fffdf0', pants: '#a8703a', detail: 'tilma', hat: 'penacho', boots: 'leather', long: 1 },
   conquist: { top: '#9aa8b8', topD: '#3e4a5a', topL: '#e8f0f8', pants: '#b8302a', detail: 'cuirass', hat: 'morion', boots: 'leather' },
   mariachi: { top: '#1c2440', topD: '#080c1a', topL: '#4a5a8a', pants: '#1c2440', detail: 'charro', hat: 'sombrero', boots: 'leather' },
-  monter78: { top: '#e8842a', topD: '#8a3e0c', topL: '#ffc07a', pants: '#c86a1c', detail: 'vatnik', hat: 'miner', boots: 'leather' }
+  monter78: { top: '#e8842a', topD: '#8a3e0c', topL: '#ffc07a', pants: '#c86a1c', detail: 'vatnik', hat: 'miner', boots: 'leather' },
+  // ---- добавлено tools/add_costume.py
+  hoodiePR: { top: '#b8322e', topD: '#5a100e', topL: '#f07a5a', pants: '#2a4a6a', detail: 'hoodie', hat: 'cap', print: 'ПРАГА', capTxt: 'П' },
+  husit: { top: '#8a6a42', topD: '#46301a', topL: '#c8a470', pants: '#4a3a2a', detail: 'kalich', hat: 'kukla', boots: 'leather', long: 1 },
+  dzhins89: { top: '#4a78a8', topD: '#1e3a5e', topL: '#9ac0e4', pants: '#2a4060', detail: 'dzhins', hat: 'vyaz', boots: 'shoe' },
+  baronHF: { top: '#2a1c3a', topD: '#0e0818', topL: '#6a4a8a', pants: '#5a1a2a', detail: 'frez', hat: 'baretPero', boots: 'leather' },
+  // ---- добавлено tools/add_costume.py
+  hoodieNSK: { top: '#1f8a8a', topD: '#0a3e44', topL: '#7ad8d0', pants: '#3a3a5a', detail: 'hoodie', hat: 'ushanka', print: 'НСК', boots: 'valenki' },
+  frak45: { top: '#232838', topD: '#0c101c', topL: '#5a6480', pants: '#1a1e2c', detail: 'tux', hat: 'top', boots: 'oxford', shirt: '#ffffff', tie: 'bow' },
+  // ---- добавлено tools/add_costume.py
+  hoodieBOS: { top: '#24508a', topD: '#0e2444', topL: '#7aa8e0', pants: '#8a3a2a', detail: 'hoodie', hat: 'cap', print: 'БОСТОН', capTxt: 'Б' },
+  kolon73: { top: '#7a4a2a', topD: '#3a200e', topL: '#b8804a', pants: '#3a4a5a', detail: 'preobr', hat: 'tricorn', boots: 'shoe', cuff: '#e8d4a0', vest: '#f0e2bc', lace: '#c89a4a', long: 1 },
+  advokat20: { top: '#2a2e3a', topD: '#10121c', topL: '#5c6478', pants: '#22242e', detail: 'waistcoat', shirt: '#f6f0e2', tie: 'bow', hat: 'bowler', boots: 'oxford' }
 };
 
 function tom(o = {}) {
@@ -466,7 +478,7 @@ function costume5(OF, bob, t, bp, L, o) {                            // дета
   if (OF.collar === 'sailor') { poly([[-80, -246 + b], [80, -246 + b], [60, -196 + b], [0, -170 + b], [-60, -196 + b]], { wash: '#1e2a4a', washA: 1, w: 2.4, col: TM.line }); for (const s of [-1, 1]) pencil([[s * 70, -238 + b], [s * 52, -200 + b], [0, -180 + b]], { w: 2, col: '#f4f0e6', pass2: false }); poly([[-8, -184 + b], [8, -184 + b], [16, -150 + b], [-16, -150 + b]], { wash: '#c8302a', washA: 1, w: 1.6 }); }
   if (OF.tie === 'bow') { poly([[0, -238 + b], [-26, -250 + b], [-26, -226 + b]], { wash: '#1a1a1a', washA: 1, w: 1.6 }); poly([[0, -238 + b], [26, -250 + b], [26, -226 + b]], { wash: '#1a1a1a', washA: 1, w: 1.6 }); ell(0, -238 + b, 6, 6, { wash: '#1a1a1a', washA: 1, w: 1 }); }
   if (OF.strap) pencil([[50, -236 + b], [-40, -110 + b]], { w: 6, col: '#3a2a1a' });
-  if (!['ruff', 'band', 'sailor'].includes(OF.collar) && !['charro', 'cuirass', 'tilma', 'aloha', 'jersey50', 'cardigan', 'dervish', 'sviter', 'atom', 'vatnik', 'preobr', 'hoodie', 'quilt', 'furcoat', 'diver', 'tulup', 'knyaz', 'mail', 'master', 'painter', 'hussar', 'metro', 'aviator', 'architect', 'bogatyr', 'french', 'rubakha', 'varyag', 'soviet', 'caveman', 'scuba', 'gwanbok', 'gunsa', 'seonbi', 'nongbu', 'tux'].includes(D)) { const bib = fluff(ellPts(0, -236 + b, 52, 20, 0, 0, 20), 5, 9); shape(bib.concat([bib[0]]), { wash: TM.bib, washA: 0.97, w: 2, col: TM.line, a: 0.5 }); }
+  if (!['ruff', 'band', 'sailor'].includes(OF.collar) && !['frez', 'dzhins', 'kalich', 'charro', 'cuirass', 'tilma', 'aloha', 'jersey50', 'cardigan', 'dervish', 'sviter', 'atom', 'vatnik', 'preobr', 'hoodie', 'quilt', 'furcoat', 'diver', 'tulup', 'knyaz', 'mail', 'master', 'painter', 'hussar', 'metro', 'aviator', 'architect', 'bogatyr', 'french', 'rubakha', 'varyag', 'soviet', 'caveman', 'scuba', 'gwanbok', 'gunsa', 'seonbi', 'nongbu', 'tux'].includes(D)) { const bib = fluff(ellPts(0, -236 + b, 52, 20, 0, 0, 20), 5, 9); shape(bib.concat([bib[0]]), { wash: TM.bib, washA: 0.97, w: 2, col: TM.line, a: 0.5 }); }
 }
 function hat5(h, t, o, fx = 0, L = { side: 1, rim: '#ffe3a8' }, OF = {}) {   // головные уборы (на макушке, y≈−90 при голове r≈100)
   if (OF.splash || OF.soot) face6(OF, t, fx);
@@ -988,6 +1000,21 @@ const COST6 = {
   charro(OF, b, t, bp, L) {                                            // 054: марьячи — чёрно-синяя куртка чарро, серебряные пуговицы и вышивка, красный бант
     poly([[-22, -240 + b], [22, -240 + b], [30, -118 + b], [-30, -118 + b]], { wash: '#fffaf0', washA: 1, w: 2.6, col: TM.line }); for (const s of [-1, 1]) { pencil([[s * 24, -238 + b], [s * 34, -176 + b], [s * 32, -118 + b]], { w: 7, col: '#e8eef8', pass2: false }); for (let q = 0; q < 5; q++) ell(s * 46, -218 + q * 23 + b, 6, 6, { wash: '#e8eef8', washA: 1, w: 2, col: TM.line }); pencil([[s * 58, -214 + b], [s * 68, -196 + b], [s * 56, -180 + b], [s * 68, -160 + b]], { w: 4, col: '#ffc84a', pass2: false }); }
     blob([[0, -226 + b], [-46, -250 + b], [-52, -212 + b], [0, -222 + b], [52, -212 + b], [46, -250 + b]], { wash: '#d8302e', washA: 1, w: 3, col: TM.line, key: 5421 }); ell(0, -228 + b, 10, 11, { wash: '#a81e1e', washA: 1, w: 2.4, col: TM.line });
+  },
+  // ---- добавлено tools/add_costume.py
+  kalich(OF, b, t, bp, L) {                                            // 055: гусит 1419 — грубая рубаха, красная чаша на груди, верёвочный пояс, заплаты
+    skirt6(OF, b, L, -118, -40, 82, 98, 5501); blob([[-34, -214 + b], [34, -214 + b], [26, -176 + b], [8, -164 + b], [8, -142 + b], [26, -132 + b], [-26, -132 + b], [-8, -142 + b], [-8, -164 + b], [-26, -176 + b]], { wash: '#c8281e', washA: 1, w: 3, col: TM.line, key: 5502 }); ell(0, -214 + b, 33, 8, { wash: '#ffb09a', washA: 1, w: 2.4, col: TM.line });
+    pencil([[-78, -112 + b], [0, -104 + b], [78, -112 + b]], { w: 13, col: '#d8c08a', pass2: false }); for (let q = 0; q < 9; q++) pencil([[-72 + q * 18, -118 + b], [-64 + q * 18, -100 + b]], { w: 3, col: '#7a5a2a', pass2: false }); rect(36, -86 + b, 32, 30, { wash: '#a88a5a', washA: 1, w: 2.4, col: TM.line }); for (let q = 0; q < 4; q++) pencil([[34 + q * 10, -90 + b], [38 + q * 10, -80 + b]], { w: 3, col: '#f0e0b0', pass2: false });
+  },
+  dzhins(OF, b, t, bp, L) {                                            // 055: Прага 1989 — джинсовая куртка, шерстяной ворот, лента-триколор, карманы, полосатый шарф
+    pencil([[0, -232 + b], [0, -112 + b]], { w: 5, col: OF.topD, pass2: false }); for (const s of [-1, 1]) { rect(s * 42 - 21, -190 + b, 42, 34, { wash: OF.topL, washA: 0.6, w: 2.6, col: TM.line }); pencil([[s * 42 - 21, -176 + b], [s * 42, -168 + b], [s * 42 + 21, -176 + b]], { w: 3, col: '#f0c070', pass2: false }); pencil([[s * 68, -224 + b], [s * 74, -116 + b]], { w: 2.5, col: '#f0c070', pass2: false }); } for (let q = 0; q < 4; q++) ell(6, -208 + q * 28 + b, 5, 5, { wash: '#e8d0a0', washA: 1, w: 1.6, col: TM.line });
+    for (let q = 0; q < 8; q++) ell(-56 + q * 16, -238 + Math.abs(q - 3.5) * -2.4 + b, 14, 12, { wash: ['#e8e0f0', '#c8281e', '#2a5ab0'][q % 3], washA: 1, w: 2.4, col: TM.line }); blob([[20, -230 + b], [48, -226 + b], [56, -150 + b], [30, -146 + b]], { wash: '#c8281e', washA: 1, w: 2.6, col: TM.line, key: 5511 }); pencil([[34, -200 + b], [54, -198 + b]], { w: 9, col: '#ffffff', pass2: false }); pencil([[36, -176 + b], [56, -174 + b]], { w: 9, col: '#2a5ab0', pass2: false });
+    pencil([[-58, -168 + b], [-44, -160 + b], [-30, -168 + b]], { w: 7, col: '#c8281e', pass2: false }); pencil([[-58, -160 + b], [-44, -152 + b], [-30, -160 + b]], { w: 5, col: '#ffffff', pass2: false });
+  },
+  frez(OF, b, t, bp, L) {                                              // 055: дворянин 1620-х — тёмный дублет с золотым шитьём, белый гофрированный воротник, цепь с медальоном
+    for (const s of [-1, 1]) { for (let q = 0; q < 4; q++) pencil([[s * 18, -204 + q * 26 + b], [s * 44, -210 + q * 26 + b], [s * 68, -200 + q * 26 + b]], { w: 5, col: '#ffc84a', pass2: false }); } for (let q = 0; q < 5; q++) ell(0, -208 + q * 23 + b, 6, 6, { wash: '#ffe08a', washA: 1, w: 2, col: TM.line });
+    for (let q = 0; q < 11; q++) { const a = Math.PI * (q / 10), x = Math.cos(a) * 82, y = -240 + Math.sin(a) * 26 + b; blob([[x * 0.4, -244 + b], [x - 13, y - 4], [x, y + 13], [x + 13, y - 4]], { wash: q % 2 ? '#ffffff' : '#e8e0f0', washA: 1, w: 2.4, col: TM.line, key: 5520 + q }); }
+    pencil([[-52, -206 + b], [-26, -160 + b], [0, -146 + b], [26, -160 + b], [52, -206 + b]], { w: 9, col: '#ffc84a', pass2: false }); ell(0, -136 + b, 18, 18, { wash: '#ffc84a', washA: 1, w: 3, col: TM.line }); rect(-7, -145 + b, 14, 18, { wash: '#4a9ad0', washA: 1, w: 2, col: TM.line });
   }
 };
 /* ---- голова: брызги извести / сажа на шерсти */
@@ -1369,6 +1396,16 @@ const HAT6 = {
   morion(t, o, fx, L) {                                                // 054: шлем-морион испанца: гребень, загнутые поля, красное перо
     pencil([[-20, -170], [-90, -214 + Math.sin(t * 3) * 6], [-150, -180 + Math.sin(t * 3) * 9]], { w: 28, col: '#c8302a', pass2: false }); const c = blob([[-98, -72], [-88, -130], [-44, -168], [0, -176], [44, -168], [88, -130], [98, -72], [0, -84]], { wash: '#a8b8c8', washA: 1, w: 3, col: TM.line, key: 5441 }); metalG(c.path, L.side * 40, -140, 150, '#ffffff', '#a8b8c8', '#4a586a');
     blob([[-70, -146], [0, -226], [70, -146], [40, -160], [0, -172], [-40, -160]], { wash: '#c8d4e0', washA: 1, w: 3, col: TM.line, key: 5442 }); blob([[-168, -104], [-110, -76], [0, -90], [110, -76], [168, -104], [116, -54], [0, -66], [-116, -54]], { wash: '#8a9aac', washA: 1, w: 3, col: TM.line, key: 5443 }); for (let q = -3; q <= 3; q++) ell(q * 27, -90 + Math.abs(q) * 3, 5, 5, { wash: '#ffc84a', washA: 1, w: 1.6, col: TM.line });
+  },
+  // ---- добавлено tools/add_costume.py
+  kukla(t, o, fx, L) {                                                 // 055: средневековый капюшон-куколь с хвостом
+    blob([[-104, -58], [-112, -110], [-70, -160], [0, -178], [70, -160], [112, -110], [104, -58], [64, -84], [0, -96], [-64, -84]], { wash: '#a8432e', washA: 1, w: 3, col: TM.line, key: 5531 }); blob([[60, -164], [110, -176 + Math.sin(t * 3) * 6], [156, -140 + Math.sin(t * 3) * 9], [120, -150], [76, -136]], { wash: '#8a3022', washA: 1, w: 3, col: TM.line, key: 5532 }); pencil([[-98, -66], [-60, -92], [0, -104], [60, -92], [98, -66]], { w: 9, col: '#e8b070', pass2: false });
+  },
+  vyaz(t, o, fx, L) {                                                  // 055: вязаная шапка с помпоном
+    const c = blob([[-100, -66], [-94, -122], [-52, -164], [0, -176], [52, -164], [94, -122], [100, -66], [0, -86]], { wash: '#2a5ab0', washA: 1, w: 3, col: TM.line, key: 5541 }); hatch(c.path, c.bb, { gap: 11, a: 0.4, col: '#123060', ang: 1.5, key: 5542, w: 2 }); blob([[-106, -52], [-104, -92], [0, -112], [104, -92], [106, -52], [0, -72]], { wash: '#c8281e', washA: 1, w: 3, col: TM.line, key: 5543 }); for (let q = -4; q <= 4; q++) pencil([[q * 23, -100 + Math.abs(q) * 4], [q * 23, -66 + Math.abs(q) * 3]], { w: 4, col: '#7a1410', pass2: false }); ell(0, -188, 26, 24, { wash: '#ffffff', washA: 1, w: 3, col: TM.line });
+  },
+  baretPero(t, o, fx, L) {                                             // 055: широкополая шляпа с белым пером и пряжкой, XVII в.
+    pencil([[40, -150], [110, -206 + Math.sin(t * 3) * 5], [176, -176 + Math.sin(t * 3) * 9]], { w: 32, col: TM.line, pass2: false }); pencil([[40, -150], [110, -206 + Math.sin(t * 3) * 5], [174, -176 + Math.sin(t * 3) * 9]], { w: 24, col: '#ffffff', pass2: false }); blob([[-80, -86], [-72, -156], [0, -172], [72, -156], [80, -86]], { wash: '#2a1c3a', washA: 1, w: 3, col: TM.line, key: 5551 }); blob([[-166, -92], [-90, -104], [0, -112], [90, -104], [166, -92], [100, -66], [0, -74], [-100, -66]], { wash: '#3a2850', washA: 1, w: 3, col: TM.line, key: 5552 }); pencil([[-78, -108], [0, -118], [78, -108]], { w: 13, col: '#c8281e', pass2: false }); rect(24, -128, 28, 26, { wash: '#ffc84a', washA: 1, w: 3, col: TM.line });
   }
 };
 /* ---- рукава: кольчуга, прорези, закатанные рукава, манжеты, «венгерские узлы», известь */

@@ -1,0 +1,94 @@
+{
+ "num": "055",
+ "city": "Прага",
+ "title": "Прага: город, где политику выбрасывают в окно",
+ "hook": "ТРИЖДЫ ИЗ ОКНА!",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "props.js",
+  "common.js",
+  "prg.js",
+  "w_hook.js",
+  "w_hus.js",
+  "w_rat.js",
+  "w_zam.js",
+  "w_kucha.js",
+  "w_voina.js",
+  "w_tank.js",
+  "w_kluch.js",
+  "w_answer.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "hus",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "rat",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "zam",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "kucha",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "voina",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "tank",
+   [
+    "s6"
+   ]
+  ],
+  [
+   "kluch",
+   [
+    "s7"
+   ]
+  ],
+  [
+   "answer",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}
