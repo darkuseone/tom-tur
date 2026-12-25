@@ -24,8 +24,12 @@
   "long.js",
   "geo.js",
   "lib.js",
+  "silk.js",
+  "koreya.js",
   "board.js",
   "w_open.js",
+  "w_cut.js",
+  "w_two.js",
   "w_end.js"
  ],
  "scenes": [

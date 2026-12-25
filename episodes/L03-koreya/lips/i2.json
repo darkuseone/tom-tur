@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/L03-koreya/vf/i2.wav",
+    "duration": 4.60
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.17, "value": "B" },
+    { "start": 0.17, "end": 0.25, "value": "A" },
+    { "start": 0.25, "end": 0.43, "value": "E" },
+    { "start": 0.43, "end": 0.52, "value": "A" },
+    { "start": 0.52, "end": 0.64, "value": "B" },
+    { "start": 0.64, "end": 0.71, "value": "G" },
+    { "start": 0.71, "end": 0.78, "value": "B" },
+    { "start": 0.78, "end": 0.91, "value": "A" },
+    { "start": 0.91, "end": 0.97, "value": "B" },
+    { "start": 0.97, "end": 1.02, "value": "C" },
+    { "start": 1.02, "end": 1.44, "value": "B" },
+    { "start": 1.44, "end": 1.51, "value": "C" },
+    { "start": 1.51, "end": 1.59, "value": "A" },
+    { "start": 1.59, "end": 1.64, "value": "C" },
+    { "start": 1.64, "end": 1.76, "value": "E" },
+    { "start": 1.76, "end": 1.97, "value": "B" },
+    { "start": 1.97, "end": 2.11, "value": "F" },
+    { "start": 2.11, "end": 2.53, "value": "B" },
+    { "start": 2.53, "end": 2.60, "value": "D" },
+    { "start": 2.60, "end": 2.67, "value": "B" },
+    { "start": 2.67, "end": 2.74, "value": "D" },
+    { "start": 2.74, "end": 2.82, "value": "A" },
+    { "start": 2.82, "end": 3.04, "value": "F" },
+    { "start": 3.04, "end": 3.18, "value": "B" },
+    { "start": 3.18, "end": 3.34, "value": "X" },
+    { "start": 3.34, "end": 3.42, "value": "B" },
+    { "start": 3.42, "end": 3.50, "value": "A" },
+    { "start": 3.50, "end": 3.61, "value": "F" },
+    { "start": 3.61, "end": 3.82, "value": "E" },
+    { "start": 3.82, "end": 3.89, "value": "F" },
+    { "start": 3.89, "end": 4.10, "value": "B" },
+    { "start": 4.10, "end": 4.17, "value": "G" },
+    { "start": 4.17, "end": 4.24, "value": "C" },
+    { "start": 4.24, "end": 4.59, "value": "B" },
+    { "start": 4.59, "end": 4.60, "value": "X" }
+  ]
+}
