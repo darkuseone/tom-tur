@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/L03-koreya/vf/i3.wav",
+    "duration": 1.45
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.18, "value": "B" },
+    { "start": 0.18, "end": 0.32, "value": "A" },
+    { "start": 0.32, "end": 0.47, "value": "B" },
+    { "start": 0.47, "end": 0.61, "value": "C" },
+    { "start": 0.61, "end": 0.75, "value": "B" },
+    { "start": 0.75, "end": 0.86, "value": "A" },
+    { "start": 0.86, "end": 0.91, "value": "G" },
+    { "start": 0.91, "end": 1.16, "value": "B" },
+    { "start": 1.16, "end": 1.44, "value": "C" },
+    { "start": 1.44, "end": 1.45, "value": "X" }
+  ]
+}

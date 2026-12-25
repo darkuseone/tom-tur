@@ -278,7 +278,11 @@ const OUTFIT = {
   fireman: { top: '#2a3040', topD: '#0e121c', topL: '#56607a', pants: '#232836', detail: 'firecoat', hat: 'firehelm', boots: 'leather', long: 1 },
   poilu: { top: '#7f98b4', topD: '#3e5068', topL: '#b4c8da', pants: '#6f88a4', detail: 'poilu', hat: 'adrian', boots: 'leather', long: 1 },
   konduktor: { top: '#26345a', topD: '#0e1630', topL: '#5468a0', pants: '#1e2a4a', detail: 'konduktor', hat: 'kondcap', boots: 'leather', long: 1 },
-  mourn: { top: '#2e2c30', topD: '#121014', topL: '#5a565e', pants: '#242226', detail: 'trench', boots: 'leather', long: 1 }
+  mourn: { top: '#2e2c30', topD: '#121014', topL: '#5a565e', pants: '#242226', detail: 'trench', boots: 'leather', long: 1 },
+  // ---- добавлено tools/add_costume.py
+  portnoy: { top: '#f4ecda', topD: '#a89c86', topL: '#ffffff', pants: '#3a4a6a', detail: 'portnoy', sleeve: '#f4ecda', boots: 'oxford' },
+  offUS: { top: '#b8a468', topD: '#6a5a2e', topL: '#e0d0a0', pants: '#a08c54', detail: 'voen', hat: 'pilotka', boots: 'oxford' },
+  parka50: { top: '#7a8a5a', topD: '#3e4a2a', topL: '#b0bc8c', pants: '#5a6440', detail: 'furcoat', hat: 'furhood', boots: 'leather' }
 };
 
 function tom(o = {}) {
@@ -497,7 +501,7 @@ function costume5(OF, bob, t, bp, L, o) {                            // дета
   if (OF.collar === 'sailor') { poly([[-80, -246 + b], [80, -246 + b], [60, -196 + b], [0, -170 + b], [-60, -196 + b]], { wash: '#1e2a4a', washA: 1, w: 2.4, col: TM.line }); for (const s of [-1, 1]) pencil([[s * 70, -238 + b], [s * 52, -200 + b], [0, -180 + b]], { w: 2, col: '#f4f0e6', pass2: false }); poly([[-8, -184 + b], [8, -184 + b], [16, -150 + b], [-16, -150 + b]], { wash: '#c8302a', washA: 1, w: 1.6 }); }
   if (OF.tie === 'bow') { poly([[0, -238 + b], [-26, -250 + b], [-26, -226 + b]], { wash: '#1a1a1a', washA: 1, w: 1.6 }); poly([[0, -238 + b], [26, -250 + b], [26, -226 + b]], { wash: '#1a1a1a', washA: 1, w: 1.6 }); ell(0, -238 + b, 6, 6, { wash: '#1a1a1a', washA: 1, w: 1 }); }
   if (OF.strap) pencil([[50, -236 + b], [-40, -110 + b]], { w: 6, col: '#3a2a1a' });
-  if (!['ruff', 'band', 'sailor'].includes(OF.collar) && !['konduktor', 'poilu', 'firecoat', 'suit', 'waiter', 'oldcoat', 'trench', 'frez', 'dzhins', 'kalich', 'charro', 'cuirass', 'tilma', 'aloha', 'jersey50', 'cardigan', 'dervish', 'sviter', 'atom', 'vatnik', 'preobr', 'hoodie', 'quilt', 'furcoat', 'diver', 'tulup', 'knyaz', 'mail', 'master', 'painter', 'hussar', 'metro', 'aviator', 'architect', 'bogatyr', 'french', 'rubakha', 'varyag', 'soviet', 'caveman', 'scuba', 'gwanbok', 'gunsa', 'seonbi', 'nongbu', 'tux'].includes(D)) { const bib = fluff(ellPts(0, -236 + b, 52, 20, 0, 0, 20), 5, 9); shape(bib.concat([bib[0]]), { wash: TM.bib, washA: 0.97, w: 2, col: TM.line, a: 0.5 }); }
+  if (!['ruff', 'band', 'sailor'].includes(OF.collar) && !['portnoy', 'konduktor', 'poilu', 'firecoat', 'suit', 'waiter', 'oldcoat', 'trench', 'frez', 'dzhins', 'kalich', 'charro', 'cuirass', 'tilma', 'aloha', 'jersey50', 'cardigan', 'dervish', 'sviter', 'atom', 'vatnik', 'preobr', 'hoodie', 'quilt', 'furcoat', 'diver', 'tulup', 'knyaz', 'mail', 'master', 'painter', 'hussar', 'metro', 'aviator', 'architect', 'bogatyr', 'french', 'rubakha', 'varyag', 'soviet', 'caveman', 'scuba', 'gwanbok', 'gunsa', 'seonbi', 'nongbu', 'tux'].includes(D)) { const bib = fluff(ellPts(0, -236 + b, 52, 20, 0, 0, 20), 5, 9); shape(bib.concat([bib[0]]), { wash: TM.bib, washA: 0.97, w: 2, col: TM.line, a: 0.5 }); }
 }
 function hat5(h, t, o, fx = 0, L = { side: 1, rim: '#ffe3a8' }, OF = {}) {   // головные уборы (на макушке, y≈−90 при голове r≈100)
   if (OF.splash || OF.soot) face6(OF, t, fx);
@@ -1091,6 +1095,13 @@ const COST6 = {
     const k = TM.line, sk = skirt6(OF, b, L, -122, -56, 90, 100, 9561); hatch(bp.path, bp.bb, { gap: 6, a: 0.14, col: OF.topD, ang: 1.1, key: 9562, w: 1.3 }); pencil([[0, -226 + b], [2, -58 + b]], { w: 3, col: '#b8302a', a: 0.95, pass2: false });
     for (let q = 0; q < 5; q++) for (const x of [-24, 24]) ell(x, -214 + q * 21 + b, 5.6, 5.6, { wash: '#e0b448', washA: 1, w: 1.6, col: '#5a3a08' }); rect(-58, -255 + b, 116, 20, { wash: OF.top, washA: 1, w: 2.4, col: k }); pencil([[-58, -236 + b], [58, -236 + b]], { w: 3, col: '#b8302a', pass2: false }); for (const s of [-1, 1]) rect(s * 36 - 12, -251 + b, 24, 12, { wash: '#b8302a', washA: 1, w: 1.4, col: k });
     pencil([[-62, -240 + b], [50, -112 + b]], { w: 9, col: '#5a3418', pass2: false }); const bg = rect(36, -122 + b, 56, 48, { wash: '#7a4a22', washA: 1, w: 2.8, col: k, key: 9563 }); shadeG(bg.path, 0, -72 + b, 0, -116 + b, '#2a1608', 0.55); poly([[36, -122 + b], [92, -122 + b], [86, -96 + b], [42, -96 + b]], { wash: '#8a5a2c', washA: 1, w: 2.2, col: k }); rect(58, -100 + b, 12, 10, { wash: '#e0b448', washA: 1, w: 1.4, col: k });
+  },
+  // ---- добавлено tools/add_costume.py
+  portnoy(OF, b, t, bp, L) {                                          // портной: изумрудный шёлковый жилет, бабочка, сантиметр на шее, булавки
+    const k = TM.line; for (const s of [-1, 1]) { const v = poly([[s * 10, -190 + b], [s * 40, -248 + b], [s * 66, -238 + b], [s * 88, -170 + b], [s * 90, -118 + b], [s * 34, -112 + b], [s * 8, -100 + b]], { wash: '#1f8a72', washA: 1, w: 2.8, col: k }); shadeG(v.path, s * 92, 0, s * 20, 0, '#062a22', 0.5); pencil([[s * 13, -190 + b], [s * 43, -246 + b]], { w: 2.4, col: '#8ae0c4', a: 0.8, pass2: false }); for (let i = 0; i < 3; i++) ell(s * (44 + i * 8), -190 + i * 26 + b, 6, 6, { w: 1.8, col: '#f2d060' }); }
+    for (let q = 0; q < 3; q++) ell(0, -176 + q * 24 + b, 5, 5, { wash: '#f2c840', washA: 1, w: 1.6, col: '#5a3a08' }); for (const s of [-1, 1]) blob([[0, -234 + b], [s * 26, -248 + b], [s * 28, -222 + b]], { wash: '#d8303a', washA: 1, w: 2, col: k }); ell(0, -235 + b, 6, 6, { wash: '#a81a24', washA: 1, w: 1.8, col: k });
+    for (const s of [-1, 1]) { const sw = Math.sin(t * 2.1 + s) * 3, T = spline([[s * 26, -254 + b], [s * 52, -240 + b], [s * 56, -196 + b], [s * 50 + sw, -140 + b], [s * 54 + sw * 1.6, -92 + b]], false, 6), P = tubeP(T, 15, 15); wash(pathOf(P), '#f6cf4a', 1); pencil(P, { w: 2.2, col: k, pass2: false }); T.forEach((q, i) => { if (i % 2) pencil([[q[0] - 7, q[1]], [q[0] - (i % 4 === 1 ? 0 : 3), q[1]]], { w: 1.8, col: '#3a2408', pass2: false }); }); }
+    ell(66, -206 + b, 15, 13, { wash: '#e8485a', washA: 1, w: 2, col: k }); for (const [x, y, c] of [[60, -220, '#ffffff'], [67, -224, '#ffd84a'], [74, -218, '#5ac0e8']]) { pencil([[66, -208 + b], [x, y + b]], { w: 1.6, col: '#c8d0d8', pass2: false }); ell(x, y + b, 3.4, 3.4, { wash: c, washA: 1, w: 1, col: k }); }
   }
 };
 /* ---- голова: брызги извести / сажа на шерсти */

@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/L03-koreya/vf/x2.wav",
+    "duration": 2.65
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.01, "value": "X" },
+    { "start": 0.01, "end": 0.06, "value": "B" },
+    { "start": 0.06, "end": 0.14, "value": "A" },
+    { "start": 0.14, "end": 0.26, "value": "F" },
+    { "start": 0.26, "end": 0.34, "value": "A" },
+    { "start": 0.34, "end": 0.47, "value": "C" },
+    { "start": 0.47, "end": 0.89, "value": "B" },
+    { "start": 0.89, "end": 1.08, "value": "X" },
+    { "start": 1.08, "end": 1.50, "value": "B" },
+    { "start": 1.50, "end": 1.57, "value": "C" },
+    { "start": 1.57, "end": 1.65, "value": "A" },
+    { "start": 1.65, "end": 1.72, "value": "E" },
+    { "start": 1.72, "end": 1.95, "value": "F" },
+    { "start": 1.95, "end": 2.02, "value": "C" },
+    { "start": 2.02, "end": 2.16, "value": "B" },
+    { "start": 2.16, "end": 2.24, "value": "A" },
+    { "start": 2.24, "end": 2.30, "value": "B" },
+    { "start": 2.30, "end": 2.50, "value": "C" },
+    { "start": 2.50, "end": 2.64, "value": "B" },
+    { "start": 2.64, "end": 2.65, "value": "X" }
+  ]
+}
