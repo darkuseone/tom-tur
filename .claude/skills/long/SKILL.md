@@ -34,5 +34,5 @@ description: Длинный ролик ТОМ-ТУР для YouTube (16:9, 7–1
 ## 6. Рендер и сдача
 1. `tools/render_long.sh <эп>` фоном (≈ 1 ч 20 мин на 10 минут, кусками; правка сцены → удалить только её кусок `chunks/cNN.mp4` и запустить снова; только звук — `remix`). Не опрашивать.
 2. `tools/finalcheck.sh <эп>` (−14 LUFS, пик ≤ −1; предупреждение про 29,5 МиБ — для шортсов), Read `fin/sheet.jpg`, `tools/bright.py <эп> video`.
-3. `tools/share_full.sh <эп>` фоном → полная версия под лимит чата 500 МиБ. **Владельцу слать её**, обложки и `publish.md` (SendUserFile, proactive). В публичный GitHub видео до релиза не выкладывать.
+3. `tools/share_full.sh <эп>` фоном → полная версия под лимит чата 400 МиБ. **Владельцу слать её**, обложки и `publish.md` (SendUserFile, proactive). В публичный GitHub видео до релиза не выкладывать.
 4. Документы как в скиле `deliver` п. 6 + строка стиля в `docs/long-styles.md` + «Как сделано в LNN» в `longform.md` (только новое). Коммит, `tools/merge_main.sh "<сообщение>"`.
