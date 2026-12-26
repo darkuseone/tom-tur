@@ -25,7 +25,11 @@
   "long.js",
   "geo.js",
   "lib.js",
-  "table.js"
+  "table.js",
+  "usa.js",
+  "w_open.js",
+  "w_field.js",
+  "w_tea.js"
  ],
  "scenes": [
   [

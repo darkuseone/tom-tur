@@ -43,7 +43,7 @@ const GLOBE = (() => {
     Object.keys(LAND).forEach(k => { if (vis(LAND[k])) fill(pr(LAND[k]), COL[k]); }); Object.values(SEA).forEach(s => { if (vis(s)) fill(pr(s), '#2266aa'); });
     if (R < 3000) { const r = rng(4900); for (let i = 0; i < 10; i++) { const lo = lon0 - 70 + r() * 140, la = -50 + r() * 110, [x, y] = orth(lo, la, lon0, lat0); ell(cx + x * R, cy + y * R, R * (0.12 + r() * 0.1), R * 0.035, { wash: '#ffffff', washA: 0.5, line: false, rot: r() - 0.5 }); } }
     if (o.region) fill(pr(o.region), R > 3000 ? '#d8b070' : '#f0b84a');
-    if (o.detail && R > 2500) o.detail(pr, R, t);
+    if (o.detail && R > (o.detailR || 2500)) o.detail(pr, R, t);
     if (o.extra) o.extra(pr, R, t);
     const sh = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.2, cx, cy, R * 1.02); sh.addColorStop(0, 'rgba(255,255,255,0.12)'); sh.addColorStop(0.75, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,20,0.5)');
     ctx.fillStyle = sh; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); ctx.restore();
