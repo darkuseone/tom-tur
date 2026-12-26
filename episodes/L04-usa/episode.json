@@ -24,12 +24,19 @@
   "tom3.js",
   "long.js",
   "geo.js",
+  "wgeo.js",
   "lib.js",
   "table.js",
   "usa.js",
   "w_open.js",
   "w_field.js",
-  "w_tea.js"
+  "w_tea.js",
+  "w_buy.js",
+  "w_mclean.js",
+  "w_ww1.js",
+  "w_war2.js",
+  "w_cold.js",
+  "w_end.js"
  ],
  "scenes": [
   [
