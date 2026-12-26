@@ -1,0 +1,84 @@
+{
+ "num": "060",
+ "city": "Ватикан",
+ "title": "Ватикан младше Микки Мауса",
+ "hook": "МЛАДШЕ МИККИ МАУСА?!",
+ "timeline": {
+  "scene_gap": 0.15,
+  "tail": 0.8,
+  "tunnel": 1.4
+ },
+ "worlds": [
+  "tom2.js",
+  "tom3.js",
+  "tom4.js",
+  "props.js",
+  "geo.js",
+  "common.js",
+  "vatican.js",
+  "w_hook.js",
+  "w_land.js",
+  "w_trial.js",
+  "w_sack.js",
+  "w_breach.js",
+  "w_lock.js",
+  "w_pact.js",
+  "w_button.js",
+  "w_cover.js"
+ ],
+ "scenes": [
+  [
+   "hook",
+   [
+    "h1",
+    "h2"
+   ]
+  ],
+  [
+   "tunnel",
+   []
+  ],
+  [
+   "land",
+   [
+    "s1"
+   ]
+  ],
+  [
+   "trial",
+   [
+    "s2"
+   ]
+  ],
+  [
+   "sack",
+   [
+    "s3"
+   ]
+  ],
+  [
+   "breach",
+   [
+    "s4"
+   ]
+  ],
+  [
+   "lock",
+   [
+    "s5"
+   ]
+  ],
+  [
+   "pact",
+   [
+    "t1"
+   ]
+  ],
+  [
+   "button",
+   [
+    "x1"
+   ]
+  ]
+ ]
+}
