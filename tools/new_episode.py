@@ -1,7 +1,7 @@
 """Заготовка нового выпуска на каркасе 002+ (экономит токены: не надо читать и копировать файлы руками).
   python3 tools/new_episode.py 003-rim "Рим"
 Создаёт episodes/<эп>/: общий каркас (direct.js, props.js, transitions.js — копии из последнего выпуска на каркасе),
-Том v2 (engine/tom2.js) подключён первым в worlds.
+Том v3 (engine/tom2.js + tom3.js) подключён первым в worlds.
 scenes.js / episode.json / lines.json / w_cover.js / script.md — шаблоны с TODO; docs/sources/<эп>.md."""
 import json, shutil, sys
 from pathlib import Path
@@ -33,7 +33,7 @@ const KEYW = ['время!', 'город', 'отмотаем!'];
 const DIR = {{}}, WORLD = {{}}, TRANS_IN = {{}};
 """ + s[s.index('/* WT('):])
 (d / 'episode.json').write_text(json.dumps({'num': ep[:3], 'city': city, 'title': 'TODO', 'hook': 'TODO', 'timeline': {'scene_gap': 0.15, 'tail': 0.8, 'tunnel': 1.4},
-    'worlds': ['tom2.js', 'props.js', 'w_hook.js', 'w_today.js', 'w_cover.js'], 'scenes': [['hook', ['h1', 'h2']], ['tunnel', []], ['today', ['t1']], ['button', ['x1']]]}, ensure_ascii=False, indent=1))
+    'worlds': ['tom2.js', 'tom3.js', 'props.js', 'w_hook.js', 'w_today.js', 'w_cover.js'], 'scenes': [['hook', ['h1', 'h2']], ['tunnel', []], ['today', ['t1']], ['button', ['x1']]]}, ensure_ascii=False, indent=1))
 (d / 'lines.json').write_text(json.dumps({'h1': '[shocked, loud] TODO', 'h2': '[smug, conspiratorial] TODO', 't1': '[warm, proud] TODO', 'x1': '[playful, to the camera] TODO'}, ensure_ascii=False, indent=1))
 (d / 'w_cover.js').write_text("/* Обложка: Том в ключевой локации + крупный текст-хук. */\nconst COVER = { scene: 'hook', t: 2.0, cam: { x: 540, y: 900, z: 0.1 }, pose: { expr: 'shock', expr2: 'shock', ek: 1 },\n  title: [['TODO', '#f6ecd6'], ['TODO?!', '#e8a33c']], size: 190, ty: 360, badge: '" + city.upper() + "', sub: 'история за 60 секунд' };\n")
 (d / 'script.md').write_text(f'# {ep} — {city}: сценарий\n\n| время | эпоха | костюм | реплика | переход | SFX |\n|---|---|---|---|---|---|\n')

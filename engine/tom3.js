@@ -36,10 +36,26 @@ function lipAt(t) {
 function accAt(t) { if (typeof ACC === 'undefined') return 0; let v = 0; for (const a of ACC) { const u = t - a + 0.08; if (u > 0 && u < 0.42) v = Math.max(v, Math.sin(Math.pow(u / 0.42, 0.6) * Math.PI)); if (a > t + 0.2) break; } return v; }   // толчок брови и головы на ударном слове
 
 /* ---------- голова */
-const HD3 = (() => {
-  const C = [[0, -100], [40, -96], [78, -78], [103, -44], [114, -8], [123, 22], [119, 46], [98, 68], [70, 86], [44, 103], [22, 114], [0, 117], [-22, 114], [-44, 103], [-70, 86], [-98, 68], [-119, 46], [-123, 22], [-114, -8], [-103, -44], [-78, -78], [-40, -96]], B = spline(C, true, 10), P = [];
-  for (let i = 0; i < B.length; i++) { const [x, y] = B[i], a = Math.abs(x); let add = 0; for (const [ty, l, w] of [[14, 8, 13], [33, 16, 14], [52, 19, 13], [68, 13, 11], [82, 6, 8]]) { const d = y - ty, k = a > 34 ? (d < 0 ? clamp(1 + d / (w * 1.2)) : clamp(1 - d / (w * 0.6))) : 0; add = Math.max(add, l * Math.pow(k, 1.3)); } if (y < 0) add = 1.4 * Math.abs(Math.sin(i * 1.7)); P.push([x + Math.sign(x) * add * 0.95, y + add * 0.45]); }
+const HD3 = (() => {                                                   // круглее (владелец, 26.12.2026) + пышные баки, как у сибирского кота
+  const top = spline([[0, -101], [40, -98], [80, -83], [110, -50], [123, -14], [125, 2]], false, 14), F = [[[138, 23], [130, 25]], [[156, 51], [135, 47]], [[153, 71], [130, 65]], [[142, 95], [109, 85]], [[106, 110], [86, 100]], [[76, 118], [50, 110]]], R = top.map(([x, y], i) => [x + 0.5 * Math.abs(Math.sin(i * 0.7)), y]);
+  let q = [125, 2]; for (const [tp, nt] of F) { const c = [lerp(q[0], tp[0], 0.62) + 7, lerp(q[1], tp[1], 0.38)], d = [lerp(tp[0], nt[0], 0.6), lerp(tp[1], nt[1], 0.35) + 2]; for (let i = 1; i <= 7; i++) { const u = i / 7, v = 1 - u; R.push([v * v * q[0] + 2 * u * v * c[0] + u * u * tp[0], v * v * q[1] + 2 * u * v * c[1] + u * u * tp[1]]); } for (let i = 1; i <= 4; i++) { const u = i / 4, v = 1 - u; R.push([v * v * tp[0] + 2 * u * v * d[0] + u * u * nt[0], v * v * tp[1] + 2 * u * v * d[1] + u * u * nt[1]]); } q = nt; }   // пряди: выпуклая спинка, вогнутый низ
+  for (const p of spline([[48, 111], [26, 117], [0, 119]], false, 6).slice(1)) R.push(p); const P = R.concat(R.slice(1, -1).reverse().map(([x, y]) => [-x, y]));
   return P; })();
+/* ухо растёт из головы: общий мех у основания, видна ушная раковина с пучками, загнут только кончик */
+function ear3(s, fx, E, L, t) {
+  const up = (E.ears || 0) * 6, q = Math.sin(t * 5.3 + s) * 0.5, X = v => s * v - fx * 0.1, Y = v => v + 3 + q, sd = L.side;
+  const arc = spline([[X(30), Y(-90)], [X(38), Y(-104 - up * 0.4)], [X(51), Y(-120 - up)], [X(70), Y(-128 - up * 1.3)], [X(89), Y(-121 - up * 1.1)], [X(103), Y(-101 - up * 0.6)], [X(107), Y(-78)], [X(105), Y(-58)]], false, 8);
+  const ep = pathOf(arc.concat([[X(92), Y(-46)], [X(68), Y(-64)], [X(40), Y(-78)]]));
+  wash(ep, TM.fur, 1); shadeG(ep, X(80), Y(-112), X(74), Y(-58), 'rgba(222,188,142,0.4)', 0.4); furV(ep, bbOf(arc), 60, () => -1.57 + s * 0.35, 12, TM.furD, 0.4, 1.6, 611 + s);
+  const cup = pathOf(spline([[X(50), Y(-84)], [X(55), Y(-106 - up)], [X(76), Y(-114 - up)], [X(94), Y(-94 - up * 0.5)], [X(97), Y(-66)], [X(82), Y(-66)], [X(66), Y(-74)]], true, 7));
+  ctx.save(); ctx.clip(ep); wash(cup, '#7a4c3c', 0.95); shadeG(cup, X(76), Y(-70), X(78), Y(-108), '#24120c', 0.85); ctx.restore();                                                        // раковина
+  for (let k = 0; k < 9; k++) { const u = k / 8, bx = lerp(44, 99, u), by = lerp(-76, -56, u), h = 20 + 9 * Math.sin(u * 3.1) + (k % 2) * 5; brushV([[X(bx), Y(by + 7)], [X(bx + lerp(5, -4, u)), Y(by - h * 0.55)], [X(bx + lerp(13, -9, u)), Y(by - h)]], 6.4, k % 3 === 1 ? TM.furL : k % 3 ? TM.cream : TM.fur, 0.95, { peak: 0.25 }); }   // пучки из основания
+  const flap = spline([[X(42), Y(-109 - up * 0.6)], [X(53), Y(-122 - up)], [X(71), Y(-129 - up * 1.3)], [X(89), Y(-122 - up * 1.1)], [X(104), Y(-100 - up * 0.6)], [X(94), Y(-91 - up * 0.2)], [X(81), Y(-81 - up * 0.1)], [X(72), Y(-77)], [X(62), Y(-88 - up * 0.2)], [X(52), Y(-100 - up * 0.4)]], true, 8), fp = pathOf(flap);
+  ctx.save(); ctx.clip(ep); ctx.translate(0, 6); wash(fp, '#1c0e08', 0.5); ctx.restore();
+  wash(fp, TM.fur, 1); shadeG(fp, 0, Y(-76), 0, Y(-104), TM.furD, 0.55); rGrad(fp, X(74), Y(-118 - up), 2, 34, 'rgba(236,206,162,0.75)', 'rgba(236,206,162,0)'); furV(fp, bbOf(flap), 44, () => 1.57 - s * 0.12, 11, TM.furD, 0.42, 1.5, 613 + s); furV(fp, bbOf(flap), 22, () => 1.57 - s * 0.12, 9, '#f2dfc0', 0.5, 1.4, 621 + s);
+  brushV(flap.slice(38), 3.6, TM.line, 0.9, { peak: 0.5, pow: 0.45 }); brushV(arc, 6.2, TM.line, 1, { peak: 0.55, pow: 0.3 }); if (s === sd) brushV(arc.slice(26, 50).map(([x, y]) => [x - s * 5, y + 2]), 4.2, L.rim, 0.65);
+  for (let k = 0; k < 5; k++) brushV([[X(22 + k * 5), Y(-76 + k * 2)], [X(28 + k * 5), Y(-88 + k * 2)], [X(35 + k * 5), Y(-97 + k * 2)]], 4.4, k % 2 ? TM.furL : TM.fur, 0.85, { peak: 0.3 }); for (let k = 0; k < 4; k++) brushV([[X(90 + k * 6), Y(-44 + k * 5)], [X(94 + k * 5), Y(-56 + k * 4)], [X(97 + k * 3), Y(-69 + k * 4)]], 4.4, k % 2 ? TM.furL : TM.fur, 0.85, { peak: 0.3 });   // мех головы заходит на ухо
+}
 function eye3(s, fx, fy, E, o, t, lx, ly, bl, acc) {
   const ex = s * 45.5 + fx, ey = -14 + fy, R = 35, br = (s < 0 ? E.bL : E.bR) + acc * 0.28, ang = E.knit || 0;
   const base = clamp(E.lid + (s > 0 ? (E.squintR || 0) : 0) + (o.squint || 0) + (E.ch || 0) * 0.12, -0.2, 1), full = (E.winkR && s > 0) || E.closed ? 1 : 0, lid = full ? 1 : lerp(base, 1, bl), low = clamp((E.low || 0) + (E.ch || 0) * 0.3), wide = Math.max(0, -lid);
@@ -69,7 +85,7 @@ function eye3(s, fx, fy, E, o, t, lx, ly, bl, acc) {
   brushV([[ex - s * 30, ey + 10], [ex - s * 35, ey + 20], [ex - s * 32, ey + 31]], 5, TM.furD, 0.55);
   const by = ey - R - 11 - br * 12, kn = Math.max(0, ang), wv = Math.max(0, -ang);                                                                                                    // бровь: гуще, с изломом
   brushV([[ex - s * (27 + kn * 4), by + 8 + kn * 13 - wv * 13], [ex - s * 8, by - 2 + kn * 4 - wv * 3], [ex + s * 12, by - 6 - kn * 1], [ex + s * 32, by + 6 - kn * 3 + wv * 9]], 14, '#241710', 1, { peak: 0.34 });
-  for (const k of [0, 1]) brushV([[ex + s * (2 + k * 9), by - 6], [ex + s * (12 + k * 14), by - 22 - k * 4], [ex + s * (30 + k * 18), by - 34 - k * 2]], 1.9, TM.whisk, 0.75, { peak: 0.1 });       // вибриссы над глазом
+  for (const k of [0, 1]) brushV([[ex + s * (2 + k * 9), by - 6], [ex + s * (9 + k * 10), by - 15 - k * 2], [ex + s * (20 + k * 12), by - 21]], 1.7, TM.whisk, 0.6, { peak: 0.1 });       // вибриссы над глазом
   if (kn > 0.35) brushV([[fx + s * 7, ey - 27], [fx + s * 5.5, ey - 16], [fx + s * 7, ey - 6]], 3.2, TM.furD, 0.55 * clamp((kn - 0.35) * 2));                                                  // складка у переносицы
 }
 function mouth7(x, y, V, E, t) {
@@ -104,9 +120,9 @@ head5 = function (o, E, V0, L, t, lx, ly) {
   ctx.save(); ctx.clip(hp); M([[0, -72], [1, -84], [0, -106]], 11); for (const s of [-1, 1]) { M([[s * 15, -76], [s * 18, -88], [s * 23, -106]], 10); M([[s * 36, -80], [s * 42, -89], [s * 50, -100]], 9); M([[s * 74, -52], [s * 82, -60], [s * 94, -66]], 7.5, 0.75);
     M([[s * 78, -10], [s * 98, -8], [s * 132, 6]], 9.5); M([[s * 70, 15], [s * 98, 25], [s * 140, 44]], 10.5); M([[s * 74, 40], [s * 96, 54], [s * 124, 76]], 8.5, 0.85); M([[s * 62, 66], [s * 78, 80], [s * 92, 98]], 6.5, 0.7); } ctx.restore();
   inkV(HD, 4.4, { side: sd, key: 47 });
-  for (const s of [-1, 1]) for (const [a, b, c] of [[104, 26, 0.7], [97, 46, 0.9], [78, 62, 0.85], [58, 74, 0.6]]) brushV([[s * a + fx * 0.3, b - 16], [s * (a + 11) + fx * 0.3, b - 4], [s * (a + 13) + fx * 0.3, b + 13]], 4.8, s === sd ? TM.furL : TM.furD, c * 0.8);
-  { const RP = HD.filter(([x, y]) => (x - fx * 0.2) * sd > 40 && y < 88).sort((a, b) => a[1] - b[1]).map(([x, y]) => [x - sd * 4.5, y]); if (RP.length > 4) brushV(RP.filter((_, i) => i % 3 === 0), 5, L.rim, 0.7, { pow: 0.5 }); }
-  if (!EARLESS.includes(OF.hat) || o.noHat) for (const s of [-1, 1]) ear2(s, fx, E, L, t);
+  for (const s of [-1, 1]) for (const [x0, y0, x1, y1] of [[90, 24, 150, 49], [98, 44, 147, 70], [78, 58, 136, 93], [66, 78, 101, 107], [46, 88, 72, 114]]) { const F_ = v => v + fx * 0.3 * s, B3 = (o1, w, c, a) => brushV([[s * F_(x0) , y0 + o1], [s * F_(lerp(x0, x1, 0.55) + 6), lerp(y0, y1, 0.42) + o1], [s * F_(x1 - 5), y1 - 3 + o1 * 0.4]], w, c, a, { peak: 0.45 }); B3(8, 3.6, TM.furD, 0.55); B3(1, 8, TM.furL, 0.42); B3(-8, 3, TM.furL, 0.5); B3(15, 2.4, TM.furL, 0.4); }
+  { const RP = HD.filter(([x, y]) => (x - fx * 0.2) * sd > 40 && y < 8 && y > -60).sort((a, b) => a[1] - b[1]).map(([x, y]) => [x - sd * 4.5, y]); if (RP.length > 4) brushV(RP.filter((_, i) => i % 3 === 0), 5, L.rim, 0.7, { pow: 0.5 }); }
+  if (!EARLESS.includes(OF.hat) || o.noHat) for (const s of [-1, 1]) ear3(s, fx, E, L, t);
   const nx = fx * 1.1, ny = 29 + fy - chk * 1.2 - (E.ul || 0) * 1.5, my = ny + 13;
   { const cy = 90 + jaw; rGrad(hp, fx, cy, 2, 34, 'rgba(250,242,226,0.95)', 'rgba(250,242,226,0)'); ctx.save(); ctx.clip(hp); furV(hp, [fx - 30, cy - 14, fx + 30, cy + 22], 40, () => 1.57, 11, '#fffaf0', 0.75, 1.5, 655); brushV([[fx - 17, cy + 8], [fx, cy + 15], [fx + 17, cy + 8]], 3.2, TM.furD, 0.4); ctx.restore(); }          // подбородок: светлый, без края
   for (const s of [-1, 1]) { const lift = -mcv * 3 - (s > 0 ? (E.ma || 0) * 2.5 : 0), P = ellPts(fx + s * (23 + Math.max(0, mcv) * 2.5 - V.round * 3), 40 + fy * 0.6 + lift, 33, 21, s * (0.2 - mcv * 0.06), 0, 28), pp = pathOf(P); ctx.save(); const cl = new Path2D(); cl.rect(-300, -300, 600, 300 + my + 6 + (V.open > 0.055 || E.mouth === 'grin' ? 0 : 30)); ctx.clip(cl); wash(pp, TM.cream, 1); rGrad(pp, fx + s * 21 + sd * 6, 32 + lift, 2, 32, 'rgba(255,255,250,0.85)', 'rgba(255,255,250,0)'); shadeG(pp, 0, 64, 0, 40, '#a98760', 0.5); furV(pp, bbOf(P), 22, () => 1.57 - s * 0.7, 8, TM.creamD, 0.8, 1.4, 650 + s); furV(pp, bbOf(P), 10, () => 1.57 - s * 0.7, 8, '#a9a296', 0.7, 1.4, 657 + s); ctx.restore();

@@ -30,6 +30,20 @@
 | m1 | Сенека-Фолс 1848; Теннесси — 36-й, решающий штат, голоса поровну | nps.gov/wori; constitutioncenter.org |
 | m2–m3 | Гарри Бёрн, 24 года, красная роза, письмо матери Фебб, 18.08.1920 | nps.gov; history.com; constitutioncenter.org |
 | m4 | Закон о гражданстве индейцев 2.06.1924; Аризона и Нью-Мексико не пускали голосовать до 1948 | loc.gov; history.com |
+| p1 | телеграмма Циммермана: Мексике обещали помощь в возврате Техаса, Нью-Мексико и Аризоны; опубликована 1.03.1917, война объявлена 6.04.1917 | archives.gov (Zimmermann Telegram); cfr.org; army.mil |
+| p2 | 369-й полк («Гарлемские бойцы») передан французам, 191 день на фронте, Croix de Guerre всему полку | nps.gov; army.mil; abmc.gov |
+| q1 | безработица 24,9 % в 1933 | fdrlibrary.org; congress.gov (CRS R40655) |
+| q2 | «Бонусная армия» 28.07.1932: танки, слезоточивый газ, лагерь сожжён; премия по закону 1924 года, просили досрочно | nps.gov (The 1932 Bonus Army); ebsco.com; pbs.org |
+| q3 | new deal — «новая сдача карт» | merriam-webster.com; columbia.edu (F. Perkins, oral history); loc.gov |
+| q3 | WPA: дороги, мосты, школы | ebsco.com (WPA); history.com; fraser.stlouisfed.org (отчёты WPA) |
+| v3 | последние боевые части ушли 29.03.1973 | history.com; teachingamericanhistory.org |
+| r1 | Пёрл-Харбор 7.12.1941, 2 403 погибших | ebsco.com; history.com |
+| r2–r3 | около 120 тыс. человек, две трети — граждане; 442-й полк — самый награждённый по численности и сроку службы, часть бойцов из лагерей | nationalww2museum.org; history.com; warroom.armywarcollege.edu |
+| r4 | код навахо не разгадан; в школах-интернатах язык запрещали | americanindian.si.edu (Code Talkers); neh.gov; nationalgeographic.com |
+| r5 | Хиросима и Нагасаки: нижняя оценка 110 тыс. (верхняя — 210 тыс.) | thebulletin.org (2020); pbs.org |
+| s2 | Карибский кризис: 13 дней, 90 миль от Флориды | history.navy.mil; coldwar.unc.edu; jfklibrary.org |
+| v1–v2 | призыв с 18, голосование с 21; 26-я поправка, 1.07.1971 | reaganlibrary.gov; history.com; law.cornell.edu |
+| v3 | 58 220 погибших американцев; вьетнамцы — оценки от 800 тыс. до 3,1 млн | archives.gov (casualty statistics); wikipedia.org (Vietnam War casualties) |
 | n1–n2 | Роза Паркс, 1.12.1955; бойкот 381 день (King Institute; у History.com — 382) | history.com; kinginstitute.stanford.edu |
 | n3 | 28.08.1963, ≈ 250 тыс. человек; Кинг цитирует «all men are created equal» | archives.gov (Official Program); naacp.org (полный текст речи) |
 | n4 | 6.08.1965, Роза Паркс на подписании | archives.gov; exhibits.sos.ca.gov |
