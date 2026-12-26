@@ -259,5 +259,5 @@ const MAPFLY = (() => {
     txt('С', 0, -92, 30, { font: 'Osw', col: '#2a1810' }); pop();
   }
 
-  return { fly, view, base, paint, territory, zone, label, mountain, stand, pin, route, arcPts, badge, ICON, split, calendar, meter, weather, paper, compass, PAL };
+  return { fly, view, waves, base, paint, territory, zone, label, mountain, stand, pin, route, arcPts, badge, ICON, split, calendar, meter, weather, paper, compass, PAL };
 })();

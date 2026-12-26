@@ -25,7 +25,7 @@ def main(ep):
         prev_end = t
     DUR = round(prev_end + T['tail'], 2)
     for i, s in enumerate(SCN): s.append(SCN[i + 1][1] if i + 1 < len(SCN) else 99)
-    CAPS = []
+    CAPS, LIP, ACC = [], [], []                                      # LIP/ACC/время слов — из align/ (tools/align.py), если есть
     for k, t0 in VO.items():
         txt = re.sub(r'\[.*?\]\s*', '', L[k]).replace('́', ''); chunks, cur = [], []
         for wd in txt.split():
@@ -37,6 +37,17 @@ def main(ep):
         for c in chunks:
             dd = D[k] * (len(''.join(c)) + 2) / tot
             CAPS.append({'t0': round(tt, 3), 't1': round(tt + dd, 3), 'words': [x for x in c if x != '—'], 'key': k}); tt += dd
+        if (d / 'align' / f'{k}.json').exists():
+            import align
+            lp_, ac_, wd_ = align.cues(ep, k, t0); mine = [c for c in CAPS if c['key'] == k]; n = sum(len(c['words']) for c in mine)
+            if not k.startswith('guest'): LIP += lp_; ACC += ac_
+            wd_ = [w for w in wd_ if re.search(r'\w', w[0])]; nn = sum(1 for c in mine for x in c['words'] if re.search(r'\w', x))
+            if nn == len(wd_):                                       # слова совпали — субтитры по точному времени
+                i = 0
+                for c in mine:
+                    m = sum(1 for x in c['words'] if re.search(r'\w', x)); W_ = wd_[i:i + m]; i += m
+                    if W_: c['t0'] = W_[0][1]; c['wt'] = [w[1] for w in W_]; c['t1'] = W_[-1][2]
+                for p_, q_ in zip(mine, mine[1:]): p_['t1'] = max(p_['t1'], q_['t0'] if q_['t0'] - p_['t1'] < 0.35 else p_['t1'] + 0.12)
     VIS = []
     for k, t0 in VO.items():
         lp = d / 'lips' / f'{k}.json'
@@ -46,7 +57,7 @@ def main(ep):
     wm = json.load(open(ROOT / 'tools/config.json')).get('watermark') or {}      # ватермарка курса: только выпуски с номером ≥ from (выпущенные не трогаем)
     wm_js = f'const WMARK={json.dumps(wm, ensure_ascii=False)};\n' if wm and d.name[:3].isdigit() and int(d.name[:3]) >= wm.get('from', 999) else ''
     (d / 'data.js').write_text(f'const DUR={DUR};\nconst VO={json.dumps(VO)};\nconst VD={json.dumps({k: round(v, 3) for k, v in D.items()})};\n'
-                               f'const SCN={json.dumps(SCN)};\nconst CAPS={json.dumps(CAPS, ensure_ascii=False)};\nconst VIS={json.dumps(VIS)};\n' + wm_js)
+                               f'const SCN={json.dumps(SCN)};\nconst CAPS={json.dumps(CAPS, ensure_ascii=False)};\nconst VIS={json.dumps(VIS)};\n' + (f'const LIP={json.dumps(LIP)};\nconst ACC={json.dumps(ACC)};\n' if LIP else '') + wm_js)
     json.dump({'start': VO, 'dur': D, 'DUR': DUR, 'SCN': SCN}, open(d / 'times.json', 'w'))
     print(ep, 'DUR', DUR); [print(f'  {n:8s} {a:6.2f}–{min(b, DUR):6.2f}') for n, a, b in SCN]
 
