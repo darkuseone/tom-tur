@@ -5,7 +5,7 @@ description: Правки владельца к готовому выпуску 
 # /fix <эпизод> <правки>
 
 1. Разобрать правки по пунктам; постоянное правило → `docs/decisions.md` (с датой) и `CLAUDE.md` (заменить прежнюю формулировку).
-2. Голос/текст: правка `lines.json` → `tools/tts.py lines <эп> <ключ>` (только изменённые) → `tools/prep_voice.py <эп> <ключ>` → `tools/build_data.py <эп>`.
+2. Голос/текст: правка `lines.json` → `tools/tts.py lines <эп> <ключ>` (только изменённые) → `tools/prep_voice.py <эп> <ключ>` → `tools/align.py <эп> <ключ>` (если в выпуске есть `align/`) → `tools/build_data.py <эп>`.
 3. Картинка: правка мира/рига/режиссуры → `tools/render.sh <эп> snap <время>` до и после, смотреть кроп в полном размере.
 4. Только звук: `sound.py` → `tools/soundcheck.py <эп>` → `tools/render.sh <эп> remix` (картинка не перерендеривается); −14 LUFS, true peak ≤ −1 dBTP.
 5. Если менялась картинка — полный рендер `tools/render.sh <эп>` (фоном). Затем `tools/finalcheck.sh <эп>` → SendUserFile `build/<эп>/chat.mp4` + список, что исправлено. Коммит + пуш.

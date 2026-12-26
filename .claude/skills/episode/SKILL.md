@@ -20,7 +20,7 @@ description: Один выпуск ТОМ-ТУР (шортс) от темы до
 Выход: `docs/sources/<эп>.md`, `script.md`, `lines.json`; `stress.py` — «ok», `est.py` — в пределах из `facts`.
 
 ## 2. Озвучка и таймлайн
-`python3 tools/tts.py lines <эп>` → `python3 tools/prep_voice.py <эп>` → `python3 tools/build_data.py <эп>` (печатает границы сцен). В `scenes.js`: `HOOK_LINES` (≤ 3 слов в строке), `YR`, `YEARS`, `QUESTION { q, a, at: () => EV.answer }`; `episode.json → worlds` по мере готовности сцен.
+`python3 tools/tts.py lines <эп>` → `python3 tools/prep_voice.py <эп>` → `python3 tools/align.py <эп>` (липсинк по звукам) → `python3 tools/build_data.py <эп>` (печатает границы сцен). В `scenes.js`: `HOOK_LINES` (≤ 3 слов в строке), `YR`, `YEARS`, `QUESTION { q, a, at: () => EV.answer }`; `episode.json → worlds` по мере готовности сцен.
 
 ## 3. Костюмы — скил `costume`
 

@@ -27,7 +27,7 @@ const PINS = [], PINXY = {};                                                  //
 """)
 (d / 'episode.json').write_text(json.dumps({'num': ep[:3], 'city': topic, 'long': True, 'size': [1920, 1080], 'style': 'TODO — docs/long-styles.md', 'title': 'TODO', 'hook': 'TODO',
     'timeline': {'scene_gap': 0.15, 'line_gap': 0.12, 'tail': 6.0, 'tunnel': 1.4, 'pause': {'sting': 2.3, 'unwind': 1.4}},
-    'worlds': ['tom2.js', 'long.js', 'geo.js', 'lib.js', 'board.js', 'w_open.js', 'w_end.js'],
+    'worlds': ['tom2.js', 'tom3.js', 'long.js', 'geo.js', 'lib.js', 'board.js', 'w_open.js', 'w_end.js'],
     'scenes': [['hook', ['h1', 'h2']], ['sting', []], ['unwind', []], ['mgm', ['x1', 'x2']]]}, ensure_ascii=False, indent=1))
 (d / 'lines.json').write_text(json.dumps({'h1': '[deadpan] TODO', 'h2': '[sly] TODO', 'x1': '[warm] TODO', 'x2': '[playful, to the camera] TODO'}, ensure_ascii=False, indent=1))
 (d / 'script.md').write_text(f'# {ep} — {topic}\n\nСтиль: TODO · Вопрос ролика: TODO · Повторяющийся ход: TODO · Доля карты: TODO %\n\n| время | сцена | реплика | текст | картинка (карта / событие) | костюм |\n|---|---|---|---|---|---|\n')
