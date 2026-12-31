@@ -1,0 +1,21 @@
+// Лист «Том боком и живой блик» (engine/tomside.js): стоит / шаг / идёт на карте / велосипед / тянет / крупные глаза в разные секунды.
+//   node tools/tomside.cjs <эп> [костюм,костюм…]   → build/<эп>/tomside.jpg   (эп — любой собранный длинный: нужен build/<эп>/film)
+// bikeSide ниже — готовый велосипед под tomRide: копировать в сцену.
+const puppeteer = require('puppeteer-core'), path = require('path'), fs = require('fs');
+(async () => {
+  const [ep, list = 'aloha,portye,pinstripe,barbudo'] = process.argv.slice(2), root = path.resolve(__dirname, '..'), film = path.join(root, 'build', ep, 'film');
+  const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--allow-file-access-from-files'] }), p = await b.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file://' + film + '/index.html'); await p.evaluate(() => document.fonts.ready); await new Promise(r => setTimeout(r, 600));
+  if (!await p.evaluate(() => typeof TOMX !== 'undefined')) await p.addScriptTag({ path: path.join(root, 'engine/tomside.js') });
+  const r = await p.evaluate(list => { try {
+    const c = document.getElementById('c'), W0 = c.width, H0 = c.height, O = list.split(',').map(x => OUTFIT[x] ? x : 'puffer'), at = i => O[i % O.length], G = { t: 1.3, ek: 1, expr: 'talk', expr2: 'talk', noBlink: true, light: { side: 1, rim: '#ffe3a8' } };
+    const bikeSide = (x, y, s, t, col) => { push(x, y, s); for (const q of [-130, 150]) { pencil(ellPts(q, -76, 76, 76), { w: 15, col: '#221a24', pass2: false }); for (let i = 0; i < 6; i++) { const a = t * 7 + i * 0.524; line([[q - Math.cos(a) * 68, -76 - Math.sin(a) * 68], [q + Math.cos(a) * 68, -76 + Math.sin(a) * 68]], { w: 2.2, col: '#6a5a60', pass2: false }); } } const D = [[[-130, -76], [4, -92], [-34, -150], [-130, -76]], [[-34, -150], [108, -168], [4, -92]], [[150, -76], [102, -206], [84, -262], [56, -268]], [[-34, -150], [-40, -172]]]; for (const P of D) line(P, { w: 20, col: '#221a24', pass2: false }); for (const P of D) line(P, { w: 11, col, pass2: false }); rect(-80, -186, 82, 18, { wash: '#4a2a1a', washA: 1, w: 4 }); pop(); return { seat: [x - 36 * s, y - 180 * s], bar: [x + 56 * s, y - 268 * s], pedal: [x + 4 * s, y - 92 * s], r: 18 * s, a: t * 5 }; };
+    window.frame = t => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#d8cdb6'; ctx.fillRect(0, 0, W0, H0);
+      [0, 0.5, 1].forEach((k, i) => tom({ ...G, x: 150 + i * 235, y: 500, s: 0.85, side: k, outfit: at(0) }));
+      [0.3, 1.6, 2.9, 4.4].forEach((w, i) => tom({ ...G, x: 850 + i * 250, y: 500, s: 0.85, side: 1, walk: w, outfit: at(i), flip: i === 3 }));
+      { const R = bikeSide(300, 1040, 0.96, t, '#ffb02e'), P = { ...G, s: 0.88, outfit: at(0), expr: 'grin', expr2: 'grin' }; tomRide(P, R); tom(P); push(R.pedal[0], R.pedal[1], 1); ell(0, 0, 9, 9, { wash: '#6a5a60', washA: 1, w: 3 }); pop(); }
+      tom({ ...G, x: 720, y: 1040, s: 0.85, side: 1, lean: -0.18, hand: [116, -200], handF: [120, -190], outfit: at(1), expr: 'angry', expr2: 'angry' });
+      [['talk', 0.4], ['talk', 2.2], ['shock', 1], ['sad', 1], ['grave', 1], ['awe', 1]].forEach(([e, tt], i) => { ctx.save(); ctx.beginPath(); ctx.rect(900 + (i % 3) * 335, 560 + Math.floor(i / 3) * 255, 325, 245); ctx.clip(); tom({ ...G, t: tt, x: 1062 + (i % 3) * 335, y: 1080 + Math.floor(i / 3) * 255, s: 1.05, expr: e, expr2: e, outfit: at(1), look: [[0.1, 0], [0.9, 0.2], [0, 0], [-0.5, 0.4], [0, 0], [0.4, -0.5]][i], light: { side: i % 2 ? -1 : 1, rim: '#ffe3a8' }, vis: { open: 0, wid: 0, round: 0 } }); ctx.restore(); }); };
+    window.hudFrame = () => {}; lastFr = -1; const t0 = performance.now(); draw(1.3); return { url: c.toDataURL('image/jpeg', 0.9), log: TOMX.log, ms: Math.round(performance.now() - t0) }; } catch (e) { return { err: e.message + (e.stack || '').split('\n').slice(1, 4) }; } }, list);
+  await b.close(); if (r.err || errs.length) { console.log('ОШИБКА', r.err || '', errs.join(' | ')); process.exit(1); } fs.writeFileSync(path.join(root, `build/${ep}/tomside.jpg`), Buffer.from(r.url.split(',')[1], 'base64')); console.log(`→ build/${ep}/tomside.jpg, ${r.ms} мс`, r.log.length ? 'страховка: ' + JSON.stringify(r.log) : '');
+})();
