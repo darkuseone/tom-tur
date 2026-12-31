@@ -59,3 +59,4 @@
 - Новые эмоции: sad grave angry think skeptic tender firm excited (к 14 прежним). Рот — `python3 tools/align.py <эп>` после `prep_voice.py`, потом `build_data.py` (сам берёт `align/`, субтитры и `WT` — по точному времени).
 - `walkPath(P, t, [[t, x, y], …])` — идёт по пути, шаг привязан к расстоянию, разворот и присед сами; `pawTrail(t, путь, {gap, fade})` — следы; `reachTo(P, X, Y, k, {both, far, noLean})` — лапа к точке кадра без растягивания, корпус и взгляд за ней, `P.reach` — где лапа на самом деле.
 - Стол-карта США: `episodes/L04-usa/table.js` — `TB.view/table/board/piece/on/dash`, `gcard`, `diceRoll`, `chairT`, `flagT`.
+- Гостиница «Куба»: `episodes/L05-kuba/kuba.js` — `KM.view/draw/route/dot/ruler` (карта-плакат), `keyK`, `tagK`, `lockK`, `plateK`, `rodK` (толстые дужки при `ink.js`), `KT.*` (переходы), `PK`/`rowK` (люди), `LOBBY.wall`.
