@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/tom-tur/build/L05-kuba/vf/i3.wav",
+    "duration": 1.51
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.22, "value": "B" },
+    { "start": 0.22, "end": 0.33, "value": "A" },
+    { "start": 0.33, "end": 0.60, "value": "B" },
+    { "start": 0.60, "end": 0.67, "value": "G" },
+    { "start": 0.67, "end": 0.74, "value": "B" },
+    { "start": 0.74, "end": 0.86, "value": "A" },
+    { "start": 0.86, "end": 0.91, "value": "G" },
+    { "start": 0.91, "end": 1.10, "value": "B" },
+    { "start": 1.10, "end": 1.30, "value": "A" },
+    { "start": 1.30, "end": 1.50, "value": "C" },
+    { "start": 1.50, "end": 1.51, "value": "X" }
+  ]
+}
