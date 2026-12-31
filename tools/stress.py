@@ -20,7 +20,7 @@ def dict_rules():                                                    # docs/stre
     if p.exists():
         for row in p.read_text().split('\n'):
             c = [x.strip() for x in row.strip('|').split('|')]
-            if len(c) >= 2 and c[0] and not c[0].startswith(('слово', '---')) and WORD.fullmatch(c[0].replace(ACC, '')): R[c[0].lower().replace(ACC, '')] = c[1]
+            if len(c) >= 2 and c[0] and 'tts.py' not in c[1] and not c[0].startswith(('слово', '---')) and WORD.fullmatch(c[0].replace(ACC, '')): R[c[0].lower().replace(ACC, '')] = c[1]
     return R
 RULES = dict_rules()
 
