@@ -29,7 +29,7 @@ description: Длинный ролик ТОМ-ТУР для YouTube (16:9, 7–1
 `tools/camcheck.cjs`, `tools/detail.py`, `tools/soundcheck.py` — «ok»; `tools/dbg.cjs` по всей длине; `tools/bright.py`. Звук — скил `sound`, `music` — список треков по главам; лупы с редкими щелчками не ставить (`crest` в `sfxcheck.py`).
 
 ## 5. Обложка и тексты
-Открыть `docs/covers.md`. Две уникальные обложки 1280×720: Grok (`tools/xai_image.py`) и код, Том v4, приём не как на прошлой; `publish.md` — только YouTube.
+Открыть `docs/covers.md`. Две уникальные обложки 1280×720: Grok (`tools/xai_image.py`) и код, Том v4, приём не как на прошлой; `publish.md` — только YouTube, со строкой «Как сделать такие видео: https://t.me/markusbrown_bot/kurs».
 
 ## 6. Рендер и сдача
 1. `tools/render_long.sh <эп>` фоном (≈ 1 ч 20 мин на 10 минут, кусками; правка сцены → удалить только её кусок `chunks/cNN.mp4` и запустить снова; только звук — `remix`). Не опрашивать.
