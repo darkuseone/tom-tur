@@ -19,9 +19,10 @@ def main(ep):
         if not keys:
             prev_end = t0 + T.get('pause', {}).get(name, T['tunnel']); continue
         if prev_end is not None: t = t0 + T['scene_gap']
+        t += T.get('lead', {}).get(name, 0)                          # длинный: тишина перед первой репликой сцены (карточка главы, музыка)
         for i, k in enumerate(keys):
             if i: t += T['line_gap']
-            VO[k] = round(t, 3); t += D[k]
+            VO[k] = round(t, 3); t += D[k] + T.get('after', {}).get(k, 0)    # after — «додумать мысль» после сильной реплики
         prev_end = t
     DUR = round(prev_end + T['tail'], 2)
     for i, s in enumerate(SCN): s.append(SCN[i + 1][1] if i + 1 < len(SCN) else 99)
